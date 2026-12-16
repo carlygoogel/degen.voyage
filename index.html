@@ -247,9 +247,9 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
 }
 @keyframes seamFlow{to{background-position:200% 0}}
 .blabel{
-  position:absolute;left:0;right:0;top:68%;text-align:center;
-  font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;
-  letter-spacing:.2em;color:var(--gold-1);text-shadow:0 0 14px rgba(245,208,97,.55);
+  position:absolute;inset:67% 5% auto;text-align:center;white-space:nowrap;
+  font:700 min(3vw,1.9dvh,13px)/1.2 'IBM Plex Mono',monospace;
+  letter-spacing:.07em;color:var(--gold-1);
 }
 /* The same halo carries through the catch, sealed state and reveal. */
 .box::before{
@@ -342,48 +342,34 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
   60%{transform:scale(.97,1.04) translateY(-4%) rotate(-2deg)}
 }
 
-/* ── two entangled coins, spinning in anti-phase, flanking the table ── */
+/* Each coin turns inside a stationary tap target. */
 .orb{
-  position:fixed;z-index:2;border:none;padding:0;cursor:pointer;background:none;
-  width:54px;height:54px;top:15vh;
-  filter:drop-shadow(0 0 18px rgba(245,208,97,.8)) drop-shadow(0 0 9px rgba(167,139,255,.45));
-  opacity:0;pointer-events:none;transition:opacity .45s;
-  -webkit-tap-highlight-color:transparent;
+  --accent:#ffce68;--edge:#b9751a;--light:#fff2b0;
+  position:fixed;top:max(14dvh,calc(env(safe-area-inset-top) + 64px));z-index:3;
+  width:clamp(54px,8dvh,68px);aspect-ratio:1;display:grid;place-items:center;
+  border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);
+  border-radius:50%;background:#161128;cursor:pointer;perspective:280px;
+  opacity:0;pointer-events:none;transition:opacity .36s,scale .2s;
 }
-.orb.show{
-  opacity:1;pointer-events:auto;
-  animation:orbIn .65s cubic-bezier(.2,.75,.25,1);
+.o1{left:calc(50% - min(40vw,190px))}
+.o2{right:calc(50% - min(40vw,190px));--accent:#bb94ff;--edge:#704ca8;--light:#f2e6ff}
+.orb.show{opacity:1;pointer-events:auto;animation:orbIn .52s ease-out}
+.orb.show:hover{scale:1.06}
+.orb.show:active{scale:.95}
+.orb::before{content:"✦";position:absolute;top:-7px;right:3px;color:var(--accent);font:16px system-ui;text-shadow:0 0 9px currentColor}
+.mcoin{width:78%;aspect-ratio:1;position:relative;transform-style:preserve-3d}
+.show .mcoin{animation:turn 5s cubic-bezier(.38,.08,.32,1) infinite}
+.o2 .mcoin{animation-delay:-2.5s;animation-direction:reverse}
+.mcoin svg{
+  position:absolute;inset:0;width:100%;border-radius:50%;backface-visibility:hidden;
+  background:linear-gradient(135deg,var(--light),var(--accent) 68%,var(--light));
+  color:#733c0a;border:3px double var(--edge);transform:translateZ(1.5px);
+  box-shadow:0 2px var(--edge),0 0 17px color-mix(in srgb,var(--accent) 30%,transparent);
 }
-@keyframes orbIn{from{opacity:0;transform:scale(.88) translateY(8px)}}
-.orb.o1{left:calc(50% - min(44vw, 230px))}
-.orb.o2{left:calc(50% + min(44vw, 230px) - 54px)}
-.mcoin{ /* a miniature Degen Coin */
-  display:flex;align-items:center;justify-content:center;
-  width:100%;height:100%;border-radius:50%;
-  font-family:'Bebas Neue',sans-serif;font-size:24px;font-style:normal;line-height:1;
-  color:#8a6210;text-shadow:0 1px 0 #ffefad, 0 -1px 1px rgba(60,38,4,.5);
-  background:radial-gradient(circle at 35% 30%, #ffe9a0 0%, #f0c94e 42%, #d4a428 68%, #b8860b 100%);
-  box-shadow:inset 0 0 0 2px #c9931a, inset 0 0 0 4px #f7dd7e,
-             inset 0 -5px 8px rgba(90,60,8,.45), inset 0 4px 7px rgba(255,248,214,.5);
-  animation:entSpin 3.2s linear infinite;
-}
-/* true anti-phase: the squash cycle is half the period, so offset by a quarter */
-.orb.o2 .mcoin{animation-delay:-.8s}
-@keyframes entSpin{
-  0%,50%,100%{transform:scaleX(1);filter:brightness(1)}
-  25%,75%{transform:scaleX(.16);filter:brightness(1.35)}
-}
-.orb::before,.orb::after{ /* electron rings */
-  content:"";position:absolute;inset:-26%;border-radius:50%;
-  border:1px solid rgba(245,208,97,.45);
-  transform:rotateX(66deg) rotate(12deg);
-  animation:orbRing 8s linear infinite;
-}
-.orb::after{
-  inset:-12%;border-color:rgba(167,139,255,.45);
-  animation-duration:11s;animation-direction:reverse;
-}
-@keyframes orbRing{to{transform:rotateX(66deg) rotate(372deg)}}
+.o2 svg{color:#452476}
+.mcoin svg+svg{transform:rotateY(180deg) translateZ(1.5px)}
+@keyframes turn{0%,68%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+@keyframes orbIn{from{opacity:0;transform:translateY(7px) scale(.9)}}
 
 /* the twin box wears violet */
 .box.twin .seam{background:var(--q);animation:twinSeam 1.4s ease-in-out infinite}
@@ -404,13 +390,7 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
 /* ── controls ── */
 .controls{width:100%;display:flex;flex-direction:column;gap:14px;padding-bottom:6px}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-/* the pay-to-predict tiers only exist once a flip is sealed in the box */
-.wager-row{
-  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;
-  opacity:0;pointer-events:none;transform:translateY(10px);
-  transition:opacity .4s ease, transform .4s ease;
-}
-.stage.boxed .wager-row{opacity:1;pointer-events:auto;transform:none}
+.wager-row{position:relative;display:flex;align-items:center;margin:22px 0 14px}
 .qinfo{
   flex:0 0 auto;width:22px;height:22px;border-radius:50%;cursor:pointer;padding:0;
   font-family:'IBM Plex Mono',monospace;font-weight:700;font-style:italic;font-size:12px;line-height:1;
@@ -556,7 +536,7 @@ header{align-items:center}
 .face::before{border:1px solid #b97027}
 .controls{display:grid;grid-template-rows:54px 58px;gap:12px;padding:0;z-index:3}
 /* One sliding selection, with a fixed footprint for the stake buttons. */
-.sides,.wager-row{grid-area:1/1;gap:0;transition:opacity .2s,transform .32s cubic-bezier(.2,.75,.25,1)}
+.sides{grid-area:1/1;gap:0;transition:opacity .2s,transform .32s cubic-bezier(.2,.75,.25,1)}
 .sides{position:relative;padding:4px;border:1px solid #ffffff24;border-radius:17px;background:#ffffff0a}
 .sides::before{
   content:"";position:absolute;inset:4px auto 4px 4px;width:calc(50% - 4px);
@@ -566,7 +546,9 @@ header{align-items:center}
 .sides:has(#btnTails.sel)::before{transform:translateX(100%)}
 .boxed .sides{opacity:0;transform:translateY(-8px);pointer-events:none}
 .wager-row{gap:10px}
-.boxed .wager-row{transition-delay:.12s}
+.wager-row .wagers{flex:1;min-width:0}
+.wager-row .wg.sel{background:#dfccff;color:#281841}
+#stakePanel .qtip{top:calc(100% + 4px);bottom:auto;width:100%}
 .side-btn,.wg{cursor:pointer;position:relative;border-radius:12px;color:#cfc6df;font:650 16px/1 system-ui;letter-spacing:0;padding:0;background:none;border:1px solid transparent;transition:color .2s,background .2s}
 .side-btn.sel{transform:none;color:#24193b;background:none;box-shadow:none;border-color:transparent}
 .wg.sel{background:#c9b2ff24;color:#eadfff;border-color:#c9acff70;box-shadow:none}
@@ -645,8 +627,8 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 </head>
 <body>
 <div class="table"></div>
-<button tabindex="-1" class="orb o1" aria-label="Entangled coin heads"><i class="mcoin">H</i></button>
-<button tabindex="-1" class="orb o2" aria-label="Entangled coin tails"><i class="mcoin">T</i></button>
+<button tabindex="-1" class="orb o1" aria-label="Entangled coin heads"><span class="mcoin" aria-hidden="true"><svg viewBox="10 10 80 80"><use href="#headsDie"/></svg><svg viewBox="10 10 80 80"><use href="#headsDie"/></svg></span></button>
+<button tabindex="-1" class="orb o2" aria-label="Entangled coin tails"><span class="mcoin" aria-hidden="true"><svg viewBox="10 10 80 80"><use href="#tailsDie"/></svg><svg viewBox="10 10 80 80"><use href="#tailsDie"/></svg></span></button>
 <canvas id="fx"></canvas>
 <div class="tint" id="tint"></div>
 
@@ -725,7 +707,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
         <div class="seam"></div>
         <div class="bbody"></div>
         <div class="paw"></div>
-        <div class="blabel" id="boxLabel">OBSERVE</div>
+        <div class="blabel" id="boxLabel">OBSERVE OUTCOME</div>
       </div>
     </div>
   </div>
@@ -736,6 +718,16 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       <button class="side-btn sel" id="btnHeads" data-side="heads">Heads</button>
       <button class="side-btn" id="btnTails" data-side="tails">Tails</button>
     </div>
+    <button type="button" id="action">Flip coin</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+<dialog class="panel" id="stakePanel" aria-labelledby="stakeTitle">
+  <button class="close" id="closeStake" aria-label="Close">×</button>
+  <h2 id="stakeTitle">Choose a stake</h2>
     <div class="wager-row">
       <div class="wagers" id="wagers">
         <button class="wg sel" data-w="1">1</button>
@@ -746,12 +738,9 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       <button class="qinfo" id="qinfo" aria-label="How observation odds work">i</button>
       <div class="qtip" id="qtip">The more you place, the more you tip the collapsed universal state in your favor.</div>
     </div>
-    <button type="button" id="action">Flip coin</button>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
+  <p id="stakeOdds" aria-live="polite"></p>
+  <div class="dbtns"><button class="dtake" id="confirmStake"></button></div>
+</dialog>
 
 <dialog class="panel deal" id="dealWrap" aria-labelledby="dealTitle">
   <button class="close" id="closeDeal" aria-label="Close">×</button>
@@ -991,7 +980,20 @@ addEventListener('storage', e=>{
 
 /* flipping is free and open to anyone — paying happens at observation */
 coinWrap.onclick=()=>doFlip();
-box.onclick=()=>doReveal();
+const stakePanel=$('stakePanel');
+function chooseStake(){
+  if(!boxed || flipping) return;
+  if(!balance){ openSheet(); return; }
+  qtip.classList.remove('show');
+  syncControls();
+  stakePanel.showModal();
+}
+$('closeStake').onclick=()=>stakePanel.close();
+$('confirmStake').onclick=()=>{
+  stakePanel.close();
+  doReveal();
+};
+box.onclick=chooseStake;
 /* the live wavefunction: amplitudes are √p, leaning toward the paid side */
 function updateQmath(){
   const t=OBSERVE[wager]||OBSERVE[1];
@@ -1063,7 +1065,9 @@ function syncControls(){
   const picking=stage.classList.contains('picking');
   const busy=!idle && !sealed && !picking;
   $('sides').inert=!(idle || picking);
-  document.querySelector('.wager-row').inert=!sealed;
+  const tier=OBSERVE[wager];
+  $('stakeOdds').textContent=`${Math.round(tier.p*100)}% chance · Win +${tier.pay-wager} / Lose −${wager}`;
+  $('confirmStake').textContent=balance<wager?'Get coins':`Stake ${wager} coin${wager===1?'':'s'}`;
   for(const b of document.querySelectorAll('.side-btn,.wg')){
     b.setAttribute('aria-pressed',b.classList.contains('sel'));
   }
@@ -1072,20 +1076,20 @@ function syncControls(){
   $('packBalance').textContent=$('shopBalance').textContent;
   $('dealTake').textContent=balance<100?'Accept offer':'Stake 100 coins';
   bank.setAttribute('aria-label',`Balance: ${balance} Degen coins. Buy coins`);
-  action.textContent=sealed ? (balance<wager ? 'Get coins' : `Open for ${wager} coin${wager===1?'':'s'}`)
+  action.textContent=sealed ? (balance ? 'Observe outcome' : 'Get coins')
     : picking?'Predict the twin':idle?'Flip coin':stage.classList.contains('settled')?'Result':
     stage.classList.contains('revealing')?'Opening…':'Flipping…';
 }
-action.onclick=()=>boxed?doReveal():doFlip();
+action.onclick=()=>boxed?chooseStake():doFlip();
 const controlsObserver=new MutationObserver(syncControls);
-for(const el of [stage,...stage.querySelectorAll('.side-btn,.wg')]){
+for(const el of [stage,...document.querySelectorAll('.side-btn,.wg')]){
   controlsObserver.observe(el,{attributes:true,attributeFilter:['class']});
 }
 syncControls();
 /* ── the entangled deal: orbs in the felt, a twin box on offer ── */
 const dealWrap=$('dealWrap');
 $('closeDeal').onclick=()=>dealWrap.close();
-for(const dialog of [sheet,dealWrap,twinPack]){
+for(const dialog of [sheet,dealWrap,twinPack,stakePanel]){
   dialog.onclick=e=>{
     if(e.target!==dialog) return;
     const r=dialog.getBoundingClientRect();
@@ -1194,7 +1198,7 @@ function resolveTwin(){
   }, t+(reduced?20:130));
   setTimeout(()=>box.classList.add('gone'), t+(reduced?40:470));
   setTimeout(()=>{
-    box.classList.remove('open','gone','twin'); boxLabel.textContent='OBSERVE';
+    box.classList.remove('open','gone','twin'); boxLabel.textContent='OBSERVE OUTCOME';
     stage.classList.remove('revealing');
     reveal(twinFace, {win:20, lose:100});
   }, t+(reduced?80:880));
@@ -1508,7 +1512,7 @@ function doFlip(){
     /* the box slides in under the falling coin… */
     setTimeout(()=>{
       box.classList.remove('open','gone','deny','twin');
-      boxLabel.textContent='OBSERVE';
+      boxLabel.textContent='OBSERVE OUTCOME';
       stage.classList.add('boxing');
       box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
     }, D*.25);
