@@ -2,7 +2,7 @@
 (()=>{
   const button=$('invite'), dialog=$('sharePanel'), field=$('inviteURL'), note=$('shareNote');
   const title='Heads or tails?';
-  const text='The cat knows. Probably. Predict a coin flip on DEGEN.';
+  const text='Predict a coin flip on DEGEN.';
   const key='degen_invites_v1';
   const read=()=>JSON.parse(localStorage.getItem(key)||'null');
   const save=state=>localStorage.setItem(key,JSON.stringify(state));
@@ -76,13 +76,14 @@
   };
   async function openInvite(){
     note.hidden=false;
+    $('shareReward').hidden=true;
     dialog.showModal();
     note.textContent='Preparing your link…';
     field.value='';
     $('sendInvite').disabled=true;
     try{
       await sync(true);
-      note.textContent='Earn 1–100 Degen coins for every flip your friends make with your link. Smaller rewards are more common.';
+      note.textContent='Share your personal link with friends.';
     }catch{
       if(!field.value){
         field.value='https://degen.voyage/';
@@ -90,6 +91,7 @@
         note.hidden=true;
       }else note.textContent='Your personal link is ready.';
     }
+    $('shareReward').hidden=!field.value.includes('?ref=');
     $('sendInvite').disabled=false;
   };
   field.onclick=()=>field.select();

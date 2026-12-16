@@ -10,19 +10,19 @@
 <meta name="apple-mobile-web-app-title" content="DEGEN">
 <link rel="manifest" href='data:application/manifest+json,{"name":"DEGEN","short_name":"DEGEN","display":"fullscreen","orientation":"portrait","background_color":"%2307060a","theme_color":"%2307060a","start_url":"/"}'>
 <title>DEGEN · Heads or tails?</title>
-<meta name="description" content="The cat knows. Probably. Predict a coin flip and open the quantum box.">
+<meta name="description" content="Predict a coin flip and open the quantum box.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DEGEN">
 <meta property="og:title" content="Heads or tails? Play DEGEN">
-<meta property="og:description" content="The cat knows. Probably. Predict a coin flip and open the quantum box.">
-<meta property="og:image" content="https://degen.voyage/preview.png">
+<meta property="og:description" content="Predict a coin flip and open the quantum box.">
+<meta property="og:image" content="https://degen.voyage/preview.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A gold cat coin beside the question Heads or tails?">
+<meta property="og:image:alt" content="A gold DEGEN coin beside the question Heads or tails?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Heads or tails? Play DEGEN">
-<meta name="twitter:description" content="The cat knows. Probably. Predict a coin flip and open the quantum box.">
-<meta name="twitter:image" content="https://degen.voyage/preview.png">
+<meta name="twitter:description" content="Predict a coin flip and open the quantum box.">
+<meta name="twitter:image" content="https://degen.voyage/preview.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -639,7 +639,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   border-radius:50%;border:1px solid #ffffff21;background:#ffffff08;color:#e7dbff;
 }
 #invite:hover{background:#c9a6ff22}
-#invite svg{width:19px;height:19px}
+#invite:active{transform:scale(.96)}
 [role="button"]:focus-visible{outline:3px solid #d9bcff;outline-offset:6px}
 .coin-wrap{border-radius:50%}
 /* Hints travel with their hit targets and disappear during the animation. */
@@ -707,7 +707,6 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 #mineCopy[hidden]{display:none}
 #earnMine[aria-expanded="true"]::after{transform:translateY(-50%) rotate(90deg)}
 .method::after{top:50%;transform:translateY(-50%)}
-#earnPanel .fine{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -721,15 +720,16 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   <header>
     <div class="wordmark">DEGEN</div>
     <div class="tools">
-    <button type="button" id="invite" aria-label="Share with friends" title="Share with friends" aria-haspopup="dialog">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M8 10.5 16 6M8 13.5l8 4.5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>
-      </svg>
-    </button>
       <button class="mute" id="mute" aria-label="Toggle music" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4"/></svg></button>
       <button class="bank" id="bank" aria-label="Buy Degen coins">
         <span class="token" aria-hidden="true">ψ</span>
         <span class="amt" id="balance">0</span><span class="plus">+</span>
+      </button>
+      <button type="button" id="invite" aria-label="Share with friends" title="Share with friends" aria-haspopup="dialog" aria-controls="sharePanel">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 14V2.5m-4 4 4-4 4 4"/>
+          <path d="M7.5 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/>
+        </svg>
       </button>
     </div>
   </header>
@@ -820,7 +820,6 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   <h2 id="earnTitle">Make Degen coins</h2>
   <button class="method" id="earnShare"><strong>Share with friends!</strong><small>Earn 1–100 coins per friend’s flip.</small></button>
   <button class="method" id="earnMine" aria-expanded="false" aria-controls="mineCopy"><strong>Mine Degen coins</strong><small id="mineCopy" hidden>Mine Degen coins by doomscrolling social media.</small></button>
-  <p class="fine">Not real money. No cash value.</p>
 </dialog>
 <dialog class="panel" id="sharePanel" aria-labelledby="shareTitle">
   <button class="close" id="closeShare" aria-label="Close">×</button>
@@ -828,7 +827,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   <p id="shareNote" aria-live="polite"></p>
   <input readonly id="inviteURL" aria-label="Invitation link">
   <div class="dbtns"><button id="sendInvite" class="dtake">Share link</button></div>
-  <p class="fine">Rewards go to this browser. No cash value.</p>
+  <p class="fine" id="shareReward" hidden>Earn up to 100 Degen coins for every friend who flips.</p>
 </dialog>
 <dialog class="panel" id="stakePanel" aria-labelledby="stakeTitle">
   <button class="close" id="closeStake" aria-label="Close">×</button>
@@ -911,7 +910,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let balance=0, wager=1, side='heads', rot=0, flipping=false;
 let pendingCredit=0; /* win amount owed while the coin-flight animation plays */
 let boxed=false; /* a flipped coin sits in the box in genuine superposition */
-let dealPicking=false, dealYourFace=null, orbTimer=null;
+let dealPicking=false, dealYourFace=null, twinsOffered=false;
 const box=$('box'), boxLabel=$('boxLabel'), qmath=$('qmath'), qtip=$('qtip');
 /* the little i: tap to read how observation odds work, tap anywhere to dismiss */
 $('qinfo').onclick=(e)=>{ e.stopPropagation(); qtip.classList.toggle('show'); };
@@ -1088,6 +1087,10 @@ coinWrap.onclick=()=>doFlip();
 const stakePanel=$('stakePanel');
 function chooseStake(){
   if(!boxed || flipping) return;
+  if(!twinsOffered){
+    twinsOffered=true;
+    showOrbs();
+  }
   if(!balance){ openSheet(); return; }
   qtip.classList.remove('show');
   syncControls();
@@ -1158,7 +1161,7 @@ document.querySelectorAll('.wg').forEach(b=>{
       }
       boxed=true;
       stage.classList.remove('idle'); stage.classList.add('boxed');
-      updateQmath(); scheduleOrbs();
+      updateQmath();
     }
   }catch(e){}
 })();
@@ -1210,14 +1213,13 @@ function showOrbs(){
   document.querySelectorAll('.orb').forEach(o=>{o.tabIndex=0; o.classList.add('show');});
   entChime();
 }
-function hideOrbs(){ clearTimeout(orbTimer); orbTimer=null; document.querySelectorAll('.orb').forEach(o=>{o.tabIndex=-1; o.classList.remove('show');}); }
-function scheduleOrbs(){ clearTimeout(orbTimer); orbTimer=setTimeout(showOrbs, 5000); }
+function hideOrbs(){ document.querySelectorAll('.orb').forEach(o=>{o.tabIndex=-1; o.classList.remove('show');}); }
 function entChime(){ if(!musicOn)return; audio(); const t=AC.currentTime;
   tone(660,t,.5,'sine',.09); tone(664,t,.5,'sine',.09); /* two detuned notes beating: entanglement */
   tone(1320,t+.12,.3,'sine',.05); }
 document.querySelectorAll('.orb').forEach(o=>{
   o.onclick=()=>{
-    if(flipping || dealPicking || !boxed) return;
+    if(flipping || dealPicking || !boxed || !o.classList.contains("show")) return;
     dealWrap.showModal();
     track('entangled_deal_offered', {balance});
   };
@@ -1651,10 +1653,11 @@ function doFlip(){
   }
   setTimeout(()=>{
     flipping=false; boxed=true;
+    twinsOffered=false;
     stage.classList.remove('flipping','boxing'); stage.classList.add('boxed');
     box.classList.remove('enter','slam','spinshine');
     if(reduced) updateQmath();
-    saveBox(); scheduleOrbs();
+    saveBox();
     dispatchEvent(new Event('degen:flip'));
     track('coin_boxed', {side, wager});
   }, reduced ? D : D+320);
