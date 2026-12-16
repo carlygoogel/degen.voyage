@@ -1,8 +1,6 @@
 // Keep the private browser key out of the public invitation URL.
 (()=>{
-  const button=$('invite'), dialog=$('sharePanel'), field=$('inviteURL');
-  const home='https://degen.voyage/';
-  field.value=home;
+  const button=$('invite'), dialog=$('sharePanel'), field=$('inviteURL'), note=$('shareNote');
   const title='Heads or tails?';
   const text='Predict a coin flip on DEGEN.';
   const key='degen_invites_v1';
@@ -39,8 +37,7 @@
             setTimeout(()=>toast.classList.remove('go'),3000);
           }
           save(state);
-          field.value=home+'?ref='+id;
-          $('shareReward').hidden=false;
+          field.value='https://degen.voyage/?ref='+id;
         }
         while(state.ref && state.sent<state.flips){
           const result=await api({action:'flip',secret:state.secret,ref:state.ref,sequence:state.sent+1});
@@ -57,9 +54,7 @@
     const ref=new URLSearchParams(location.search).get('ref');
     if(!state.ref && ref!==state.id && /^[a-f0-9]{32}$/.test(ref)) state.ref=ref;
     save(state);
-    if(/^[a-f0-9]{32}$/.test(state.id)) field.value=home+'?ref='+state.id;
-    // Prepare the URL before a click so Web Share retains user activation.
-    sync(true).catch(()=>{});
+    refresh();
     addEventListener('online',refresh);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh();});
     setInterval(()=>{if(!document.hidden) refresh();},20000);
@@ -73,49 +68,44 @@
     });
   }catch{ /* Sharing a plain game link still works without persistent storage. */ }
 
-  const send=$('sendInvite');
-  function position(){
-    if(!dialog.open) return;
-    const r=button.getBoundingClientRect();
-    dialog.style.top=(r.bottom+10)+'px';
-    dialog.style.right=Math.max(12,innerWidth-r.right)+'px';
-  }
-  addEventListener('resize',position);
   $('closeShare').onclick=()=>dialog.close();
-  dialog.onclose=()=>button.setAttribute('aria-expanded','false');
-  document.addEventListener('pointerdown',e=>{
-    if(dialog.open && !dialog.contains(e.target) && !button.contains(e.target)) dialog.close();
-  });
-  document.addEventListener('keydown',e=>{
-    if(dialog.open && e.key==='Escape'){
-      dialog.close();
-      button.focus();
-    }
-  });
   button.onclick=openInvite;
   $('earnShare').onclick=()=>{
     $('earnPanel').close();
     openInvite();
   };
   async function openInvite(){
-    if(dialog.open){ dialog.close(); return; }
-    if(field.value===home) sync(true).catch(()=>{});
+    note.hidden=false;
+    $('shareReward').hidden=true;
+    dialog.showModal();
+    note.textContent='Preparing your link…';
+    field.value='';
+    $('sendInvite').disabled=true;
+    try{
+      await sync(true);
+      note.textContent='Share your personal link with friends.';
+    }catch{
+      if(!field.value){
+        field.value='https://degen.voyage/';
+        note.textContent='';
+        note.hidden=true;
+      }else note.textContent='Your personal link is ready.';
+    }
+    $('shareReward').hidden=!field.value.includes('?ref=');
+    $('sendInvite').disabled=false;
+  };
+  field.onclick=()=>field.select();
+  const send=$('sendInvite');
+  send.textContent=navigator.share?'Share link':'Copy link';
+  send.onclick=async()=>{
     if(navigator.share){
       try{await navigator.share({title,text,url:field.value});return;}
       catch(error){if(error.name==='AbortError') return;}
     }
-    $('shareReward').hidden=field.value===home;
-    send.textContent='Copy link';
-    dialog.show();
-    position();
-    button.setAttribute('aria-expanded','true');
-  }
-  field.onclick=()=>field.select();
-  send.onclick=async()=>{
     try{
       await navigator.clipboard.writeText(field.value);
       send.textContent='Copied!';
-      setTimeout(()=>send.textContent='Copy link',1800);
+      setTimeout(()=>send.textContent=navigator.share?'Share link':'Copy link',1800);
     }catch{field.select();send.textContent='Select and copy above';}
   };
 })();

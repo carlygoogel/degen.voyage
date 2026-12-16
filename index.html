@@ -690,14 +690,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   .orb{top:24dvh;width:48px}
 }
 #inviteURL{width:100%;font:14px system-ui;color:#ede2ff;border:1px solid #ffffff2b;background:#0e0a19;padding:13px;border-radius:12px;margin-bottom:14px}
-#sharePanel{
-  position:fixed;inset:auto;z-index:70;margin:0;width:min(320px,calc(100vw - 24px));
-  padding:18px;border-radius:18px;text-align:left;transform-origin:top right;
-  max-height:calc(100dvh - 100px);
-}
-#sharePanel h2{padding-right:34px;font-size:18px;margin:4px 0 18px}
-#sharePanel .close{top:10px;right:10px}
-#sharePanel .dtake{min-height:42px}
+#sharePanel h2{padding:0 19px;font-size:22px}
 #sharePanel .fine{margin-bottom:0}
 #earn,.panel .method{
   display:block;width:100%;border-radius:15px;text-align:left;
@@ -732,7 +725,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
         <span class="token" aria-hidden="true">ψ</span>
         <span class="amt" id="balance">0</span><span class="plus">+</span>
       </button>
-      <button type="button" id="invite" aria-label="Share with friends" title="Share with friends" aria-haspopup="dialog" aria-controls="sharePanel" aria-expanded="false">
+      <button type="button" id="invite" aria-label="Share with friends" title="Share with friends" aria-haspopup="dialog" aria-controls="sharePanel">
         <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 14V2.5m-4 4 4-4 4 4"/>
           <path d="M7.5 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/>
@@ -825,12 +818,13 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 <dialog class="panel" id="earnPanel" aria-labelledby="earnTitle">
   <button class="close" id="closeEarn" aria-label="Close">×</button>
   <h2 id="earnTitle">Make Degen coins</h2>
-  <button class="method" id="earnShare"><strong>Share with friends!</strong><small>Earn 1–100 coins per friend’s flip.</small></button>
+  <button class="method" id="earnShare"><strong>Share with friends!</strong><small>Earn up to 100 Degen coins per friend’s flip.</small></button>
   <button class="method" id="earnMine" aria-expanded="false" aria-controls="mineCopy"><strong>Mine Degen coins</strong><small id="mineCopy" hidden>Mine Degen coins by doomscrolling social media.</small></button>
 </dialog>
 <dialog class="panel" id="sharePanel" aria-labelledby="shareTitle">
   <button class="close" id="closeShare" aria-label="Close">×</button>
   <h2 id="shareTitle">Invite friends</h2>
+  <p id="shareNote" aria-live="polite"></p>
   <input readonly id="inviteURL" aria-label="Invitation link">
   <div class="dbtns"><button id="sendInvite" class="dtake">Share link</button></div>
   <p class="fine" id="shareReward" hidden>Earn up to 100 Degen coins for every friend who flips.</p>
