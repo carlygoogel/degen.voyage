@@ -238,11 +238,6 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
   box-shadow:inset 0 3px 8px rgba(255,227,140,.28), 0 6px 14px rgba(0,0,0,.5);
   transition:transform .3s cubic-bezier(.3,1.2,.4,1);
 }
-.blid{display:grid;place-items:center}
-.boxed .blid::after{
-  content:attr(data-note);font:700 clamp(9px,1.35dvh,12px) monospace;
-  color:#ffdf96;letter-spacing:.08em;animation:rise .25s .15s forwards;opacity:0;
-}
 .box.catpeek .blid{transform:rotate(-56deg) translate(-18%,-64%)}
 .seam{
   position:absolute;left:7%;right:7%;top:31.5%;height:3px;border-radius:2px;
@@ -778,7 +773,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
             </div>
           </div>
         </div>
-        <div class="blid" id="boxLid" data-note="NO CAT IN HERE"></div>
+        <div class="blid" id="boxLid"></div>
         <div class="seam"></div>
         <div class="bbody"></div>
         <div class="paw"></div>
@@ -930,7 +925,7 @@ function track(ev, props){ try{ if(POSTHOG_KEY && window.posthog) posthog.captur
 let awaitingPurchase=false; /* set when this tab opens checkout, so it owns the purchase event */
 /* safe storage: works when hosted; silently skipped in sandboxed previews */
 function saveBal(){ try{ localStorage.setItem('degen_bal', balance); }catch(e){} }
-/* the sealed box survives reloads — still unobserved, still undecided */
+/* Keep the sealed box for return visits and checkout redirects. */
 function saveBox(){ try{ localStorage.setItem('degen_box', JSON.stringify({b:1, s:side})); }catch(e){} }
 function clearBox(){ try{ localStorage.removeItem('degen_box'); }catch(e){} }
 /* if the tab closes mid-celebration, bank the win before the animation finishes */
@@ -1071,8 +1066,12 @@ document.querySelectorAll('.wg').forEach(b=>{
   };
 });
 
-/* a sealed box from a previous visit comes back exactly as it was left */
+/* Reload starts a fresh flip without changing the balance. */
 (function(){
+  if(performance.getEntriesByType('navigation')[0]?.type==='reload'){
+    clearBox();
+    return;
+  }
   try{
     const b=JSON.parse(localStorage.getItem('degen_box')||'null');
     if(b && (b.b===1 || b.r)){ /* old-format boxes stay sealed too */
@@ -1504,11 +1503,8 @@ function loseThud(){ if(!musicOn)return; audio(); const t=AC.currentTime;
   tone(155.6,t+.1,.7,'sawtooth',.06); tone(146.8,t+.1,.7,'sawtooth',.06); }
 
 /* ── the flip: free for anyone — the coin enters superposition ── */
-const alibis=['NO CAT IN HERE','JUST A BOX','MEOW? WHAT MEOW?','NO WARRANT, NO PEEK','STILL NOT A CAT'];
-let catches=0;
 function doFlip(){
   if(flipping || boxed) return;
-  $('boxLid').dataset.note=alibis[catches++ % alibis.length];
   const lift=hop.getBoundingClientRect().height;
   const start=getComputedStyle(hop).transform;
   flipping=true;
