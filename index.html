@@ -650,6 +650,24 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 #inviteURL{width:100%;font:14px system-ui;color:#ede2ff;border:1px solid #ffffff2b;background:#0e0a19;padding:13px;border-radius:12px;margin-bottom:14px}
 #sharePanel h2{padding:0 19px;font-size:22px}
 #sharePanel .fine{margin-bottom:0}
+#earn,.panel .method{
+  display:block;width:100%;border-radius:15px;text-align:left;
+  background:#ba94ff14;border-color:#bfa0ff42;color:#e6d6ff;padding:14px 16px;
+}
+#earn{margin:0 0 14px;font-weight:700}
+#earn span,.method::after{float:right;color:#ddbbff}
+#earn:hover,.panel .method:hover{background:#ba94ff25}
+#earnPanel h2,#minePanel h2{font-size:21px;padding-right:26px;text-align:left}
+.panel .method{position:relative;margin-top:16px;padding-right:34px}
+.method::after{content:'→';position:absolute;right:13px;top:calc(50% - 11px)}
+.method small{display:block;margin-top:4px;color:#d0c5e0}
+#mineStatus{color:#ffdb86;font-size:14px;text-align:left;margin:9px 0 15px}
+#feed{height:min(46dvh,350px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;text-align:left;border-block:1px solid #ffffff20;scrollbar-color:#896fbf transparent}
+#feed article{min-height:120px;padding:16px 10px;border-bottom:1px solid #ffffff14}
+#feed b{display:block;font-size:13px;color:#cbb1ff;margin-bottom:6px}
+#minePanel .dbtns{margin-top:16px}
+#mineAgain:disabled{display:none}
+#earnPanel .fine{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -758,6 +776,21 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 <div class="toast" id="toast"></div>
 
 
+<dialog class="panel" id="earnPanel" aria-labelledby="earnTitle">
+  <button class="close" id="closeEarn" aria-label="Close">×</button>
+  <h2 id="earnTitle">Earn Degen coins</h2>
+  <button class="method" id="earnShare"><strong>Share with friends!</strong><small>Earn 1–100 coins per friend’s flip.</small></button>
+  <button class="method" id="earnMine"><strong>Mine Degen coins by doomscrolling social media</strong><small>5 posts in our parody feed = 1 coin.</small></button>
+  <p class="fine">Not real money. No cash value.</p>
+</dialog>
+<dialog class="panel" id="minePanel" aria-labelledby="mineTitle">
+  <button class="close" id="closeMine" aria-label="Close">×</button>
+  <h2 id="mineTitle">Proof of scroll</h2>
+  <div id="mineStatus" role="status"></div>
+  <div id="feed" tabindex="0" aria-label="Parody social feed"></div>
+  <div class="dbtns"><button id="mineAgain">New feed</button><button class="dtake" id="mineDone">Back to game</button></div>
+</dialog>
+
 <dialog class="panel" id="sharePanel" aria-labelledby="shareTitle">
   <button class="close" id="closeShare" aria-label="Close">×</button>
   <h2 id="shareTitle">Invite friends</h2>
@@ -809,13 +842,14 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
     <button id="packBack">Back</button>
     <button class="dtake" id="buyPack">Buy for $100</button>
   </div>
-  <p class="fine">Checkout via Stripe · No cash value</p>
+  <p class="fine">Real charges via Stripe. Degen coins are not real money and can’t be cashed out.<br>Post-quantum encryption? The cat ate the key.</p>
 </dialog>
 
 <dialog class="panel sheet" id="sheet" aria-labelledby="shopTitle">
   <button class="close" aria-label="Close" id="closeShop">×</button>
   <h2 id="shopTitle">Buy Degen coins</h2>
   <p class="balance">Balance · <b id="shopBalance"></b></p>
+  <button id="earn" aria-haspopup="dialog">How to earn Degen coins <span aria-hidden="true">→</span></button>
   <div class="chips">
     <button class="chip" data-amt="1">
       <span class="stack" aria-hidden="true"><i>ψ</i></span>1 coin<strong>$1</strong>
@@ -830,7 +864,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       <span class="stack" aria-hidden="true"><i></i><i>ψ</i></span>20 coins<strong>$20</strong>
     </button>
   </div>
-  <p class="fine">Checkout via Stripe · No cash value</p>
+  <p class="fine">Real charges via Stripe. Degen coins are not real money and can’t be cashed out.<br>Post-quantum encryption? The cat ate the key.</p>
 </dialog>
 
 <script>
@@ -1130,7 +1164,7 @@ syncControls();
 /* ── the entangled deal: orbs in the felt, a twin box on offer ── */
 const dealWrap=$('dealWrap');
 $('closeDeal').onclick=()=>dealWrap.close();
-for(const dialog of [sheet,dealWrap,twinPack,stakePanel,$('sharePanel')]){
+for(const dialog of document.querySelectorAll('dialog.panel')){
   dialog.onclick=e=>{
     if(e.target!==dialog) return;
     const r=dialog.getBoundingClientRect();
@@ -1736,5 +1770,60 @@ function reveal(result, deal){
 }
 </script>
 <script src="/referrals.js"></script>
+<script>
+(()=>{
+  const earn=$('earnPanel'), mine=$('minePanel'), feed=$('feed'), again=$('mineAgain');
+  $('earn').onclick=()=>{ sheet.close(); earn.showModal(); };
+  $('closeEarn').onclick=()=>earn.close();
+  $('earnShare').onclick=()=>{ earn.close(); $('invite').click(); };
+  $('closeMine').onclick=$('mineDone').onclick=()=>mine.close();
+
+  const posts=[
+    ['@mean_reversion','My portfolio has reverted to the mean. The mean was zero.'],
+    ['@quant_cat','Backtested nine lives. Eight were out of sample.'],
+    ['@market_maker','I put a bid and an ask in the group chat. My mum liked both.'],
+    ['@risk_desk','We stress-tested the model. The model is fine. I need a week off.'],
+    ['@dark_pool','Someone turned the lights on. Volume collapsed.'],
+    ['@quant_cat','I knocked the price off the table to see where support was.'],
+    ['@high_frequency','Saved 3 microseconds on execution. Spent 40 minutes picking a chart colour.'],
+    ['@delta_neutral','Long coffee. Short sleep. Somehow still exposed to Monday.'],
+    ['@alpha_leak','My strategy stopped working the second I started using it.'],
+    ['@paper_hands','I sold at the top. Of the wrong chart.'],
+    ['@risk_desk','The stop loss worked perfectly. It stopped me from seeing the recovery.'],
+    ['@quant_cat','Diversified into two boxes. Turns out they’re entangled.']
+  ];
+  let cursor=0, credited=false;
+  function startFeed(){
+    credited=false;
+    again.disabled=true;
+    feed.replaceChildren();
+    for(let i=0;i<5;i++){
+      const [handle,copy]=posts[cursor++ % posts.length];
+      const post=document.createElement('article'), name=document.createElement('b');
+      name.textContent=handle;
+      post.append(name,copy);
+      feed.append(post);
+    }
+    feed.scrollTop=0;
+    $('mineStatus').textContent='Scroll through 5 posts for 1 coin ↓';
+    feed.focus({preventScroll:true});
+  }
+  feed.onscroll=()=>{
+    if(credited || !mine.open || !feed.scrollTop) return;
+    if(feed.scrollTop+feed.clientHeight<feed.scrollHeight-2){
+      const seen=[...feed.children].filter(post=>post.getBoundingClientRect().bottom<=feed.getBoundingClientRect().bottom+2).length;
+      $('mineStatus').textContent=seen+' / 5 posts · Keep scrolling ↓';
+      return;
+    }
+    credited=true;
+    setBalance(balance+1);
+    $('mineStatus').textContent='+1 Degen coin · Balance '+balance;
+    again.disabled=false;
+    chime();
+  };
+  $('earnMine').onclick=()=>{ earn.close(); mine.showModal(); startFeed(); };
+  again.onclick=startFeed;
+})();
+</script>
 </body>
 </html>
