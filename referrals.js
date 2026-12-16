@@ -69,7 +69,12 @@
   }catch{ /* Sharing a plain game link still works without persistent storage. */ }
 
   $('closeShare').onclick=()=>dialog.close();
-  button.onclick=async()=>{
+  button.onclick=openInvite;
+  $('earnShare').onclick=()=>{
+    $('earnPanel').close();
+    openInvite();
+  };
+  async function openInvite(){
     note.hidden=false;
     dialog.showModal();
     note.textContent='Preparing your link…';
