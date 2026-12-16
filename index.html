@@ -1071,8 +1071,8 @@ const OBSERVE = {
    Until links are pasted in, chips grant free demo coins.
    Balance persists in localStorage where available.
    Degen Coins never convert back to dollars — play money only.
-   Honor-system caveat: with no server, ?coins=N typed by hand also
-   credits. Fine for an arcade toy; a webhook backend fixes it.     */
+   The local checkout marker prevents accidental link credits. Only
+   a server-side Stripe check can verify payment. */
 const PAY_LINKS = {  /* LIVE links — real charges; checkout opens direct to Stripe */
   1:   'https://buy.stripe.com/cNi6oH5wkb7QaDNaKUd3i00',
   5:   'https://buy.stripe.com/6oUfZh2k80tccLV5qAd3i01',
@@ -1146,6 +1146,12 @@ bank.onclick=openSheet;
 function popupFlow(amt){
   const link=PAY_LINKS[amt];
   if(link){
+    try{
+      localStorage.setItem('degen_checkout_'+amt,'pending');
+    }catch{
+      alert('Enable browser storage before buying coins so your balance can be saved.');
+      return;
+    }
     saveBal(); awaitingPurchase=true;
     const w=window.open(link, 'degen_pay', 'popup,width=480,height=780');
     track('checkout_opened', {usd: amt, method: w?'popup':'redirect'});
@@ -1160,10 +1166,18 @@ document.querySelectorAll('.chip').forEach(c=>{
 /* returning from Stripe: credit purchased Degen Coins */
 (function(){
   const q=new URLSearchParams(location.search);
-  const bought=Math.min(1000, Math.floor(+q.get('coins')||0)); /* sane cap */
-  if(bought>0){
+  if(!q.has('coins')) return;
+  const bought=Number(q.get('coins'));
+  q.delete('coins');
+  history.replaceState(history.state,'',location.pathname+(q.size?'?'+q:'')+location.hash);
+  if(Object.hasOwn(PAY_LINKS,bought)){
+    // New players start at zero even if they arrive via a shared return URL.
+    const key='degen_checkout_'+bought;
+    try{
+      if(localStorage.getItem(key)!=='pending') return;
+      localStorage.removeItem(key);
+    }catch{ return; }
     setBalance(balance + bought);
-    history.replaceState({}, '', location.pathname); /* clean ?coins=N off the URL */
     toast.textContent=`+${bought} DEGEN COIN${bought>1?'S':''}`;
     toast.classList.add('go');
     setTimeout(()=>toast.classList.remove('go'), 3600);
