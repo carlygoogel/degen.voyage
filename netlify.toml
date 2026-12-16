@@ -1,0 +1,7 @@
+[build]
+  command = "mkdir -p dist && cp index.html referrals.js preview.png dist/"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"

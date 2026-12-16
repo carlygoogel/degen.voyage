@@ -714,8 +714,8 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 </head>
 <body>
 <div class="table"></div>
-<button tabindex="-1" class="orb o1" aria-label="Entangled coin heads"><span class="mcoin" aria-hidden="true"><svg viewBox="10 10 80 80"><use href="#headsDie"/></svg><svg viewBox="10 10 80 80"><use href="#headsDie"/></svg></span></button>
-<button tabindex="-1" class="orb o2" aria-label="Entangled coin tails"><span class="mcoin" aria-hidden="true"><svg viewBox="10 10 80 80"><use href="#tailsDie"/></svg><svg viewBox="10 10 80 80"><use href="#tailsDie"/></svg></span></button>
+<button tabindex="-1" class="orb o1" aria-label="Entangled coin heads"><span class="mcoin" aria-hidden="true"><svg viewBox="10 10 80 80"><use href="#headsDie"/></svg><svg viewBox="0 0 100 100"><text x="50" y="57" text-anchor="middle" fill="currentColor" font-family="monospace" font-weight="900" font-size="21" letter-spacing="1">DEGEN</text></svg></span></button>
+<button tabindex="-1" class="orb o2" aria-label="Entangled coin tails"><span class="mcoin" aria-hidden="true"><svg viewBox="10 10 80 80"><use href="#tailsDie"/></svg><svg viewBox="0 0 100 100"><text x="50" y="57" text-anchor="middle" fill="currentColor" font-family="monospace" font-weight="900" font-size="21" letter-spacing="1">DEGEN</text></svg></span></button>
 <canvas id="fx"></canvas>
 <div class="tint" id="tint"></div>
 
@@ -754,11 +754,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
         <div class="coin" id="coin">
           <div class="face heads">
             <svg viewBox="0 0 100 100" aria-hidden="true">
-              <g id="headsDie">
-              <g fill="currentColor" text-anchor="middle" font-family="monospace" font-weight="bold">
-                <text x="51" y="19" font-size="7" letter-spacing="2">DEGEN</text>
-                <text x="51" y="88" font-size="9" letter-spacing="2">HEADS</text>
-              </g>
+              <g id="headsDie" transform="translate(0 3)">
               <path fill="currentColor" d="M25 49 23 24Q24 20 29 23L43 33Q50 31 57 33L71 23Q76 20 77 24L75 49C85 83 15 83 25 49Z"/>
               <path fill="#ffdc79" d="M28 29 38 36 29 41ZM72 29 62 36 71 41ZM32 46Q44 45 45 55Q34 56 32 46M68 46Q56 45 55 55Q66 56 68 46M46 57H54L50 61Z"/>
               <path d="M50 60q-3 6-7 2m7-2q3 6 7 2" fill="none" stroke="#ffdc79" stroke-width="1.6"/>
@@ -769,10 +765,6 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
           <div class="face tails">
             <svg viewBox="0 0 100 100" aria-hidden="true">
               <g id="tailsDie">
-              <g fill="currentColor" text-anchor="middle" font-family="monospace" font-weight="bold">
-                <text x="51" y="19" font-size="7" letter-spacing="2">DEGEN</text>
-                <text x="51" y="88" font-size="9" letter-spacing="2">TAILS</text>
-              </g>
               <path fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" d="M32 66C86 73 81 21 51 30C37 34 43 48 52 44"/>
               <path stroke="#ffdc79" stroke-width="3" d="M38 59 39 73M46 58 49 72M55 56 61 69"/>
               </g>
@@ -1598,6 +1590,7 @@ function doFlip(){
   const lift=hop.getBoundingClientRect().height;
   const start=getComputedStyle(hop).transform;
   flipping=true;
+  dispatchEvent(new Event('degen:flip'));
   hideOrbs();
   stage.classList.remove('idle'); stage.classList.add('flipping');
   coinWrap.getAnimations().forEach(a=>a.cancel());
@@ -1664,7 +1657,6 @@ function doFlip(){
     box.classList.remove('enter','slam','spinshine');
     if(reduced) updateQmath();
     saveBox();
-    dispatchEvent(new Event('degen:flip'));
     track('coin_boxed', {side, wager});
   }, reduced ? D : D+320);
 }
