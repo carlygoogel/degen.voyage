@@ -191,10 +191,6 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
   100%{opacity:0;transform:scale(1.6) rotate(60deg)}
 }
 
-.strobe{position:fixed;inset:0;pointer-events:none;z-index:15;opacity:0;background:rgba(245,208,97,.1)}
-.flipping ~ .strobe, .strobe.go{animation:strobe .38s steps(2) infinite}
-@keyframes strobe{50%{opacity:1}}
-
 .tint{position:fixed;inset:0;pointer-events:none;z-index:18;opacity:0}
 .tint.win{background:radial-gradient(circle at 50% 40%, rgba(89,255,163,.25), transparent 70%);animation:tint 1.4s ease-out}
 .tint.loss{background:radial-gradient(circle at 50% 40%, rgba(255,77,94,.3), transparent 70%);animation:tint 1s ease-out}
@@ -207,41 +203,6 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
 }
 .mute.off{color:var(--dim);opacity:.5;text-decoration:line-through}
 .mute:active{transform:scale(.92)}
-
-/* ── jackpot celebration ── */
-.banner{
-  position:fixed;left:-4%;right:-4%;top:14%;z-index:32;pointer-events:none;
-  transform:rotate(-3deg) scaleX(0);opacity:0;
-  background:linear-gradient(180deg,#2a1c04,#171004);
-  border-top:4px solid var(--gold-2);border-bottom:4px solid var(--gold-2);
-  box-shadow:0 0 60px rgba(245,208,97,.5), inset 0 0 40px rgba(245,208,97,.15);
-  padding:10px 0 6px;text-align:center;
-}
-.banner::before,.banner::after{ /* chasing marquee bulbs */
-  content:"";position:absolute;left:0;right:0;height:8px;
-  background-image:radial-gradient(circle 3px, var(--gold-1) 45%, transparent 50%);
-  background-size:26px 8px;
-  animation:chase .35s steps(2) infinite;
-}
-.banner::before{top:6px}
-.banner::after{bottom:6px;animation-delay:.17s}
-@keyframes chase{50%{background-position-x:13px}}
-.banner .btext{
-  font-family:'Bebas Neue';font-size:min(17vw,84px);line-height:1;letter-spacing:.22em;text-indent:.22em;
-  background:linear-gradient(178deg,var(--gold-1),var(--gold-2) 45%,var(--gold-3));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 24px rgba(245,208,97,.8));
-  animation:btextPulse .5s ease-in-out infinite alternate;
-}
-@keyframes btextPulse{from{transform:scale(1)}to{transform:scale(1.05)}}
-.banner.go{animation:bannerIn 4.4s cubic-bezier(.2,1.3,.3,1) forwards}
-@keyframes bannerIn{
-  0%{transform:rotate(-3deg) scaleX(0);opacity:0}
-  8%{transform:rotate(-3deg) scaleX(1.06);opacity:1}
-  12%{transform:rotate(-3deg) scaleX(1)}
-  88%{transform:rotate(-3deg) scaleX(1);opacity:1}
-  100%{transform:rotate(-3deg) scaleX(1) translateY(-30px);opacity:0}
-}
 
 /* ── the mystery box ── */
 .box{
@@ -284,6 +245,11 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
   border:2px solid var(--gold-3);transform-origin:14% 100%;
   box-shadow:inset 0 3px 8px rgba(255,227,140,.28), 0 6px 14px rgba(0,0,0,.5);
   transition:transform .3s cubic-bezier(.3,1.2,.4,1);
+}
+.blid{display:grid;place-items:center}
+.boxed .blid::after{
+  content:attr(data-note);font:700 clamp(9px,1.35dvh,12px) monospace;
+  color:#ffdf96;letter-spacing:.08em;animation:rise .25s .15s forwards;opacity:0;
 }
 .box.catpeek .blid{transform:rotate(-56deg) translate(-18%,-64%)}
 .seam{
@@ -387,13 +353,11 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
     radial-gradient(circle at 76% 36%,#f2ead9 0 10%,transparent 12%);
   box-shadow:0 0 0 2px rgba(245,208,97,.22);
 }
-/* the shining gold spin after the catch */
-.box.spinshine{animation:boxSpin 1s cubic-bezier(.25,.8,.3,1)}
-@keyframes boxSpin{
-  0%{transform:translate(-50%,-46%) perspective(700px) rotateY(0)}
-  30%{filter:brightness(1.7) drop-shadow(0 0 36px rgba(245,208,97,.95))}
-  70%{filter:brightness(1.35) drop-shadow(0 0 28px rgba(255,243,196,.8))}
-  100%{transform:translate(-50%,-46%) perspective(700px) rotateY(720deg)}
+/* A small burp gives away the cat inside. */
+.box.spinshine .bwrap{animation:hiccup .32s ease-out}
+@keyframes hiccup{
+  28%{transform:scale(1.06,.92) translateY(4%)}
+  60%{transform:scale(.97,1.04) translateY(-4%) rotate(-2deg)}
 }
 
 /* ── two entangled coins, spinning in anti-phase, flanking the table ── */
@@ -634,12 +598,6 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
 }
 
 /* ── result layer ── */
-.flash{
-  position:fixed;inset:0;background:radial-gradient(circle at 50% 42%, rgba(255,244,200,.95), rgba(245,208,97,.35) 45%, transparent 75%);
-  opacity:0;pointer-events:none;z-index:20;
-}
-.flash.go{animation:flash .55s ease-out}
-@keyframes flash{12%{opacity:1}100%{opacity:0}}
 .ring{
   position:absolute;left:50%;top:50%;width:20px;height:20px;border-radius:50%;
   border:3px solid var(--gold-1);transform:translate(-50%,-50%);
@@ -656,7 +614,7 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
 }
 .verdict .word{
   font-family:'Bebas Neue';font-size:min(26vw,120px);letter-spacing:.1em;line-height:1;
-  opacity:0;transform:scale(2.6);
+  opacity:0;transform:translateY(10px);
   background:linear-gradient(178deg,var(--gold-1),var(--gold-2) 45%,var(--gold-3));
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 0 30px rgba(245,208,97,.55));
@@ -666,16 +624,7 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
 }
 .verdict .payout.win{color:var(--win);text-shadow:0 0 22px rgba(89,255,163,.5)}
 .verdict .payout.loss{color:var(--loss);text-shadow:0 0 22px rgba(255,77,94,.4)}
-.verdict.go .word{animation:stamp .7s cubic-bezier(.2,1.4,.3,1) forwards}
-.verdict.go .payout{animation:rise .5s .28s ease-out forwards}
-@keyframes stamp{
-  0%{opacity:0;transform:scale(2.6) rotate(-4deg)}
-  60%{opacity:1;transform:scale(.94) rotate(1deg)}
-  100%{opacity:1;transform:scale(1) rotate(0)}
-}
 @keyframes rise{to{opacity:1;transform:translateY(0)}}
-.verdict.out .word{animation:fadeUp .45s ease-in forwards}
-.verdict.out .payout{animation:fadeUp .45s ease-in forwards}
 @keyframes fadeUp{to{opacity:0;transform:translateY(-26px) scale(.92)}}
 canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:25}
 
@@ -685,15 +634,6 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:25}
 .stage.win .beams{opacity:.95}
 .stage.win .beams i{animation-duration:5s}
 .stage.win .beams i:nth-child(2){animation-duration:7s}
-.coin-wrap.winpop{animation:winPop .85s cubic-bezier(.16,1.5,.3,1)}
-@keyframes winPop{35%{transform:scale(1.15)}70%{transform:scale(.97)}}
-.edgeglow{
-  position:fixed;inset:0;pointer-events:none;z-index:16;opacity:0;
-  box-shadow:inset 0 0 110px 24px rgba(245,208,97,.32), inset 0 0 30px rgba(255,243,196,.2);
-}
-.edgeglow.go{animation:edgePulse .82s ease-in-out 5}
-@keyframes edgePulse{50%{opacity:1}}
-
 /* ── payment toast ── */
 .toast{
   position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));z-index:60;
@@ -719,6 +659,46 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:25}
 @media (prefers-reduced-motion: reduce){
   *{animation-duration:.01ms !important;transition-duration:.15s !important}
 }
+
+header{align-items:center}
+.wordmark{font-size:clamp(23px,7vw,32px);font-weight:800;animation:none}
+.bank{white-space:nowrap;padding:6px 10px}
+.bank .lbl{letter-spacing:.16em}
+.side-btn{font-size:20px;font-weight:700;letter-spacing:.12em}
+.side-btn.sel{box-shadow:0 4px 15px #d4a02033}
+.coach{transition:opacity .18s;font-size:13px}
+.coin{--d:min(60vw,29dvh,242px)}
+.box{width:min(56vw,25dvh,220px)}
+.hop{transition:scale .32s,translate .32s}
+.revealing.settled .coin-wrap{opacity:1}
+.settled .hop{scale:.70;translate:0 -9dvh}
+.verdict{position:absolute;inset:calc(50% + 3dvh) 0 auto;gap:5px}
+.verdict .word{font:800 clamp(24px,5dvh,42px)/1 'Bebas Neue',sans-serif;letter-spacing:.08em}
+.verdict.go .word{animation:rise .26s ease-out forwards}
+.verdict.go .payout,.verdict.go .quip{animation:rise .24s .12s ease-out forwards}
+.verdict .quip,.terms{font:500 14px/1.4 system-ui;color:#fff1d4;opacity:0}
+.verdict.go .quip{animation-delay:.26s;text-shadow:0 1px 5px black}
+.verdict .payout{text-shadow:0 2px 6px black}
+.verdict.go::before{content:"";position:absolute;inset:-18px 0;z-index:-1;background:radial-gradient(ellipse,#09070bed,transparent 72%)}
+.verdict.out{animation:fadeUp .22s ease-in forwards}
+.terms{z-index:29;background:radial-gradient(ellipse,#09070b 40%,transparent 74%);padding:8px 28px;margin-top:-8px;position:absolute;top:calc(50% + min(28vw,12.5dvh,110px) + 16px);text-align:center;transition:opacity .25s;pointer-events:none}
+.boxed .terms{opacity:1}
+.terms strong{display:block;font-size:16px;margin-bottom:4px;color:var(--gold-2)}
+.flipping .beams{opacity:.42}
+.box.enter .bwrap{animation-duration:.32s}
+.cat{transition-duration:.29s}
+.box.gone{animation-duration:.34s}
+@media(max-height:720px){
+ .controls{gap:8px}
+ .side-btn{padding:10px 0}
+ .terms,.verdict .quip{font-size:12px}
+ .terms strong{font-size:14px}
+ .verdict{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hop,.coach,.box,.bwrap,.beams i,.sheen::after{animation:none!important;transition:none!important}
+ .verdict.go>*{animation:none!important;opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -726,10 +706,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:25}
 <button class="orb o1" aria-label="Entangled coin heads"><i class="mcoin">H</i></button>
 <button class="orb o2" aria-label="Entangled coin tails"><i class="mcoin">T</i></button>
 <canvas id="fx"></canvas>
-<div class="flash" id="flash"></div>
-<div class="strobe" id="strobe"></div>
 <div class="tint" id="tint"></div>
-<div class="edgeglow" id="edgeglow"></div>
 
 <div class="stage idle" id="stage">
   <header>
@@ -749,6 +726,12 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:25}
     <div class="ring" id="ring"></div>
     <div class="ring" id="ring2"></div>
     <div class="ring" id="ring3"></div>
+    <div class="terms" id="terms"></div>
+    <div class="verdict" id="verdict" aria-live="polite">
+      <div class="word" id="verdictWord"></div>
+      <div class="payout" id="verdictPay"></div>
+      <div class="quip" id="quip"></div>
+    </div>
     <div class="hop" id="hop">
       <div class="coin-wrap" id="coinWrap">
         <div class="coin" id="coin">
@@ -778,7 +761,7 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:25}
             </div>
           </div>
         </div>
-        <div class="blid" id="boxLid"></div>
+        <div class="blid" id="boxLid" data-note="NO CAT IN HERE"></div>
         <div class="seam"></div>
         <div class="bbody"></div>
         <div class="paw"></div>
@@ -800,16 +783,11 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:25}
         <button class="wg" data-w="20">20</button>
       </div>
       <button class="qinfo" id="qinfo" aria-label="How observation odds work">i</button>
-      <div class="qtip" id="qtip">The more you place, the more you tip the collapsed universal state in your favor.</div>
+      <div class="qtip" id="qtip">A loss costs your stake. A win returns your stake plus the gain shown. Higher stakes improve the odds.</div>
     </div>
   </div>
 </div>
 
-<div class="verdict" id="verdict">
-  <div class="word" id="verdictWord">HEADS</div>
-  <div class="payout" id="verdictPay">+0</div>
-</div>
-<div class="banner" id="banner"><div class="btext" id="bannerText">WINNER</div></div>
 <div class="toast" id="toast"></div>
 <div class="coach" id="coach"></div>
 
@@ -847,10 +825,10 @@ canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:25}
 const $ = id => document.getElementById(id);
 const stage=$('stage'), coin=$('coin'), hop=$('hop'), coinWrap=$('coinWrap');
 const balanceEl=$('balance'), bank=$('bank');
-const sheet=$('sheet'), scrim=$('scrim'), flash=$('flash'), ring=$('ring');
+const sheet=$('sheet'), scrim=$('scrim'), ring=$('ring');
 const verdict=$('verdict'), verdictWord=$('verdictWord'), verdictPay=$('verdictPay');
-const shadow=$('coinShadow'), strobe=$('strobe'), tint=$('tint'), rays=$('rays'), muteBtn=$('mute');
-const edgeglow=$('edgeglow'), toast=$('toast'), bannerText=$('bannerText');
+const shadow=$('coinShadow'), tint=$('tint'), rays=$('rays'), muteBtn=$('mute');
+const toast=$('toast');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let balance=0, wager=1, side='heads', rot=0, flipping=false;
@@ -940,7 +918,7 @@ addEventListener('pagehide', ()=>{ if(pendingCredit){ balance+=pendingCredit; pe
 function loadBal(){ try{ return Math.max(0, +localStorage.getItem('degen_bal') || 0); }catch(e){ return 0; } }
 
 /* ── balance ── */
-balance=loadBal(); 
+balance=loadBal();
 /* the coin itself is the toss button (tapping while broke opens the buy sheet) */
 function setBalance(v, animate=true){
   v=Math.max(0, Math.round(v));
@@ -1030,6 +1008,7 @@ box.onclick=()=>doReveal();
 /* the live wavefunction: amplitudes are √p, leaning toward the paid side */
 function updateQmath(){
   const t=OBSERVE[wager]||OBSERVE[1];
+  $('terms').innerHTML=`<strong>Tap the box to spend ${wager} coin${wager===1?'':'s'}</strong>${Math.round(t.p*100)}% chance to win · +${t.pay-wager} net on a win`;
   const A=Math.sqrt(t.p).toFixed(2), B=Math.sqrt(1-t.p).toFixed(2);
   qmath.classList.remove('snap');
   qmath.innerHTML = side==='heads'
@@ -1056,7 +1035,7 @@ function updateQmath(){
 });
 document.querySelectorAll('.wg').forEach(b=>{
   b.onclick=()=>{
-    if(flipping) return; /* the stake can still change on a sealed box */
+    if(flipping || !boxed) return; /* the stake can still change on a sealed box */
     document.querySelectorAll('.wg').forEach(x=>x.classList.remove('sel'));
     b.classList.add('sel'); wager=+b.dataset.w;
     updateQmath();
@@ -1079,7 +1058,7 @@ document.querySelectorAll('.wg').forEach(b=>{
   }catch(e){}
 })();
 
-/* ── the words: three short captions after every spin ── */
+/* First flip hint */
 let coachOff=false; /* gates only the very first TAP TO FLIP nudge */
 try{ coachOff = !!localStorage.getItem('degen_coach'); }catch(e){}
 function coachAt(el, text, below){
@@ -1094,20 +1073,13 @@ function coachHide(){
   $('sides').classList.remove('hi'); $('wagers').classList.remove('hi');
 }
 function coachDone(){
+  qtip.classList.remove('show');
   if(!coachOff){ coachOff=true; try{ localStorage.setItem('degen_coach','1'); }catch(e){} }
   coachHide();
 }
-function boxCaptions(){
-  if(!boxed) return;
-  coachAt(box,'PREDICT TO COLLAPSE', true);
-  setTimeout(()=>{ if(!boxed) return; coachHide(); qtip.classList.add('show'); $('qinfo').classList.add('hi'); }, 1800);
-  setTimeout(()=>{ qtip.classList.remove('show'); $('qinfo').classList.remove('hi'); }, 4600);
-}
 setTimeout(()=>{
-  if(flipping) return;
-  if(boxed) boxCaptions();
-  else if(!coachOff) coachAt(coinWrap,'TAP TO FLIP');
-}, 900);
+  if(!flipping && !boxed && !coachOff) coachAt(coinWrap,'TAP TO FLIP');
+}, 350);
 
 /* ── the entangled deal: orbs in the felt, a twin box on offer ── */
 const dealWrap=$('dealWrap');
@@ -1170,27 +1142,31 @@ function startDeal(){
          {transform:'translateY(0) scale(1)', opacity:1}],
         {duration:650, fill:'forwards', easing:'cubic-bezier(.2,1.1,.3,1)'});
     }
-    coin.style.transition='transform .7s cubic-bezier(.2,.9,.25,1)';
+    coin.style.transition=reduced?'none':'transform .7s cubic-bezier(.2,.9,.25,1)';
     requestAnimationFrame(()=>coin.style.transform=`rotateX(${rot}deg)`);
+    $('quip').textContent='Remember this face.';
+    box.classList.add('gone');
+    stage.classList.add('settled');
     verdictWord.textContent=dealYourFace.toUpperCase();
     verdictPay.textContent=''; verdictPay.className='payout';
     verdict.classList.remove('out','go'); void verdict.offsetWidth; verdict.classList.add('go');
   }, t1+(reduced?30:250));
   /* then: your coin fades and the sealed twin arrives */
   setTimeout(()=>{
-    verdict.classList.add('out'); setTimeout(()=>verdict.classList.remove('go','out'),450);
+    verdict.classList.add('out'); setTimeout(()=>verdict.classList.remove('go','out'),240);
     if(!reduced) coinWrap.animate([{opacity:1},{opacity:0}],{duration:400, fill:'forwards'});
-    box.classList.remove('open'); box.classList.add('twin');
+    stage.classList.remove('settled');
+    box.classList.remove('open','gone'); box.classList.add('twin');
     boxLabel.textContent='TWIN';
     box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
     thump();
     qmath.innerHTML='⟨twin|you⟩ = 0.75';
     if(!reduced) for(let i=0;i<4;i++) spawnGlyph();
-  }, t1+(reduced?90:2100));
+  }, t1+(reduced?1450:1980));
   setTimeout(()=>{
     dealPicking=true;
     coachAt($('sides'),'PREDICT THE TWIN'); $('sides').classList.add('hi');
-  }, t1+(reduced?130:2700));
+  }, t1+(reduced?1720:2380));
 }
 function resolveTwin(){
   const match = Math.random() < .75;
@@ -1212,18 +1188,18 @@ function resolveTwin(){
       coinWrap.animate(
         [{transform:'translateY(17vh) scale(.32)', opacity:0},
          {transform:'translateY(0) scale(1)', opacity:1}],
-        {duration:750, fill:'forwards', easing:'cubic-bezier(.2,1.1,.3,1)'});
+        {duration:680, fill:'forwards', easing:'cubic-bezier(.2,1.1,.3,1)'});
     }
     shadow.animate([{opacity:0},{opacity:1}],{duration:600, fill:'forwards'});
-    coin.style.transition='transform .85s cubic-bezier(.2,.9,.25,1)';
+    coin.style.transition=reduced?'none':'transform .70s cubic-bezier(.2,.9,.25,1)';
     requestAnimationFrame(()=>coin.style.transform=`rotateX(${rot}deg)`);
-  }, t+(reduced?20:300));
-  setTimeout(()=>box.classList.add('gone'), t+(reduced?40:740));
+  }, t+(reduced?20:130));
+  setTimeout(()=>box.classList.add('gone'), t+(reduced?40:470));
   setTimeout(()=>{
     box.classList.remove('open','gone','twin'); boxLabel.textContent='OBSERVE';
     stage.classList.remove('revealing');
     reveal(twinFace, {win:20, lose:100});
-  }, t+(reduced?80:1100));
+  }, t+(reduced?80:880));
 }
 
 /* ── confetti ── */
@@ -1267,7 +1243,7 @@ for(let i=0;i<40;i++) dust.push({x:Math.random()*innerWidth, y:Math.random()*inn
 function burst(win){
   const cx=innerWidth/2, cy=innerHeight*0.42;
   const golds=['#fff3c4','#f5d061','#c9931a','#ffe89a','#b8860b'];
-  const n = win?160:36;
+  const n = win?48:36;
   for(let i=0;i<n;i++){
     const a=Math.random()*Math.PI*2, sp=(win?7:4)+Math.random()*(win?10:4);
     parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-(win?4:2),
@@ -1313,8 +1289,8 @@ function spawnGlyph(){
     c:Math.random()<.55?'#f5d061':'#a78bff', life, max:life, x:0, y:0});
 }
 setInterval(()=>{
-  if(!reduced && (stage.classList.contains('boxed')||stage.classList.contains('boxing'))
-     && parts.filter(p=>p.q).length<14) spawnGlyph();
+  if(!reduced && stage.classList.contains('boxing')
+     && parts.filter(p=>p.q).length<5) spawnGlyph();
 }, 380);
 
 /* winnings physically fly from the coin into the bank, one ding each */
@@ -1324,7 +1300,7 @@ function flyToBank(n, done){
   const cx=innerWidth/2, cy=innerHeight*.42;
   let arrived=0;
   for(let i=0;i<n;i++){
-    parts.push({fly:true, t:-i*.09, dur:.75+Math.random()*.35, life:1, ph:Math.random()*7,
+    parts.push({fly:true, t:-i*.065, dur:.52+Math.random()*.14, life:1, ph:Math.random()*7,
       x0:cx+(Math.random()-.5)*90, y0:cy+(Math.random()-.5)*70,
       mx:cx+(Math.random()-.5)*innerWidth*.7, my:cy-120-Math.random()*160,
       x1:tx, y1:ty, x:cx, y:cy, s:6+Math.random()*3,
@@ -1353,7 +1329,7 @@ function firework(x,y){
   }
 }
 function fireworkShow(){
-  for(let i=0;i<7;i++){
+  for(let i=0;i<4;i++){
     setTimeout(()=>{
       firework(innerWidth*(0.12+Math.random()*0.76),
                innerHeight*(0.08+Math.random()*0.35));
@@ -1362,13 +1338,17 @@ function fireworkShow(){
     }, 200+i*430);
   }
 }
-(function loop(){
+let lastFrame=performance.now();
+(function loop(now=performance.now()){
+  const elapsed=Math.max(0,now-lastFrame);
+  lastFrame=now;
+  const dt=Math.min(4,elapsed*.06);
   ctx.clearRect(0,0,innerWidth,innerHeight);
   /* ambient floating gold dust */
   const t=performance.now()/1000;
   drawThread(t);
   for(const d of dust){
-    d.y+=d.vy; d.x+=d.vx+Math.sin(t+d.ph)*.15;
+    d.y+=d.vy*dt; d.x+=(d.vx+Math.sin(t+d.ph)*.15)*dt;
     if(d.y<-4){d.y=innerHeight+4; d.x=Math.random()*innerWidth;}
     ctx.globalAlpha=d.a*(0.6+0.4*Math.sin(t*2+d.ph));
     ctx.fillStyle='#f5d061';
@@ -1379,7 +1359,7 @@ function fireworkShow(){
   for(const p of parts){
     /* homing coins: quadratic bezier from coin to bank, sparkling as they go */
     if(p.fly){
-      p.t+=0.0166/p.dur;
+      p.t+=elapsed/1000/p.dur;
       if(p.t>=1){ if(!p.done){ p.done=1; p.life=0; p.cb&&p.cb(); } continue; }
       if(p.t<=0) continue; /* staggered launch */
       const u=p.t*p.t*(3-2*p.t), v=1-u;
@@ -1395,7 +1375,7 @@ function fireworkShow(){
       continue;
     }
     if(p.q){ /* orbiting quantum glyphs */
-      p.a+=p.va; p.life-=0.006;
+      p.a+=p.va*dt; p.life-=0.006*dt;
       p.x=p.cx+Math.cos(p.a)*p.rx; p.y=p.cy+Math.sin(p.a)*p.ry*.8;
       ctx.save();
       ctx.globalAlpha=Math.max(0,Math.min(1,p.life,(p.max-p.life)*4))*.85;
@@ -1405,9 +1385,9 @@ function fireworkShow(){
       ctx.restore();
       continue;
     }
-    if(p.star){ p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life-=0.016; }
-    else if(p.ribbon){ p.vy+=0.11; p.vy*=.985; p.vx*=.972; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life-=0.009; }
-    else { p.vy+=0.28; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.vx*=.985; p.life-=0.011; }
+    if(p.star){ p.x+=p.vx*dt; p.y+=p.vy*dt; p.r+=p.vr*dt; p.life-=0.016*dt; }
+    else if(p.ribbon){ p.vy+=0.11*dt; p.vy*=.985**dt; p.vx*=.972**dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.r+=p.vr*dt; p.life-=0.009*dt; }
+    else { p.vy+=0.28*dt; p.x+=p.vx*dt; p.y+=p.vy*dt; p.r+=p.vr*dt; p.vx*=.985**dt; p.life-=0.011*dt; }
     ctx.save(); ctx.globalAlpha=Math.min(1,Math.max(0,p.life)); ctx.translate(p.x,p.y); ctx.rotate(p.r);
     ctx.fillStyle=p.c;
     if(p.star){
@@ -1553,8 +1533,13 @@ function loseThud(){ if(!musicOn)return; audio(); const t=AC.currentTime;
   tone(155.6,t+.1,.7,'sawtooth',.06); tone(146.8,t+.1,.7,'sawtooth',.06); }
 
 /* ── the flip: free for anyone — the coin enters superposition ── */
+const alibis=['NO CAT IN HERE','JUST A BOX','MEOW? WHAT MEOW?','NO WARRANT, NO PEEK','STILL NOT A CAT'];
+let catches=0;
 function doFlip(){
   if(flipping || boxed) return;
+  $('boxLid').dataset.note=alibis[catches++ % alibis.length];
+  const lift=hop.getBoundingClientRect().height;
+  const start=getComputedStyle(hop).transform;
   flipping=true;
   coachHide(); hideOrbs();
   stage.classList.remove('idle'); stage.classList.add('flipping');
@@ -1564,21 +1549,22 @@ function doFlip(){
   const spins = 5 + Math.floor(Math.random()*3);
   rot += spins*360 + 90 + Math.floor(Math.random()*180); /* ends mid-spin — never readable */
 
-  const dur = reduced ? 0.3 : 2.2, D = dur*1000;
-  if(!reduced){ strobe.classList.add('go'); }
-  riser(dur);
-  hop.animate([
-    {transform:'translateY(0)'},
-    {transform:'translateY(-38vh)', offset:.46, easing:'cubic-bezier(.33,1,.68,1)'},
-    {transform:'translateY(0)', easing:'cubic-bezier(.55,0,.8,.6)'}
-  ],{duration:D, fill:'forwards'});
-  shadow.animate([
-    {transform:'translateX(-50%) scale(1)', opacity:1},
-    {transform:'translateX(-50%) scale(.45)', opacity:.35, offset:.46},
-    {transform:'translateX(-50%) scale(1)', opacity:0}
-  ],{duration:D, fill:'forwards'});
-  coin.style.transition=`transform ${dur}s cubic-bezier(.18,.85,.22,1)`;
-  requestAnimationFrame(()=>coin.style.transform=`rotateX(${rot}deg)`);
+  const D = reduced ? 120 : 1620;
+  box.classList.remove('open','gone','deny','twin');
+  if(!reduced){
+    const height=Math.min(innerWidth*.56,innerHeight*.25,220)/1.18;
+    const pawX=height*1.18*.315, pawY=-height*1.26;
+    riser(D*.72/1000);
+    hop.animate([
+      {transform:start,easing:'cubic-bezier(.2,.75,.4,1)'},
+      {transform:`translateY(${-Math.min(innerHeight*.30,lift*1.18)}px) scale(.48)`,offset:.48,easing:'ease-in'},
+      {transform:`translate(${pawX}px,${pawY}px) scale(.21)`,offset:.92},
+      {transform:`translate(${pawX}px,${pawY+14}px) scale(.06)`,opacity:0}
+    ],{duration:D*.72});
+    coinWrap.animate([{opacity:1},{opacity:0}],{delay:D*.66,duration:D*.06,fill:'forwards'});
+  }
+  coin.style.transition=reduced?'none':`transform ${D*.72}ms linear`;
+  coin.style.transform=`rotateX(${rot}deg)`;
 
   const boxMid = ()=>{ const r=box.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height/2, t:r.top}; };
   if(!reduced){
@@ -1588,50 +1574,40 @@ function doFlip(){
       boxLabel.textContent='OBSERVE';
       stage.classList.add('boxing');
       box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
-    }, D*.5);
+    }, D*.25);
     /* …the cat pops up, all eyes on the coin… */
     setTimeout(()=>{
       box.classList.add('catpeek'); mew();
       const m=boxMid(); spawnStars(10, m.x, m.t-40, 150);
-    }, D*.56);
+    }, D*.36);
     /* …paw out… */
-    setTimeout(()=>box.classList.add('catch'), D*.62);
-    /* …the coin drops into the waiting paw… */
-    setTimeout(()=>{
-      coinWrap.animate(
-        [{transform:'translateY(0) scale(1)', opacity:1},
-         {transform:'translateY(13vh) scale(.3)', opacity:0}],
-        {duration:D*.14, fill:'forwards', easing:'ease-in'});
-    }, D*.6);
+    setTimeout(()=>box.classList.add('catch'), D*.52);
     /* …caught — sparkle, and the cat ducks back in with it… */
     setTimeout(()=>{
-      const m=boxMid(); spawnStars(7, m.x, m.t-30, 90); ding(4);
+      const paw=box.querySelector('.paw').getBoundingClientRect();
+      spawnStars(7, paw.left+paw.width/2, paw.top, 60); ding(4);
       box.classList.remove('catch');
-    }, D*.74);
-    setTimeout(()=>box.classList.remove('catpeek'), D*.8);
+    }, D*.72);
+    setTimeout(()=>box.classList.remove('catpeek'), D*.74);
     /* …lid slams… */
     setTimeout(()=>{
       box.classList.add('slam'); thump();
       stage.classList.add('shake'); setTimeout(()=>stage.classList.remove('shake'),420);
     }, D*.88);
-    /* …and the sealed box does its shining spin */
+    /* One last hiccup. */
     setTimeout(()=>{
-      strobe.classList.remove('go');
       box.classList.remove('enter','slam');
       box.classList.add('spinshine'); shimmer();
-      const m=boxMid(); spawnStars(14, m.x, m.y, 240);
+      const m=boxMid(); spawnStars(5, m.x, m.y, 200);
     }, D);
   }
   setTimeout(()=>{
-    strobe.classList.remove('go');
     flipping=false; boxed=true;
     stage.classList.remove('flipping','boxing'); stage.classList.add('boxed');
     box.classList.remove('enter','slam','spinshine');
     updateQmath(); saveBox(); scheduleOrbs();
-    if(!reduced) for(let i=0;i<5;i++) spawnGlyph();
-    boxCaptions();
     track('coin_boxed', {side, wager});
-  }, reduced ? D : D+1000);
+  }, reduced ? D : D+320);
 }
 
 /* ── observation: pay, the wavefunction collapses, weighted by the fee ── */
@@ -1651,7 +1627,7 @@ function doReveal(){
   stage.classList.remove('boxed'); stage.classList.add('flipping','revealing');
 
   /* the superposition tears: aura flickers between outcomes, math scrambles */
-  box.classList.add('collapsing'); riser(reduced?.2:.85);
+  box.classList.add('collapsing'); riser(reduced?.1:.48);
   parts.forEach(p=>{ if(p.q){ p.va*=8; p.life=Math.min(p.life,.5); } });
   let scramble=null;
   if(!reduced){
@@ -1661,7 +1637,7 @@ function doReveal(){
     }, 65);
   }
 
-  const tCollapse = reduced?60:800;
+  const tCollapse = reduced?60:480;
   setTimeout(()=>{
     clearInterval(scramble);
     box.classList.remove('collapsing'); box.classList.add('open');
@@ -1679,18 +1655,18 @@ function doReveal(){
       coinWrap.animate(
         [{transform:'translateY(17vh) scale(.32)', opacity:0},
          {transform:'translateY(0) scale(1)', opacity:1}],
-        {duration:750, fill:'forwards', easing:'cubic-bezier(.2,1.1,.3,1)'});
+        {duration:680, fill:'forwards', easing:'cubic-bezier(.2,1.1,.3,1)'});
     }
     shadow.animate([{opacity:0},{opacity:1}],{duration:600, fill:'forwards'});
-    coin.style.transition='transform .85s cubic-bezier(.2,.9,.25,1)';
+    coin.style.transition=reduced?'none':'transform .70s cubic-bezier(.2,.9,.25,1)';
     requestAnimationFrame(()=>coin.style.transform=`rotateX(${rot}deg)`);
-  }, reduced?80:tCollapse+300);
-  setTimeout(()=>box.classList.add('gone'), reduced?100:tCollapse+740);
+  }, reduced?80:tCollapse+130);
+  setTimeout(()=>box.classList.add('gone'), reduced?100:tCollapse+470);
   setTimeout(()=>{
     box.classList.remove('open','gone');
     stage.classList.remove('revealing');
     reveal(result);
-  }, reduced?160:tCollapse+1100);
+  }, reduced?160:tCollapse+880);
 }
 
 /* staggered shockwave rings */
@@ -1710,40 +1686,42 @@ function countPayout(target){
   })(t0);
 }
 
+const lines={
+  win:['The cat would like 15%.','You were right. The cat is appealing.','The cat has added you as a dependent.','Your financial advisor is purring.'],
+  loss:['The cat bought a tiny yacht.','You funded 0.003 seconds of zoomies.','The cat has marked this as a gift.','Your coin is under the fridge now.']
+};
+const lineIndex={win:0,loss:0};
+let previousWin=null;
 function reveal(result, deal){
+  stage.classList.add('settled');
   const win = result===side;
   const tier = OBSERVE[wager]||OBSERVE[1];
   const net = deal ? (win ? deal.win : -deal.lose)
                    : (win ? tier.pay - wager : -wager); /* certainty was bought, value wasn't */
   const stake = deal ? deal.lose : wager;
   track('coin_flip', {wager: stake, side, result, win, deal: !!deal, balance_after: balance + net});
-  strobe.classList.remove('go');
-  /* impact */
-  flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
-  ringBlast(win?3:1);
-  if(!reduced){ stage.classList.add('shake'); setTimeout(()=>stage.classList.remove('shake'),480); }
-  burst(win);
-  tint.className='tint '+(win?'win':'loss'); void tint.offsetWidth;
-  const banner=$('banner');
-  if(win){
-    stage.classList.add('win'); /* coin glows gold, beams spin up */
-    bannerText.textContent = (deal || wager>=20) ? 'JACKPOT' : 'WINNER';
-    rays.classList.remove('go'); void rays.offsetWidth; rays.classList.add('go');
-    setTimeout(()=>{rays.classList.remove('go'); void rays.offsetWidth; rays.classList.add('go');},1700);
-    if(!reduced){
-      coinWrap.classList.add('winpop'); setTimeout(()=>coinWrap.classList.remove('winpop'),900);
-      edgeglow.classList.remove('go'); void edgeglow.offsetWidth; edgeglow.classList.add('go');
-      spawnStars(16, innerWidth/2, innerHeight*.42, 260);
-      cannon(true); cannon(false);
-      if(wager>=10) setTimeout(()=>{ cannon(true); cannon(false); }, 900);
-      coinRain(); setTimeout(coinRain,600); setTimeout(coinRain,1300); setTimeout(coinRain,2100);
-      fireworkShow();
-      banner.classList.remove('go'); void banner.offsetWidth; banner.classList.add('go');
+
+  tint.className='tint '+(win?'win':'loss');
+  if(!reduced){
+    ringBlast(win?2:1);
+    if(win){
+      stage.classList.add('win');
+      rays.classList.remove('go'); void rays.offsetWidth; rays.classList.add('go');
+      burst(true);
+      if(deal || wager>=10){ cannon(true); cannon(false); }
+      if(deal){ coinRain(); fireworkShow(); }
     }
-    winJingle(); shimmer(); setTimeout(winJingle,1400);
-  } else {
-    loseThud();
   }
+  if(win) winJingle(); else loseThud();
+  const kind=win?'win':'loss';
+  const pool=lines[kind];
+  let joke=pool[lineIndex[kind]++ % pool.length];
+  if(deal) joke=win?'Two cats. One alibi.':'Both cats deny knowing each other.';
+  else if(!win && previousWin===true) joke='The cat has collected its consulting fee.';
+  else if(win && previousWin===false) joke='The cat coughed up a refund.';
+  else if(!win && side==='tails' && lineIndex.loss%3===1) joke='The cat sat on tails.';
+  previousWin=win;
+  $('quip').textContent=joke;
   if(navigator.vibrate) navigator.vibrate(win?[30,40,80,60,120]:60);
 
   /* verdict stamp */
@@ -1751,28 +1729,33 @@ function reveal(result, deal){
   verdictPay.textContent = win ? '+0' : `-${stake}`;
   verdictPay.className = 'payout ' + (win?'win':'loss');
   verdict.classList.remove('out','go'); void verdict.offsetWidth; verdict.classList.add('go');
-  if(win) setTimeout(()=>countPayout(net), 300);
+  if(win && reduced) verdictPay.textContent='+'+net;
+  else if(win) setTimeout(()=>countPayout(net), 180);
 
   /* win: the net winnings fly into the bank and count up;
      loss: the observation fee drops out at the moment of impact */
   if(win){
     pendingCredit = net;
-    const credit = ()=>{ if(!pendingCredit) return; const amt=pendingCredit; pendingCredit=0; setBalance(balance + amt); };
-    if(reduced){ setTimeout(credit, 350); }
+    let credited=false;
+    const credit = ()=>{ if(credited || !pendingCredit) return; credited=true; const amt=pendingCredit; pendingCredit=0; setBalance(balance + amt); };
+    // Background tabs can suspend the canvas before the coins arrive.
+    setTimeout(credit,1750);
+    if(reduced) credit();
     else setTimeout(()=>flyToBank(Math.min(10, 4+Math.ceil(net/4)), ()=>{
       credit();
       const r=bank.getBoundingClientRect();
       spawnStars(8, r.left+r.width/2, r.top+r.height/2, 80);
     }), 500);
   } else {
-    setTimeout(()=>setBalance(balance - stake), 350);
+    setBalance(balance - stake);
   }
 
-  const hold = win ? 4400 : 2100; /* wins party longer */
+  const hold = win ? 2200 : 1850;
   setTimeout(()=>{
     verdict.classList.add('out');
-    setTimeout(()=>verdict.classList.remove('go','out'), 500);
-    banner.classList.remove('go');
+    setTimeout(()=>verdict.classList.remove('go','out'), 240);
+    stage.classList.remove('settled');
+    tint.className='tint';
     flipping=false;
     stage.classList.remove('flipping','win'); stage.classList.add('idle');
   }, hold);
