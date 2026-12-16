@@ -9,7 +9,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DEGEN">
 <link rel="manifest" href='data:application/manifest+json,{"name":"DEGEN","short_name":"DEGEN","display":"fullscreen","orientation":"portrait","background_color":"%2307060a","theme_color":"%2307060a","start_url":"/"}'>
-<title>DEGEN</title>
+<title>DEGEN · Heads or tails?</title>
+<meta name="description" content="The cat knows. Probably. Predict a coin flip and open the quantum box.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DEGEN">
+<meta property="og:title" content="Heads or tails? Play DEGEN">
+<meta property="og:description" content="The cat knows. Probably. Predict a coin flip and open the quantum box.">
+<meta property="og:image" content="https://degen.voyage/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A gold cat coin beside the question Heads or tails?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Heads or tails? Play DEGEN">
+<meta name="twitter:description" content="The cat knows. Probably. Predict a coin flip and open the quantum box.">
+<meta name="twitter:image" content="https://degen.voyage/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -623,6 +636,20 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
  .box{width:min(55vw,23dvh)}
 }
 @media(max-width:360px){.wordmark{font-size:21px}.stage{padding-inline:13px}}
+#invite{
+  grid-area:1/1;position:relative;display:flex;align-items:center;justify-content:center;
+  gap:12px;border:1px solid #c09afa42;border-radius:16px;background:#c9a6ff0d;
+  color:#f4ecff;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);
+  transition:opacity .24s,transform .3s;
+}
+.boxed #invite{opacity:1;visibility:visible;transform:none;transition-delay:.14s}
+#invite:hover{background:#c9a6ff1f}
+#invite svg{color:#d2baff}
+#invite strong{display:block;font:650 15px/1.3 system-ui}
+#invite small{display:block;color:#d7c5f5;font:500 12px/1.5 system-ui}
+#inviteURL{width:100%;font:14px system-ui;color:#ede2ff;border:1px solid #ffffff2b;background:#0e0a19;padding:13px;border-radius:12px;margin-bottom:14px}
+#sharePanel h2{padding:0 19px;font-size:22px}
+#sharePanel .fine{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -718,6 +745,12 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       <button class="side-btn sel" id="btnHeads" data-side="heads">Heads</button>
       <button class="side-btn" id="btnTails" data-side="tails">Tails</button>
     </div>
+    <button type="button" id="invite" aria-haspopup="dialog">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M8 10.5 16 6M8 13.5l8 4.5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>
+      </svg>
+      <span><strong>Send to your friends</strong><small>Earn up to 100 coins per flip</small></span>
+    </button>
     <button type="button" id="action">Flip coin</button>
   </div>
 </div>
@@ -725,6 +758,14 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 <div class="toast" id="toast"></div>
 
 
+<dialog class="panel" id="sharePanel" aria-labelledby="shareTitle">
+  <button class="close" id="closeShare" aria-label="Close">×</button>
+  <h2 id="shareTitle">Invite friends</h2>
+  <p id="shareNote" aria-live="polite"></p>
+  <input readonly id="inviteURL" aria-label="Invitation link">
+  <div class="dbtns"><button id="sendInvite" class="dtake">Share link</button></div>
+  <p class="fine">Rewards go to this browser. No cash value.</p>
+</dialog>
 <dialog class="panel" id="stakePanel" aria-labelledby="stakeTitle">
   <button class="close" id="closeStake" aria-label="Close">×</button>
   <h2 id="stakeTitle">Choose a stake</h2>
@@ -1089,7 +1130,7 @@ syncControls();
 /* ── the entangled deal: orbs in the felt, a twin box on offer ── */
 const dealWrap=$('dealWrap');
 $('closeDeal').onclick=()=>dealWrap.close();
-for(const dialog of [sheet,dealWrap,twinPack,stakePanel]){
+for(const dialog of [sheet,dealWrap,twinPack,stakePanel,$('sharePanel')]){
   dialog.onclick=e=>{
     if(e.target!==dialog) return;
     const r=dialog.getBoundingClientRect();
@@ -1547,6 +1588,7 @@ function doFlip(){
     box.classList.remove('enter','slam','spinshine');
     if(reduced) updateQmath();
     saveBox(); scheduleOrbs();
+    dispatchEvent(new Event('degen:flip'));
     track('coin_boxed', {side, wager});
   }, reduced ? D : D+320);
 }
@@ -1693,5 +1735,6 @@ function reveal(result, deal){
   }, hold);
 }
 </script>
+<script src="/referrals.js"></script>
 </body>
 </html>
