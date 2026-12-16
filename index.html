@@ -611,6 +611,8 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 .stack i:first-child:not(:last-child){transform:translate(-4px,3px)}
 .stack i+i{transform:translate(4px,-3px)}
 .panel .fine{font-size:12px;margin:16px 0 0;color:#bfb3d2}
+.panel .collapseLine{font-size:clamp(16px,4.2vw,18px);font-weight:600;line-height:1.35;color:#fff9ee;text-wrap:balance;margin:16px auto 20px}
+.collapseLine strong{color:#ffda82}
 .twins{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px auto 20px;color:#cab0ff;font-size:32px}
 .twins svg{width:72px;border-radius:50%;background:linear-gradient(130deg,#fff1a7,#ec9b32);border:3px double #a66719;color:#743f0b;box-shadow:0 3px #8e541e,0 0 28px #ffcc5622;transform:rotate(-12deg)}
 .twins svg:last-child{transform:rotate(12deg);background:linear-gradient(130deg,#f5eaff,#ad8aff);border-color:#745399;color:#42206f;box-shadow:0 3px #67448f,0 0 28px #bb90ff33}
@@ -1014,7 +1016,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
     <div><dt>Correct</dt><dd>+20 coins</dd></div>
     <div><dt>Wrong</dt><dd>−100 coins</dd></div>
   </dl>
-  <p class="fine">If you don’t like the state you see, too bad. You already collapsed it.</p>
+  <p class="collapseLine">If you don’t like the state you see, too bad. <strong>You already collapsed it.</strong></p>
   <div class="dbtns">
     <button id="dealPass">Pass</button>
     <button class="dtake" id="dealTake">Stake 100 coins</button>
