@@ -547,7 +547,7 @@ header{align-items:center}
 .stage:not(.idle) .orbit{opacity:0;scale:.84}
 .face{background:linear-gradient(135deg,#ffedab 9%,#ffc34c 43%,#ffe391 62%,#ea9527);box-shadow:inset 0 0 0 3px #c78322,inset 0 0 0 6px #ffec9b,inset 0 -13px 17px #9a460750,0 7px #a85b15,0 12px 18px #10052188,0 0 68px #ffa83929}
 .face::before{border:1px solid #b97027}
-.controls{display:grid;grid-template-rows:54px 58px;gap:12px;padding:0;z-index:3}
+.controls{display:grid;grid-template-rows:54px;gap:0;padding:0;z-index:3}
 /* One sliding selection, with a fixed footprint for the stake buttons. */
 .sides{grid-area:1/1;gap:0;transition:opacity .2s,transform .32s cubic-bezier(.2,.75,.25,1)}
 .sides{position:relative;padding:4px;border:1px solid #ffffff24;border-radius:17px;background:#ffffff0a}
@@ -567,9 +567,6 @@ header{align-items:center}
 .wg.sel{background:#c9b2ff24;color:#eadfff;border-color:#c9acff70;box-shadow:none}
 .wg{height:44px;border-color:#ffffff25;min-width:0}
 .qinfo{width:34px;height:34px;flex-basis:34px}
-#action{border:0;border-radius:17px;background:linear-gradient(#ffe399,#ffc55c);color:#321e09;box-shadow:inset 0 1px #fff5c5,0 3px #b76b16,0 8px 26px #ffc45118;font:750 18px system-ui;cursor:pointer;transition:transform .14s,opacity .18s}
-#action:active:not(:disabled),.mute:active{transform:scale(.97)}
-#action:disabled{opacity:.5;cursor:default}
 button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 /* Keep the prompt out of the arena during the toss. */
 .controls{position:relative}
@@ -579,7 +576,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   color:#fff9ef;letter-spacing:-.035em;pointer-events:none;
   opacity:0;transform:translateY(5px);transition:opacity .18s,transform .24s;
 }
-.idle .prompt{opacity:1;transform:none}
+.idle .prompt,.picking .prompt{opacity:1;transform:none}
 .panel{
   margin:auto;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 32px);
   padding:24px;border:1px solid #dbc6ff36;border-radius:26px;color:#fffaf3;
@@ -632,21 +629,26 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 }
 @media(max-height:690px){
  .stage{padding:10px 16px 16px}
- .controls{grid-template-rows:46px 48px;gap:7px}
+ .controls{grid-template-rows:46px;gap:0}
  .box{width:min(55vw,23dvh)}
 }
 @media(max-width:360px){.wordmark{font-size:21px}.stage{padding-inline:13px}}
 #invite{
-  grid-area:1/1;position:relative;display:flex;align-items:center;justify-content:center;
-  gap:12px;border:1px solid #c09afa42;border-radius:16px;background:#c9a6ff0d;
-  color:#f4ecff;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(6px);
-  transition:opacity .24s,transform .3s;
+  position:absolute;right:0;bottom:0;display:grid;place-items:center;
+  width:44px;height:44px;border-radius:50%;border:1px solid #c09afa42;
+  background:#c9a6ff0d;color:#d2baff;cursor:pointer;opacity:0;visibility:hidden;
+  transition:opacity .22s,background .18s;
 }
-.boxed #invite{opacity:1;visibility:visible;transform:none;transition-delay:.14s}
-#invite:hover{background:#c9a6ff1f}
-#invite svg{color:#d2baff}
-#invite strong{display:block;font:650 15px/1.3 system-ui}
-#invite small{display:block;color:#d7c5f5;font:500 12px/1.5 system-ui}
+.boxed #invite{opacity:1;visibility:visible;transition-delay:.15s}
+#invite:hover{background:#c9a6ff22}
+#invite svg{width:19px;height:19px}
+[role="button"]:focus-visible{outline:3px solid #d9bcff;outline-offset:6px}
+.coin-wrap{border-radius:50%}
+.boxed .blabel::before{
+  content:"Click to";display:block;font:500 clamp(10px,1.4dvh,12px)/1.3 system-ui;
+  letter-spacing:.03em;color:#ebd29d;margin-bottom:2px
+}
+.boxed .blabel{top:61%}
 #inviteURL{width:100%;font:14px system-ui;color:#ede2ff;border:1px solid #ffffff2b;background:#0e0a19;padding:13px;border-radius:12px;margin-bottom:14px}
 #sharePanel h2{padding:0 19px;font-size:22px}
 #sharePanel .fine{margin-bottom:0}
@@ -657,16 +659,11 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 #earn{margin:0 0 14px;font-weight:700}
 #earn span,.method::after{float:right;color:#ddbbff}
 #earn:hover,.panel .method:hover{background:#ba94ff25}
-#earnPanel h2,#minePanel h2{font-size:21px;padding-right:26px;text-align:left}
+#earnPanel h2{font-size:21px;padding-right:26px;text-align:left}
 .panel .method{position:relative;margin-top:16px;padding-right:34px}
 .method::after{content:'→';position:absolute;right:13px;top:calc(50% - 11px)}
 .method small{display:block;margin-top:4px;color:#d0c5e0}
-#mineStatus{color:#ffdb86;font-size:14px;text-align:left;margin:9px 0 15px}
-#feed{height:min(46dvh,350px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;text-align:left;border-block:1px solid #ffffff20;scrollbar-color:#896fbf transparent}
-#feed article{min-height:120px;padding:16px 10px;border-bottom:1px solid #ffffff14}
-#feed b{display:block;font-size:13px;color:#cbb1ff;margin-bottom:6px}
-#minePanel .dbtns{margin-top:16px}
-#mineAgain:disabled{display:none}
+#earnPanel .doom{margin:18px auto;color:#e6d6ff;font-weight:600}
 #earnPanel .fine{margin-bottom:0}
 </style>
 </head>
@@ -702,7 +699,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       <div class="quip" id="quip"></div>
     </div>
     <div class="hop" id="hop">
-      <div class="coin-wrap" id="coinWrap">
+      <div class="coin-wrap" id="coinWrap" role="button" aria-label="Flip coin" tabindex="0">
         <div class="coin" id="coin">
           <div class="face heads">
             <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -735,7 +732,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
         <div class="coin-shadow" id="coinShadow"></div>
       </div>
     </div>
-    <div class="box" id="box" aria-label="Observe the outcome">
+    <div class="box" id="box" role="button" tabindex="-1" aria-haspopup="dialog" aria-label="Observe the outcome">
       <div class="qmath" id="qmath"></div>
       <div class="bwrap">
         <div class="cathole">
@@ -763,13 +760,11 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       <button class="side-btn sel" id="btnHeads" data-side="heads">Heads</button>
       <button class="side-btn" id="btnTails" data-side="tails">Tails</button>
     </div>
-    <button type="button" id="invite" aria-haspopup="dialog">
+    <button type="button" id="invite" aria-label="Share with friends" title="Share with friends" aria-haspopup="dialog">
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M8 10.5 16 6M8 13.5l8 4.5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>
       </svg>
-      <span><strong>Send to your friends</strong><small>Earn up to 100 coins per flip</small></span>
     </button>
-    <button type="button" id="action">Flip coin</button>
   </div>
 </div>
 
@@ -778,19 +773,11 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 
 <dialog class="panel" id="earnPanel" aria-labelledby="earnTitle">
   <button class="close" id="closeEarn" aria-label="Close">×</button>
-  <h2 id="earnTitle">Earn Degen coins</h2>
+  <h2 id="earnTitle">Make Degen coins</h2>
   <button class="method" id="earnShare"><strong>Share with friends!</strong><small>Earn 1–100 coins per friend’s flip.</small></button>
-  <button class="method" id="earnMine"><strong>Mine Degen coins by doomscrolling social media</strong><small>5 posts in our parody feed = 1 coin.</small></button>
+  <p class="doom">Doomscroll social media</p>
   <p class="fine">Not real money. No cash value.</p>
 </dialog>
-<dialog class="panel" id="minePanel" aria-labelledby="mineTitle">
-  <button class="close" id="closeMine" aria-label="Close">×</button>
-  <h2 id="mineTitle">Proof of scroll</h2>
-  <div id="mineStatus" role="status"></div>
-  <div id="feed" tabindex="0" aria-label="Parody social feed"></div>
-  <div class="dbtns"><button id="mineAgain">New feed</button><button class="dtake" id="mineDone">Back to game</button></div>
-</dialog>
-
 <dialog class="panel" id="sharePanel" aria-labelledby="shareTitle">
   <button class="close" id="closeShare" aria-label="Close">×</button>
   <h2 id="shareTitle">Invite friends</h2>
@@ -842,14 +829,14 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
     <button id="packBack">Back</button>
     <button class="dtake" id="buyPack">Buy for $100</button>
   </div>
-  <p class="fine">Real charges via Stripe. Degen coins are not real money and can’t be cashed out.<br>Post-quantum encryption? The cat ate the key.</p>
+  <p class="fine">For Degen coins, not real money.<br>“Although Degen coins do follow post-quantum encryption.” — The cat, fictional CTO</p>
 </dialog>
 
 <dialog class="panel sheet" id="sheet" aria-labelledby="shopTitle">
   <button class="close" aria-label="Close" id="closeShop">×</button>
   <h2 id="shopTitle">Buy Degen coins</h2>
   <p class="balance">Balance · <b id="shopBalance"></b></p>
-  <button id="earn" aria-haspopup="dialog">How to earn Degen coins <span aria-hidden="true">→</span></button>
+  <button id="earn" aria-haspopup="dialog">Make Degen coins <span aria-hidden="true">→</span></button>
   <div class="chips">
     <button class="chip" data-amt="1">
       <span class="stack" aria-hidden="true"><i>ψ</i></span>1 coin<strong>$1</strong>
@@ -864,13 +851,12 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       <span class="stack" aria-hidden="true"><i></i><i>ψ</i></span>20 coins<strong>$20</strong>
     </button>
   </div>
-  <p class="fine">Real charges via Stripe. Degen coins are not real money and can’t be cashed out.<br>Post-quantum encryption? The cat ate the key.</p>
+  <p class="fine">For Degen coins, not real money.<br>“Although Degen coins do follow post-quantum encryption.” — The cat, fictional CTO</p>
 </dialog>
 
 <script>
 const $ = id => document.getElementById(id);
 const stage=$('stage'), coin=$('coin'), hop=$('hop'), coinWrap=$('coinWrap');
-const action=$('action');
 const balanceEl=$('balance'), bank=$('bank');
 const sheet=$('sheet'), twinPack=$('twinPack'), ring=$('ring');
 const verdict=$('verdict'), verdictWord=$('verdictWord'), verdictPay=$('verdictPay');
@@ -1138,7 +1124,9 @@ function syncControls(){
   const idle=stage.classList.contains('idle');
   const sealed=stage.classList.contains('boxed');
   const picking=stage.classList.contains('picking');
-  const busy=!idle && !sealed && !picking;
+  coinWrap.tabIndex=idle?0:-1;
+  box.tabIndex=sealed?0:-1;
+  document.querySelector('.prompt').textContent=picking?'Predict the twin':'Predict a coin flip';
   $('sides').inert=!(idle || picking);
   const tier=OBSERVE[wager];
   $('stakeOdds').textContent=`${Math.round(tier.p*100)}% chance · Win +${tier.pay-wager} / Lose −${wager}`;
@@ -1146,16 +1134,18 @@ function syncControls(){
   for(const b of document.querySelectorAll('.side-btn,.wg')){
     b.setAttribute('aria-pressed',b.classList.contains('sel'));
   }
-  action.disabled=busy || picking;
   $('shopBalance').textContent=balance+(balance===1?' coin':' coins');
   $('packBalance').textContent=$('shopBalance').textContent;
   $('dealTake').textContent=balance<100?'Accept offer':'Stake 100 coins';
   bank.setAttribute('aria-label',`Balance: ${balance} Degen coins. Buy coins`);
-  action.textContent=sealed ? (balance ? 'Observe outcome' : 'Get coins')
-    : picking?'Predict the twin':idle?'Flip coin':stage.classList.contains('settled')?'Result':
-    stage.classList.contains('revealing')?'Opening…':'Flipping…';
 }
-action.onclick=()=>boxed?chooseStake():doFlip();
+for(const target of [coinWrap,box]){
+  target.addEventListener('keydown',event=>{
+    if(event.key!=='Enter' && event.key!==' ') return;
+    event.preventDefault();
+    if(!event.repeat && target.tabIndex===0) target.click();
+  });
+}
 const controlsObserver=new MutationObserver(syncControls);
 for(const el of [stage,...document.querySelectorAll('.side-btn,.wg')]){
   controlsObserver.observe(el,{attributes:true,attributeFilter:['class']});
@@ -1772,57 +1762,10 @@ function reveal(result, deal){
 <script src="/referrals.js"></script>
 <script>
 (()=>{
-  const earn=$('earnPanel'), mine=$('minePanel'), feed=$('feed'), again=$('mineAgain');
+  const earn=$('earnPanel');
   $('earn').onclick=()=>{ sheet.close(); earn.showModal(); };
   $('closeEarn').onclick=()=>earn.close();
   $('earnShare').onclick=()=>{ earn.close(); $('invite').click(); };
-  $('closeMine').onclick=$('mineDone').onclick=()=>mine.close();
-
-  const posts=[
-    ['@mean_reversion','My portfolio has reverted to the mean. The mean was zero.'],
-    ['@quant_cat','Backtested nine lives. Eight were out of sample.'],
-    ['@market_maker','I put a bid and an ask in the group chat. My mum liked both.'],
-    ['@risk_desk','We stress-tested the model. The model is fine. I need a week off.'],
-    ['@dark_pool','Someone turned the lights on. Volume collapsed.'],
-    ['@quant_cat','I knocked the price off the table to see where support was.'],
-    ['@high_frequency','Saved 3 microseconds on execution. Spent 40 minutes picking a chart colour.'],
-    ['@delta_neutral','Long coffee. Short sleep. Somehow still exposed to Monday.'],
-    ['@alpha_leak','My strategy stopped working the second I started using it.'],
-    ['@paper_hands','I sold at the top. Of the wrong chart.'],
-    ['@risk_desk','The stop loss worked perfectly. It stopped me from seeing the recovery.'],
-    ['@quant_cat','Diversified into two boxes. Turns out they’re entangled.']
-  ];
-  let cursor=0, credited=false;
-  function startFeed(){
-    credited=false;
-    again.disabled=true;
-    feed.replaceChildren();
-    for(let i=0;i<5;i++){
-      const [handle,copy]=posts[cursor++ % posts.length];
-      const post=document.createElement('article'), name=document.createElement('b');
-      name.textContent=handle;
-      post.append(name,copy);
-      feed.append(post);
-    }
-    feed.scrollTop=0;
-    $('mineStatus').textContent='Scroll through 5 posts for 1 coin ↓';
-    feed.focus({preventScroll:true});
-  }
-  feed.onscroll=()=>{
-    if(credited || !mine.open || !feed.scrollTop) return;
-    if(feed.scrollTop+feed.clientHeight<feed.scrollHeight-2){
-      const seen=[...feed.children].filter(post=>post.getBoundingClientRect().bottom<=feed.getBoundingClientRect().bottom+2).length;
-      $('mineStatus').textContent=seen+' / 5 posts · Keep scrolling ↓';
-      return;
-    }
-    credited=true;
-    setBalance(balance+1);
-    $('mineStatus').textContent='+1 Degen coin · Balance '+balance;
-    again.disabled=false;
-    chime();
-  };
-  $('earnMine').onclick=()=>{ earn.close(); mine.showModal(); startFeed(); };
-  again.onclick=startFeed;
 })();
 </script>
 </body>

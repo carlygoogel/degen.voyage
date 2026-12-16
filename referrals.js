@@ -70,6 +70,7 @@
 
   $('closeShare').onclick=()=>dialog.close();
   button.onclick=async()=>{
+    note.hidden=false;
     dialog.showModal();
     note.textContent='Preparing your link…';
     field.value='';
@@ -80,7 +81,8 @@
     }catch{
       if(!field.value){
         field.value='https://degen.voyage/';
-        note.textContent='Rewards unavailable. You can still share the game.';
+        note.textContent='';
+        note.hidden=true;
       }else note.textContent='Your personal link is ready.';
     }
     $('sendInvite').disabled=false;
