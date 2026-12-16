@@ -763,10 +763,12 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
           <svg width="0" height="0" style="position:absolute" aria-hidden="true">
             <defs>
               <clipPath id="roundDie"><circle cx="50" cy="50" r="48"/></clipPath>
-              <g id="agent" fill="currentColor">
-                <rect x="-4" y="-16" width="9" height="7" rx="2"/>
-                <path d="M0-8l-1 7-5 7m3-13-4 4m7 2 4 7M1-7l4 4 3-2" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
-                <path stroke="#ffe4a0" stroke-width="1.6" d="M0-13h4"/>
+              <g id="agent" fill="#43220f">
+                <path d="M0-20v-4m-4 17-5 6m13-6 4 3 3-4M-2-1l-5 7m8-7 5 6" fill="none" stroke="#43220f" stroke-width="3" stroke-linecap="round"/>
+                <circle cy="-24" r="1.9"/>
+                <rect x="-8" y="-21" width="16" height="12" rx="3"/>
+                <rect x="-4.5" y="-8" width="9" height="8" rx="1.4"/>
+                <g fill="#fff4ad"><circle cx="-2" cy="-15" r="1.8"/><circle cx="4" cy="-15" r="1.8"/></g>
               </g>
               <g id="walker" fill="currentColor">
                 <circle cy="-13" r="3.2"/>
@@ -776,19 +778,24 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
                 <circle cy="-12" r="3.6"/>
                 <path d="M3 0Q4-12-2-8L-9-5-7-3-2-5-3-2-10-4-13 2H-10L-8-1Z"/>
               </g>
-              <g id="headsDie" clip-path="url(#roundDie)" fill="currentColor">
-                <!-- The ascent. Two people follow the machines through the aperture. -->
-                <path d="M0 0H100V35L91 21 83 16 66 14 56 22 49 32 34 35 26 44 14 42 0 55Z"/>
-                <circle cx="74" cy="30" r="10" fill="#fffbe1"/>
-                <path d="M74 17v-5M61 30h-7m33 0h7M64 20l-4-4m24 4 4-4M3 79l48-14 49-15M5 84l61-16 29-11" stroke="currentColor" fill="none" opacity=".55"/>
-                <path d="M0 73L34 65 66 50 100 39V45L70 54 35 69 0 76Z"/>
-                <use href="#walker" transform="translate(17 63)"/>
-                <use href="#walker" transform="translate(32 59)"/>
-                <use href="#agent" transform="translate(49 51)"/>
-                <use href="#agent" transform="translate(64 46) scale(.81)"/>
-                <use href="#agent" transform="translate(78 42) scale(.6)"/>
-                <path d="M17 50Q31 39 48 39M32 46Q43 51 49 39" stroke="currentColor" stroke-width="1.25" fill="none"/>
-                <text x="50" y="91" font-size="22" font-weight="900" text-anchor="middle" font-family="system-ui">SI</text>
+              <g id="headsDie" clip-path="url(#roundDie)" fill="#43220f">
+                <!-- The upper path breaks into daylight above the cave. -->
+                <path d="M0 0H57L34 11 26 25 11 30 0 47Z"/>
+                <circle cx="79" cy="22" r="18" fill="#fff8d3"/>
+                <path d="M7 69L39 54 65 41 100 29V100H0Z" fill="#301a16"/>
+                <use href="#agent" transform="translate(49 43) scale(1.1)"/>
+                <use href="#agent" transform="translate(70 35) scale(.88)"/>
+                <use href="#walker" transform="translate(14 58) scale(.9)"/>
+                <use href="#walker" transform="translate(29 51) scale(.9)"/>
+                <path d="M14 46Q19 30 42 28M29 39Q33 32 42 29" stroke="#43220f" stroke-width="1.3" fill="none"/>
+                <!-- A narrow opening silhouettes the people still underground. -->
+                <path d="M20 78L28 67 47 57 67 49 83 47 93 60 83 76Z" fill="#ac6130"/>
+                <path d="M24 77L42 64 61 56 77 53 86 70 78 77Z" fill="#e59d4a"/>
+                <g fill="#301a16">
+                  <circle cx="40" cy="68" r="3.5"/><circle cx="54" cy="63" r="4"/><circle cx="69" cy="61" r="3.6"/>
+                  <path d="M30 80Q40 60 49 80M44 78Q54 54 64 78M59 76Q69 52 79 76M20 76L84 72V84H20Z"/>
+                </g>
+                <text x="50" y="92" fill="#ffdd86" font-size="19" font-weight="900" text-anchor="middle" font-family="system-ui">SI</text>
               </g>
               <g id="tailsDie" clip-path="url(#roundDie)" fill="currentColor">
                 <!-- The audience faces shadows projected on the cave wall. -->
