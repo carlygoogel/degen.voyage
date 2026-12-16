@@ -75,9 +75,16 @@
   $('closeShare').onclick=()=>dialog.close();
   button.onclick=openInvite;
   $('earnShare').onclick=()=>{
-    $('earnPanel').close();
+    // Keep Work underneath so every dismissal restores its focus and state.
+    history.pushState({...history.state,workInvite:true},'');
     openInvite();
   };
+  addEventListener('popstate',()=>{
+    if(dialog.open && $('earnPanel').open) dialog.close();
+  });
+  dialog.addEventListener('close',()=>{
+    if($('earnPanel').open && history.state?.workInvite) history.back();
+  });
   async function openInvite(){
     note.hidden=false;
     $('shareReward').hidden=true;

@@ -640,10 +640,10 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   color:#e0d7f6;letter-spacing:.015em;
 }
 .idle .coin-wrap::after{content:"Click to flip";top:calc(100% + clamp(20px,4dvh,44px))}
-.boxed .box::after{content:"Click to observe outcome";top:calc(100% + 22px)}
+.boxed .box::after{content:"Click to observe state outcome";top:calc(100% + 22px)}
 @media(pointer:coarse){
   .idle .coin-wrap::after{content:"Tap to flip"}
-  .boxed .box::after{content:"Tap to observe outcome"}
+  .boxed .box::after{content:"Tap to observe state outcome"}
 }
 .box:not(.twin) .blabel{display:none}
 .box:not(.twin) .bbody::before{top:50%;transform:translate(-50%,-50%);font-size:min(6dvh,56px)}
@@ -701,12 +701,29 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 #mineCopy[hidden]{display:none}
 #earnMine[aria-expanded="true"]::after{transform:translateY(-50%) rotate(90deg)}
 .method::after{top:50%;transform:translateY(-50%)}
+/* Minted faces dissolve into the two possible futures. */
+.classic{font-family:Georgia,serif}
+[data-mint="modern"] .classic{font-family:system-ui,sans-serif}
+[data-mint="modern"] .classic use,[data-mint="roman"] .classic use{display:none}
+[data-mint="modern"] .classic text{font-size:68px;transform:translateY(3px)}
+[data-mint="roman"] .classic text{font-size:42px;transform:translateY(-7px)}
+.classic .laurel{display:none}
+[data-mint="roman"] .classic .laurel{display:block}
+.future,.classic{transition:opacity .22s}
+.future,.futures .classic{opacity:0}
+.futures .future{opacity:1}
+.futures .face svg{width:81%;height:81%}
+.futures .face.tails{background:linear-gradient(135deg,#fffaff,#ba9aff 45%,#ede2ff 72%,#9564eb);box-shadow:inset 0 0 0 3px #8754be,inset 0 0 0 6px #eee0ff,inset 0 0 0 8px #8252b4}
+.futures .tails svg{color:#41235e;filter:drop-shadow(0 1px #f7daff)}
+.futures .tails::before{border-color:#7551aa}
+.intro .prompt{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.future,.classic{transition:none}}
 </style>
 </head>
 <body>
 <div class="table"></div>
-<button tabindex="-1" class="orb o1" aria-label="Entangled coin heads"><span class="mcoin" aria-hidden="true"><svg viewBox="10 10 80 80"><use href="#headsDie"/></svg><svg viewBox="0 0 100 100"><text x="50" y="57" text-anchor="middle" fill="currentColor" font-family="monospace" font-weight="900" font-size="21" letter-spacing="1">DEGEN</text></svg></span></button>
-<button tabindex="-1" class="orb o2" aria-label="Entangled coin tails"><span class="mcoin" aria-hidden="true"><svg viewBox="10 10 80 80"><use href="#tailsDie"/></svg><svg viewBox="0 0 100 100"><text x="50" y="57" text-anchor="middle" fill="currentColor" font-family="monospace" font-weight="900" font-size="21" letter-spacing="1">DEGEN</text></svg></span></button>
+<button tabindex="-1" class="orb o1" aria-label="Entangled coin SI"><span class="mcoin" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#headsDie"/></svg><svg viewBox="0 0 100 100"><text x="50" y="57" text-anchor="middle" fill="currentColor" font-family="monospace" font-weight="900" font-size="21" letter-spacing="1">DEGEN</text></svg></span></button>
+<button tabindex="-1" class="orb o2" aria-label="Entangled coin Humanity"><span class="mcoin" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#tailsDie"/></svg><svg viewBox="0 0 100 100"><text x="50" y="57" text-anchor="middle" fill="currentColor" font-family="monospace" font-weight="900" font-size="21" letter-spacing="1">DEGEN</text></svg></span></button>
 <canvas id="fx"></canvas>
 <div class="tint" id="tint"></div>
 
@@ -743,22 +760,83 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
     <div class="hop" id="hop">
       <div class="coin-wrap" id="coinWrap" role="button" aria-label="Flip coin" tabindex="0">
         <div class="coin" id="coin">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+              <clipPath id="roundDie"><circle cx="50" cy="50" r="48"/></clipPath>
+              <g id="agent" fill="#43220f">
+                <path d="M0-20v-4m-4 17-5 6m13-6 4 3 3-4M-2-1l-5 7m8-7 5 6" fill="none" stroke="#43220f" stroke-width="3" stroke-linecap="round"/>
+                <circle cy="-24" r="1.9"/>
+                <rect x="-8" y="-21" width="16" height="12" rx="3"/>
+                <rect x="-4.5" y="-8" width="9" height="8" rx="1.4"/>
+                <g fill="#fff4ad"><circle cx="-2" cy="-15" r="1.8"/><circle cx="4" cy="-15" r="1.8"/></g>
+              </g>
+              <g id="walker" fill="currentColor">
+                <circle cy="-13" r="3.2"/>
+                <path d="M0-8l-2 8-4 6m5-6 5 6m-10-9 5-5 5 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              </g>
+              <g id="seated" fill="currentColor">
+                <circle cy="-12" r="3.6"/>
+                <path d="M3 0Q4-12-2-8L-9-5-7-3-2-5-3-2-10-4-13 2H-10L-8-1Z"/>
+              </g>
+              <g id="headsDie" clip-path="url(#roundDie)" fill="#43220f">
+                <!-- The upper path breaks into daylight above the cave. -->
+                <path d="M0 0H57L34 11 26 25 11 30 0 47Z"/>
+                <circle cx="79" cy="22" r="18" fill="#fff8d3"/>
+                <path d="M7 69L39 54 65 41 100 29V100H0Z" fill="#301a16"/>
+                <use href="#agent" transform="translate(49 43) scale(1.1)"/>
+                <use href="#agent" transform="translate(70 35) scale(.88)"/>
+                <use href="#walker" transform="translate(14 58) scale(.9)"/>
+                <use href="#walker" transform="translate(29 51) scale(.9)"/>
+                <path d="M14 46Q19 30 42 28M29 39Q33 32 42 29" stroke="#43220f" stroke-width="1.3" fill="none"/>
+                <!-- A narrow opening silhouettes the people still underground. -->
+                <path d="M20 78L28 67 47 57 67 49 83 47 93 60 83 76Z" fill="#ac6130"/>
+                <path d="M24 77L42 64 61 56 77 53 86 70 78 77Z" fill="#e59d4a"/>
+                <g fill="#301a16">
+                  <circle cx="40" cy="68" r="3.5"/><circle cx="54" cy="63" r="4"/><circle cx="69" cy="61" r="3.6"/>
+                  <path d="M30 80Q40 60 49 80M44 78Q54 54 64 78M59 76Q69 52 79 76M20 76L84 72V84H20Z"/>
+                </g>
+                <text x="50" y="92" fill="#ffdd86" font-size="19" font-weight="900" text-anchor="middle" font-family="system-ui">SI</text>
+              </g>
+              <g id="tailsDie" clip-path="url(#roundDie)" fill="currentColor">
+                <!-- The audience faces shadows projected on the cave wall. -->
+                <path d="M0 0H100V63L86 48 79 25 65 17 53 20 44 16 27 22 17 39 12 62 0 71Z"/>
+                <path d="M85 49L13 29 10 62Z" fill="#fff5ce" opacity=".48"/>
+                <g opacity=".46"><use href="#walker" transform="translate(27 48) scale(1.45)"/><use href="#walker" transform="translate(43 47) scale(.95)"/></g>
+                <path d="M85 58Q76 56 81 46L83 49 86 38Q96 53 85 58M4 64L34 59 64 61 100 56V64L52 67 9 68Z"/>
+                <use href="#seated" x="37" y="60"/><use href="#seated" x="53" y="61"/><use href="#seated" x="69" y="60"/>
+                <path d="M25 72h50M40 89h20" stroke="currentColor" opacity=".6"/>
+                <text x="50" y="84" font-size="10.5" font-weight="900" text-anchor="middle" font-family="system-ui">HUMANITY</text>
+              </g>
+              <g id="mintEdge" fill="currentColor">
+                <circle cx="50" cy="50" r="46" stroke="currentColor" stroke-width="2" stroke-dasharray="1 4.16" fill="none"/>
+                <path d="M50 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2zm0 70 2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+              </g>
+            </defs>
+          </svg>
           <div class="face heads">
             <svg viewBox="0 0 100 100" aria-hidden="true">
-              <g id="headsDie" transform="translate(0 3)">
-              <path fill="currentColor" d="M25 49 23 24Q24 20 29 23L43 33Q50 31 57 33L71 23Q76 20 77 24L75 49C85 83 15 83 25 49Z"/>
-              <path fill="#ffdc79" d="M28 29 38 36 29 41ZM72 29 62 36 71 41ZM32 46Q44 45 45 55Q34 56 32 46M68 46Q56 45 55 55Q66 56 68 46M46 57H54L50 61Z"/>
-              <path d="M50 60q-3 6-7 2m7-2q3 6 7 2" fill="none" stroke="#ffdc79" stroke-width="1.6"/>
-              <path stroke="currentColor" stroke-width="1.8" d="M30 55 15 52M30 59 15 61M70 55 85 52M70 59 85 61"/>
+              <g class="classic" fill="currentColor" text-anchor="middle">
+                <use href="#mintEdge"/>
+                <g class="laurel">
+                  <path d="M47 86Q11 76 17 37M53 86Q89 76 83 37" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M17 43Q9 33 21 24Q23 33 17 43M17 55Q6 52 7 41Q15 45 17 55M21 66Q10 65 9 55Q17 56 21 66M30 77Q19 79 15 69Q24 69 30 77M43 85Q33 91 25 82Q34 79 43 85M83 43Q91 33 79 24Q77 33 83 43M83 55Q94 52 93 41Q85 45 83 55M79 66Q90 65 91 55Q83 56 79 66M70 77Q81 79 85 69Q76 69 70 77M57 85Q67 91 75 82Q66 79 57 85M50 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+                </g>
+                <text x="50" y="71" font-size="63" font-weight="bold">H</text>
               </g>
+              <use class="future" href="#headsDie"/>
             </svg>
           </div>
           <div class="face tails">
             <svg viewBox="0 0 100 100" aria-hidden="true">
-              <g id="tailsDie">
-              <path fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" d="M32 66C86 73 81 21 51 30C37 34 43 48 52 44"/>
-              <path stroke="#ffdc79" stroke-width="3" d="M38 59 39 73M46 58 49 72M55 56 61 69"/>
+              <g class="classic" fill="currentColor" text-anchor="middle">
+                <use href="#mintEdge"/>
+                <g class="laurel">
+                  <path d="M47 86Q11 76 17 37M53 86Q89 76 83 37" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M17 43Q9 33 21 24Q23 33 17 43M17 55Q6 52 7 41Q15 45 17 55M21 66Q10 65 9 55Q17 56 21 66M30 77Q19 79 15 69Q24 69 30 77M43 85Q33 91 25 82Q34 79 43 85M83 43Q91 33 79 24Q77 33 83 43M83 55Q94 52 93 41Q85 45 83 55M79 66Q90 65 91 55Q83 56 79 66M70 77Q81 79 85 69Q76 69 70 77M57 85Q67 91 75 82Q66 79 57 85M50 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+                </g>
+                <text x="50" y="71" font-size="63" font-weight="bold">T</text>
               </g>
+              <use class="future" href="#tailsDie"/>
             </svg>
           </div>
         </div>
@@ -766,7 +844,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
         <div class="coin-shadow" id="coinShadow"></div>
       </div>
     </div>
-    <div class="box" id="box" role="button" tabindex="-1" aria-haspopup="dialog" aria-label="Observe the outcome">
+    <div class="box" id="box" role="button" tabindex="-1" aria-haspopup="dialog" aria-label="Observe state outcome">
       <div class="qmath" id="qmath"></div>
       <div class="bwrap">
         <div class="cathole">
@@ -783,7 +861,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
         <div class="seam"></div>
         <div class="bbody"></div>
         <div class="paw"></div>
-        <div class="blabel" id="boxLabel">OBSERVE OUTCOME</div>
+        <div class="blabel" id="boxLabel">OBSERVE STATE OUTCOME</div>
       </div>
     </div>
   </div>
@@ -805,7 +883,8 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   <button class="close" id="closeEarn" aria-label="Close">×</button>
   <h2 id="earnTitle">Work for Degen coins</h2>
   <button class="method" id="earnShare"><strong>Share with friends!</strong><small>Earn up to 100 Degen coins per friend’s flip.</small></button>
-  <button class="method" id="earnMine" aria-expanded="false" aria-controls="mineCopy"><strong>Mine Degen coins</strong><small id="mineCopy" hidden>Mine Degen coins by doomscrolling social media.</small></button>
+  <button class="method" id="earnMine" aria-expanded="false" aria-controls="mineCopy mineWarning"><strong>Mine Degen coins</strong><small id="mineCopy" hidden>Mine Degen coins by doomscrolling social media.</small></button>
+  <p class="fine" id="mineWarning" hidden>Warning — By doommining Degen coins, you lower your odds of leaving the cave in the superintelligence state.</p>
 </dialog>
 <dialog class="panel" id="sharePanel" aria-labelledby="shareTitle">
   <button class="close" id="closeShare" aria-label="Close">×</button>
@@ -900,6 +979,8 @@ const shadow=$('coinShadow'), tint=$('tint'), rays=$('rays'), muteBtn=$('mute');
 const toast=$('toast');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+const mint=new URLSearchParams(location.search).get('mint');
+if(['modern','roman'].includes(mint)) coin.dataset.mint=mint;
 let balance=0, wager=1, side='heads', rot=0, flipping=false;
 let pendingCredit=0; /* win amount owed while the coin-flight animation plays */
 let boxed=false; /* a flipped coin sits in the box in genuine superposition */
@@ -912,9 +993,23 @@ for(const info of document.querySelectorAll('.qinfo')){
     tip.hidden=!open;
     info.setAttribute('aria-expanded',String(open));
   }
-  info.onclick=()=>expand(tip.hidden);
+  let timer;
+  info.onclick=()=>{
+    clearTimeout(timer);
+    expand(tip.hidden);
+  };
   const panel=info.closest('dialog');
-  panel.addEventListener('close',()=>expand(false));
+  if(panel===sheet){
+    let shown=false;
+    panel.addEventListener('shop-open',()=>{
+      if(shown) return;
+      timer=setTimeout(()=>{
+        if(panel.open){shown=true;expand(true);}
+      },2800);
+    });
+    info.addEventListener('click',()=>shown=true);
+  }
+  panel.addEventListener('close',()=>{clearTimeout(timer);expand(false);});
   panel.addEventListener('click',event=>{
     if(!info.contains(event.target)) expand(false);
   });
@@ -1022,6 +1117,7 @@ balanceEl.textContent=''+balance;
 $('closeShop').onclick=closeSheet;
 function openSheet(){
   sheet.showModal();
+  sheet.dispatchEvent(new Event('shop-open'));
   track('deposit_sheet_opened', {balance});
 }
 function closeSheet(){ sheet.close(); twinPack.close(); }
@@ -1117,8 +1213,8 @@ function updateQmath(){
   const A=Math.sqrt(t.p).toFixed(2), B=Math.sqrt(1-t.p).toFixed(2);
   qmath.classList.remove('snap');
   qmath.innerHTML = side==='heads'
-    ? `|ψ&gt; = <span class="aH">${A}|H&gt;</span> + <span class="bT">${B}|T&gt;</span>`
-    : `|ψ&gt; = <span class="bT">${B}|H&gt;</span> + <span class="aH">${A}|T&gt;</span>`;
+    ? `|ψ&gt; = <span class="aH">${A}|SI&gt;</span> + <span class="bT">${B}|Hu&gt;</span>`
+    : `|ψ&gt; = <span class="bT">${B}|SI&gt;</span> + <span class="aH">${A}|Hu&gt;</span>`;
 }
 
 /* Preview the call only while idle. The outcome is still drawn at observation. */
@@ -1169,6 +1265,7 @@ document.querySelectorAll('.wg').forEach(b=>{
         document.querySelectorAll('.side-btn').forEach(x=>x.classList.toggle('sel', x.dataset.side===side));
       }
       boxed=true;
+      showFutures(true);
       stage.classList.remove('idle'); stage.classList.add('boxed');
       updateQmath();
     }
@@ -1182,7 +1279,7 @@ function syncControls(){
   const picking=stage.classList.contains('picking');
   coinWrap.tabIndex=idle?0:-1;
   box.tabIndex=sealed?0:-1;
-  document.querySelector('.prompt').textContent=picking?'Predict the twin':'Predict a coin flip';
+  document.querySelector('.prompt').textContent=picking?'Predict the twin':stage.classList.contains('intro')?'SI vs Humanity':'Predict a coin flip';
   $('sides').inert=!(idle || picking);
   const tier=OBSERVE[wager];
   $('stakeOdds').textContent=`${Math.round(tier.p*100)}% chance · Win +${tier.pay-wager} / Lose −${wager}`;
@@ -1253,7 +1350,7 @@ function startDeal(){
   const t1=reduced?60:620;
   setTimeout(()=>{
     box.classList.remove('collapsing'); box.classList.add('open'); shimmer();
-    qmath.innerHTML=`|ψ&gt; → <span class="aH">|${dealYourFace==='heads'?'H':'T'}&gt;</span>`;
+    qmath.innerHTML=`|ψ&gt; → <span class="aH">|${dealYourFace==='heads'?'SI':'Hu'}&gt;</span>`;
     qmath.classList.remove('snap'); void qmath.offsetWidth; qmath.classList.add('snap');
   }, t1);
   const yourTarget=dealYourFace==='heads'?0:180;
@@ -1271,7 +1368,7 @@ function startDeal(){
     $('quip').textContent='Remember this face.';
     box.classList.add('gone');
     stage.classList.add('settled');
-    verdictWord.textContent=dealYourFace.toUpperCase();
+    verdictWord.textContent=dealYourFace==='heads'?'SI':'HUMANITY';
     verdictPay.textContent=''; verdictPay.className='payout';
     verdict.classList.remove('out','go'); void verdict.offsetWidth; verdict.classList.add('go');
   }, t1+(reduced?30:250));
@@ -1299,7 +1396,7 @@ function resolveTwin(){
   const t=reduced?60:700;
   setTimeout(()=>{
     box.classList.remove('collapsing'); box.classList.add('open'); shimmer();
-    qmath.innerHTML=`|twin&gt; → <span class="${side===twinFace?'aH':'bT'}">|${twinFace==='heads'?'H':'T'}&gt;</span>`;
+    qmath.innerHTML=`|twin&gt; → <span class="${side===twinFace?'aH':'bT'}">|${twinFace==='heads'?'SI':'Hu'}&gt;</span>`;
     qmath.classList.remove('snap'); void qmath.offsetWidth; qmath.classList.add('snap');
   }, t);
   const targetFace=twinFace==='heads'?0:180;
@@ -1318,7 +1415,7 @@ function resolveTwin(){
   }, t+(reduced?20:130));
   setTimeout(()=>box.classList.add('gone'), t+(reduced?40:470));
   setTimeout(()=>{
-    box.classList.remove('open','gone','twin'); boxLabel.textContent='OBSERVE OUTCOME';
+    box.classList.remove('open','gone','twin'); boxLabel.textContent='OBSERVE STATE OUTCOME';
     stage.classList.remove('revealing');
     reveal(twinFace, {win:20, lose:100});
   }, t+(reduced?80:880));
@@ -1596,15 +1693,45 @@ function loseThud(){ if(!musicOn)return; audio(); const t=AC.currentTime;
   tone(155.6,t+.1,.7,'sawtooth',.06); tone(146.8,t+.1,.7,'sawtooth',.06); }
 
 /* ── the flip: free for anyone — the coin enters superposition ── */
-function doFlip(){
+function showFutures(active){
+  stage.classList.toggle('futures',active);
+  $('btnHeads').textContent=active?'SI':'Heads';
+  $('btnTails').textContent=active?'Humanity':'Tails';
+}
+async function doFlip(){
   if(flipping || boxed) return;
-  const lift=hop.getBoundingClientRect().height;
-  const start=getComputedStyle(hop).transform;
   flipping=true;
   dispatchEvent(new Event('degen:flip'));
   hideOrbs();
-  stage.classList.remove('idle'); stage.classList.add('flipping');
+  const lift=hop.getBoundingClientRect().height;
+  const start=getComputedStyle(hop).transform;
+  hop.style.transform=start;
+  stage.classList.remove('idle');
+  stage.classList.add('intro');
   coinWrap.getAnimations().forEach(a=>a.cancel());
+  showFutures(true);
+  coin.style.transition='none';
+  // Start on SI even when the player called tails. Keep the actual call locked.
+  const base=Math.ceil(rot/360)*360;
+  if(!reduced){
+    const frame=(angle,offset)=>({transform:'rotateX('+angle+'deg)',offset,easing:'cubic-bezier(.45,0,.25,1)'});
+    const turns=coin.animate([
+      frame(rot,0),frame(base,.09),frame(base,.25),
+      frame(base+180,.36),frame(base+180,.51),
+      frame(base+360,.62),frame(base+360,.77),
+      frame(base+540,.88),frame(base+540,1)
+    ],{duration:2850,fill:'forwards'});
+    await turns.finished;
+    rot=base+540;
+    coin.style.transform='rotateX('+rot+'deg)';
+    turns.cancel();
+    void coin.offsetWidth;
+  }else{
+    await new Promise(resolve=>setTimeout(resolve,500));
+  }
+  hop.style.transform='';
+  stage.classList.remove('intro');
+  stage.classList.add('flipping');
 
   /* nothing is decided here — no outcome exists until someone observes */
   const spins = 5 + Math.floor(Math.random()*3);
@@ -1632,7 +1759,7 @@ function doFlip(){
     /* the box slides in under the falling coin… */
     setTimeout(()=>{
       box.classList.remove('open','gone','deny','twin');
-      boxLabel.textContent='OBSERVE OUTCOME';
+      boxLabel.textContent='OBSERVE STATE OUTCOME';
       stage.classList.add('boxing');
       box.classList.remove('enter'); void box.offsetWidth; box.classList.add('enter');
     }, D*.25);
@@ -1694,7 +1821,7 @@ function doReveal(){
   setTimeout(()=>{
     box.classList.remove('collapsing'); box.classList.add('open');
     shimmer();
-    qmath.innerHTML=`|ψ&gt; → <span class="${win?'aH':'bT'}">|${result==='heads'?'H':'T'}&gt;</span>`;
+    qmath.innerHTML=`|ψ&gt; → <span class="${win?'aH':'bT'}">|${result==='heads'?'SI':'Hu'}&gt;</span>`;
     qmath.classList.remove('snap'); void qmath.offsetWidth; qmath.classList.add('snap');
   }, tCollapse);
 
@@ -1777,7 +1904,7 @@ function reveal(result, deal){
   if(navigator.vibrate) navigator.vibrate(win?[30,40,80,60,120]:60);
 
   /* verdict stamp */
-  verdictWord.textContent=result.toUpperCase();
+  verdictWord.textContent=result==='heads'?'SI':'HUMANITY';
   verdictPay.textContent = win ? '+0' : `-${stake}`;
   verdictPay.className = 'payout ' + (win?'win':'loss');
   verdict.classList.remove('out','go'); void verdict.offsetWidth; verdict.classList.add('go');
@@ -1810,6 +1937,7 @@ function reveal(result, deal){
     tint.className='tint';
     flipping=false;
     stage.classList.remove('flipping','win'); stage.classList.add('idle');
+    showFutures(false);
     previewSide();
   }, hold);
 }
@@ -1822,6 +1950,7 @@ function reveal(result, deal){
   function expandMine(open){
     mine.setAttribute('aria-expanded',String(open));
     copy.hidden=!open;
+    $("mineWarning").hidden=!open;
   }
   mine.onclick=()=>expandMine(copy.hidden);
   $('earn').onclick=()=>{ sheet.close(); expandMine(false); earn.showModal(); };
