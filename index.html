@@ -493,6 +493,7 @@ header{align-items:center}
 .verdict .word{font:800 clamp(24px,5dvh,42px)/1 'Bebas Neue',sans-serif;letter-spacing:.08em}
 .verdict.go .word{animation:rise .26s ease-out forwards}
 .verdict.go .payout,.verdict.go .quip{animation:rise .24s .12s ease-out forwards}
+.verdict .quip:empty{display:none}
 .verdict .quip{font:500 14px/1.4 system-ui;color:#fff1d4;opacity:0}
 .verdict.go .quip{animation-delay:.26s;text-shadow:0 1px 5px black}
 .verdict .payout{text-shadow:0 2px 6px black}
@@ -570,6 +571,15 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   background:radial-gradient(ellipse at 50% 0%,#342655,transparent 58%),#151225;
   box-shadow:0 24px 80px #03010999;overflow:auto;overscroll-behavior:contain;
   text-align:center;font:500 15px/1.45 'Space Grotesk',system-ui;
+}
+#stakePanel .qtip{top:auto;bottom:calc(100% + 10px)}
+@media(min-height:480px){
+  #stakePanel{overflow:visible}
+  #stakePanel .qtip{bottom:calc(100% + 86px)}
+}
+@media(prefers-reduced-motion:no-preference){
+  #stakePanel .qtip{animation:tipIn .2s ease-out}
+  @keyframes tipIn{from{opacity:0;transform:translateY(5px)}}
 }
 .panel::backdrop{background:#060411bf;backdrop-filter:blur(9px)}
 .panel[open]{animation:panelIn .26s cubic-bezier(.18,.8,.28,1)}
@@ -910,7 +920,6 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       <button class="qinfo" id="qinfo" aria-label="How observation odds work" aria-expanded="false" aria-controls="qtip"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9v.3"/></svg></button>
       <p class="qtip" id="qtip" hidden>The more Degen coins you stake, the more likely you are to tip the universe in your favor.</p>
     </div>
-  <p id="stakeOdds" aria-live="polite"></p>
   <div class="dbtns"><button class="dtake" id="confirmStake"></button></div>
 </dialog>
 
@@ -999,16 +1008,26 @@ for(const info of document.querySelectorAll('.qinfo')){
     expand(tip.hidden);
   };
   const panel=info.closest('dialog');
+  let shown=false;
   if(panel===sheet){
-    let shown=false;
     panel.addEventListener('shop-open',()=>{
       if(shown) return;
       timer=setTimeout(()=>{
         if(panel.open){shown=true;expand(true);}
       },2800);
     });
-    info.addEventListener('click',()=>shown=true);
+  }else if(panel.id==='stakePanel'){
+    panel.addEventListener('stake-open',()=>{
+      if(shown) return;
+      timer=setTimeout(()=>{
+        if(!panel.open) return;
+        shown=true;
+        expand(true);
+        timer=setTimeout(()=>expand(false),3500);
+      },900);
+    });
   }
+  info.addEventListener('click',()=>shown=true);
   panel.addEventListener('close',()=>{clearTimeout(timer);expand(false);});
   panel.addEventListener('click',event=>{
     if(!info.contains(event.target)) expand(false);
@@ -1197,6 +1216,7 @@ function chooseStake(){
   if(!balance){ openSheet(); return; }
   syncControls();
   stakePanel.showModal();
+  stakePanel.dispatchEvent(new Event('stake-open'));
 }
 $('closeStake').onclick=()=>stakePanel.close();
 $('confirmStake').onclick=()=>{
@@ -1281,8 +1301,6 @@ function syncControls(){
   box.tabIndex=sealed?0:-1;
   document.querySelector('.prompt').textContent=picking?'Predict the twin':stage.classList.contains('intro')?'SI vs Humanity':'Predict a coin flip';
   $('sides').inert=!(idle || picking);
-  const tier=OBSERVE[wager];
-  $('stakeOdds').textContent=`${Math.round(tier.p*100)}% chance · Win +${tier.pay-wager} / Lose −${wager}`;
   $('confirmStake').textContent=balance<wager?'Get coins':`Stake ${wager} coin${wager===1?'':'s'}`;
   for(const b of document.querySelectorAll('.side-btn,.wg')){
     b.setAttribute('aria-pressed',b.classList.contains('sel'));
@@ -1865,12 +1883,6 @@ function countPayout(target){
   })(t0);
 }
 
-const lines={
-  win:['The cat would like 15%.','You were right. The cat is appealing.','The cat has added you as a dependent.','Your financial advisor is purring.'],
-  loss:['The cat bought a tiny yacht.','You funded 0.003 seconds of zoomies.','The cat has marked this as a gift.','Your coin is under the fridge now.']
-};
-const lineIndex={win:0,loss:0};
-let previousWin=null;
 function reveal(result, deal){
   stage.classList.add('settled');
   const win = result===side;
@@ -1892,15 +1904,7 @@ function reveal(result, deal){
     }
   }
   if(win) winJingle(); else loseThud();
-  const kind=win?'win':'loss';
-  const pool=lines[kind];
-  let joke=pool[lineIndex[kind]++ % pool.length];
-  if(deal) joke=win?'Two cats. One alibi.':'Both cats deny knowing each other.';
-  else if(!win && previousWin===true) joke='The cat has collected its consulting fee.';
-  else if(win && previousWin===false) joke='The cat coughed up a refund.';
-  else if(!win && side==='tails' && lineIndex.loss%3===1) joke='The cat sat on tails.';
-  previousWin=win;
-  $('quip').textContent=joke;
+  $('quip').textContent='';
   if(navigator.vibrate) navigator.vibrate(win?[30,40,80,60,120]:60);
 
   /* verdict stamp */
