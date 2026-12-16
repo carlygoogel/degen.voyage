@@ -404,15 +404,11 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
 .controls{width:100%;display:flex;flex-direction:column;gap:14px;padding-bottom:6px}
 .sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .wager-row{position:relative;display:flex;align-items:center;margin:22px 0 14px}
-.qinfo{
-  flex:0 0 auto;width:22px;height:22px;border-radius:50%;cursor:pointer;padding:0;
-  font-family:'IBM Plex Mono',monospace;font-weight:700;font-style:italic;font-size:12px;line-height:1;
-  color:var(--q);background:rgba(167,139,255,.08);border:1px solid rgba(167,139,255,.5);
-  transition:color .2s, border-color .2s, box-shadow .2s;
+.panel .qtip{
+  position:absolute;top:calc(100% + 6px);right:0;z-index:5;width:100%;margin:0;
+  padding:12px 15px;border-radius:14px;background:#29213e;border:1px solid #bc9aff55;
+  box-shadow:0 10px 26px #07041188;color:#ede5ff;font-size:14px;line-height:1.45;text-align:left;
 }
-.qinfo:hover{color:var(--gold-1);border-color:var(--gold-2);box-shadow:0 0 10px rgba(245,208,97,.35)}
-.panel .qtip{margin:12px 0;padding:10px 14px;border-radius:12px;background:#a78bfa16;color:#e3d6ff;font-size:14px;line-height:1.45;text-align:left}
-.balance .qinfo{vertical-align:middle;margin-left:6px}
 .wagers{display:flex;gap:8px;width:100%}
 .wagers .wg{flex:1}
 .wg{
@@ -557,7 +553,7 @@ header{align-items:center}
 .side-btn.sel{transform:none;color:#24193b;background:none;box-shadow:none;border-color:transparent}
 .wg.sel{background:#c9b2ff24;color:#eadfff;border-color:#c9acff70;box-shadow:none}
 .wg{height:44px;border-color:#ffffff25;min-width:0}
-.qinfo{width:34px;height:34px;flex-basis:34px}
+
 button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 /* Keep the prompt out of the arena during the toss. */
 .controls{position:relative}
@@ -584,7 +580,10 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 .panel button:hover{background-color:#ffffff12;border-color:#cab1fc88}
 .panel button:active{transform:scale(.98)}
 .panel .close{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;font:22px/1 system-ui}
-.sheet h2{text-align:left;padding-right:34px}
+.shopHeading{position:relative;display:flex;align-items:center;padding-right:36px}
+#shopTitle{font-size:clamp(17px,5.6vw,25px)}
+.panel .qinfo{display:grid;place-items:center;flex:0 0 38px;height:38px;border:0;background:transparent;color:#cbb1ff;border-radius:50%}
+.panel .qinfo[aria-expanded="true"]{background:#b691ff22;color:white}
 .sheet p.balance{text-align:left;margin:6px 0 19px;font-size:14px}
 .balance b{color:#ffdb86}
 .chips{display:grid;gap:8px}
@@ -829,9 +828,9 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
         <button class="wg" data-w="10">10</button>
         <button class="wg" data-w="20">20</button>
       </div>
-      <button class="qinfo" id="qinfo" aria-label="How observation odds work" aria-expanded="false" aria-controls="qtip">i</button>
+      <button class="qinfo" id="qinfo" aria-label="How observation odds work" aria-expanded="false" aria-controls="qtip"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9v.3"/></svg></button>
+      <p class="qtip" id="qtip" hidden>The more Degen coins you stake, the more likely you are to tip the universe in your favor.</p>
     </div>
-  <p class="qtip" id="qtip" hidden>The more Degen coins you stake, the more likely you are to tip the universe in your favor.</p>
   <p id="stakeOdds" aria-live="polite"></p>
   <div class="dbtns"><button class="dtake" id="confirmStake"></button></div>
 </dialog>
@@ -867,9 +866,12 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 
 <dialog class="panel sheet" id="sheet" aria-labelledby="shopTitle">
   <button class="close" aria-label="Close" id="closeShop">×</button>
-  <h2 id="shopTitle">Buy Degen coins</h2>
-  <p class="balance">Balance · <b id="shopBalance"></b> <button class="qinfo" aria-label="How observation odds work" aria-expanded="false" aria-controls="shopTip">i</button></p>
-  <p class="qtip" id="shopTip" hidden>The more Degen coins you stake, the more likely you are to tip the universe in your favor.</p>
+  <div class="shopHeading">
+    <h2 id="shopTitle">Buy Degen coins</h2>
+    <button class="qinfo" aria-label="How observation odds work" aria-expanded="false" aria-controls="shopTip"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9v.3"/></svg></button>
+    <p class="qtip" id="shopTip" hidden>The more Degen coins you stake, the more likely you are to tip the universe in your favor.</p>
+  </div>
+  <p class="balance">Balance · <b id="shopBalance"></b></p>
   <button id="earn" aria-haspopup="dialog">Work for Degen coins <span aria-hidden="true">→</span></button>
   <div class="chips">
     <button class="chip" data-amt="1">
@@ -911,7 +913,14 @@ for(const info of document.querySelectorAll('.qinfo')){
     info.setAttribute('aria-expanded',String(open));
   }
   info.onclick=()=>expand(tip.hidden);
-  info.closest('dialog').addEventListener('close',()=>expand(false));
+  const panel=info.closest('dialog');
+  panel.addEventListener('close',()=>expand(false));
+  panel.addEventListener('click',event=>{
+    if(!info.contains(event.target)) expand(false);
+  });
+  panel.addEventListener('cancel',event=>{
+    if(!tip.hidden){event.preventDefault();expand(false);}
+  });
 }
 
 /* ── quantum observation tiers ──────────────────────────────────
