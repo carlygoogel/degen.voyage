@@ -608,13 +608,17 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 .chip{display:flex;align-items:center;gap:14px;padding:10px 14px;min-height:56px;border-radius:14px;transition:background-color .16s,border-color .16s}
 .chip strong{margin-left:auto;color:#ffdb86;font:700 17px system-ui}
 .chip::after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid #b3a7ce;border-width:1.5px 1.5px 0 0}
-.chip.ultimate{display:none}
-.ult .ultimate{display:flex}
+#twinPack .medallion{
+  display:block;margin:6px auto 22px;width:94px;border-radius:50%;
+  color:#743f0b;background:linear-gradient(135deg,#fff4b1,#ffbf44 55%,#ffe6a6);
+  border:5px double #b47719;box-shadow:0 4px #9d5917,0 0 40px #ffc75033;
+}
+#twinPack .dtake{white-space:nowrap;padding:0 10px}
 .stack{width:33px;display:grid;justify-items:center;align-content:center}
 .stack i{grid-area:1/1;width:25px;height:25px;background:linear-gradient(135deg,#fff0ac,#ffba40);border:1px solid #ffd46c;border-radius:50%;box-shadow:0 2px #aa6115,inset 0 0 0 2px #d89835;display:grid;place-items:center;color:#703902;font:700 16px/1 system-ui}
 .stack i:first-child:not(:last-child){transform:translate(-4px,3px)}
 .stack i+i{transform:translate(4px,-3px)}
-.sheet .fine{font-size:12px;margin:16px 0 0;color:#bfb3d2}
+.panel .fine{font-size:12px;margin:16px 0 0;color:#bfb3d2}
 .twins{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px auto 20px;color:#cab0ff;font-size:32px}
 .twins svg{width:72px;border-radius:50%;background:linear-gradient(130deg,#fff1a7,#ec9b32);border:3px double #a66719;color:#743f0b;box-shadow:0 3px #8e541e,0 0 28px #ffcc5622;transform:rotate(-12deg)}
 .twins svg:last-child{transform:rotate(12deg);background:linear-gradient(130deg,#f5eaff,#ad8aff);border-color:#745399;color:#42206f;box-shadow:0 3px #67448f,0 0 28px #bb90ff33}
@@ -766,6 +770,18 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   </div>
 </dialog>
 
+<dialog class="panel" id="twinPack" aria-labelledby="packTitle">
+  <button class="close" id="closePack" aria-label="Close">×</button>
+  <svg class="medallion" viewBox="0 0 100 100" aria-hidden="true"><use href="#headsDie"/></svg>
+  <h2 id="packTitle">100 Degen coins</h2>
+  <p>Entangled coins require a 100-coin stake.<br>Balance · <b id="packBalance"></b></p>
+  <div class="dbtns">
+    <button id="packBack">Back</button>
+    <button class="dtake" id="buyPack">Buy for $100</button>
+  </div>
+  <p class="fine">Checkout via Stripe · No cash value</p>
+</dialog>
+
 <dialog class="panel sheet" id="sheet" aria-labelledby="shopTitle">
   <button class="close" aria-label="Close" id="closeShop">×</button>
   <h2 id="shopTitle">Buy Degen coins</h2>
@@ -783,9 +799,6 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
     <button class="chip" data-amt="20">
       <span class="stack" aria-hidden="true"><i></i><i>ψ</i></span>20 coins<strong>$20</strong>
     </button>
-    <button class="chip ultimate" data-amt="100">
-      <span class="stack" aria-hidden="true"><i></i><i>ψ</i></span>100 coins<strong>$100</strong>
-    </button>
   </div>
   <p class="fine">Checkout via Stripe · No cash value</p>
 </dialog>
@@ -795,7 +808,7 @@ const $ = id => document.getElementById(id);
 const stage=$('stage'), coin=$('coin'), hop=$('hop'), coinWrap=$('coinWrap');
 const action=$('action');
 const balanceEl=$('balance'), bank=$('bank');
-const sheet=$('sheet'), ring=$('ring');
+const sheet=$('sheet'), twinPack=$('twinPack'), ring=$('ring');
 const verdict=$('verdict'), verdictWord=$('verdictWord'), verdictPay=$('verdictPay');
 const shadow=$('coinShadow'), tint=$('tint'), rays=$('rays'), muteBtn=$('mute');
 const toast=$('toast');
@@ -911,7 +924,7 @@ function openSheet(){
   sheet.showModal();
   track('deposit_sheet_opened', {balance});
 }
-function closeSheet(){ sheet.close(); }
+function closeSheet(){ sheet.close(); twinPack.close(); }
 bank.onclick=openSheet;
 
 /* ── buying coins: straight to Stripe, in a popup so the table stays live ── */
@@ -1056,7 +1069,8 @@ function syncControls(){
   }
   action.disabled=busy || picking;
   $('shopBalance').textContent=balance+(balance===1?' coin':' coins');
-  $('dealTake').textContent=balance<100?'Get coins':'Stake 100 coins';
+  $('packBalance').textContent=$('shopBalance').textContent;
+  $('dealTake').textContent=balance<100?'Accept offer':'Stake 100 coins';
   bank.setAttribute('aria-label',`Balance: ${balance} Degen coins. Buy coins`);
   action.textContent=sealed ? (balance<wager ? 'Get coins' : `Open for ${wager} coin${wager===1?'':'s'}`)
     : picking?'Predict the twin':idle?'Flip coin':stage.classList.contains('settled')?'Result':
@@ -1071,28 +1085,17 @@ syncControls();
 /* ── the entangled deal: orbs in the felt, a twin box on offer ── */
 const dealWrap=$('dealWrap');
 $('closeDeal').onclick=()=>dealWrap.close();
-for(const dialog of [sheet,dealWrap]){
+for(const dialog of [sheet,dealWrap,twinPack]){
   dialog.onclick=e=>{
     if(e.target!==dialog) return;
     const r=dialog.getBoundingClientRect();
     if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
   };
 }
-/* the entangled coins materialize a few seconds after a box seals;
-   passing on the deal makes them vanish until the next flip.
-   Their first appearance also unlocks the $100 Ultimate coin in the shop. */
-let ultUnlocked=false;
-try{ ultUnlocked=!!localStorage.getItem('degen_ult'); }catch(e){}
-if(ultUnlocked) sheet.classList.add('ult');
 function showOrbs(){
   if(!boxed) return;
   document.querySelectorAll('.orb').forEach(o=>{o.tabIndex=0; o.classList.add('show');});
   entChime();
-  if(!ultUnlocked){
-    ultUnlocked=true;
-    try{ localStorage.setItem('degen_ult','1'); }catch(e){}
-    sheet.classList.add('ult');
-  }
 }
 function hideOrbs(){ clearTimeout(orbTimer); orbTimer=null; document.querySelectorAll('.orb').forEach(o=>{o.tabIndex=-1; o.classList.remove('show');}); }
 function scheduleOrbs(){ clearTimeout(orbTimer); orbTimer=setTimeout(showOrbs, 5000); }
@@ -1106,10 +1109,13 @@ document.querySelectorAll('.orb').forEach(o=>{
     track('entangled_deal_offered', {balance});
   };
 });
+$('closePack').onclick=()=>twinPack.close();
+$('packBack').onclick=()=>{ twinPack.close(); dealWrap.showModal(); };
+$('buyPack').onclick=()=>popupFlow(100);
 $('dealPass').onclick=()=>{ dealWrap.close(); hideOrbs(); };
 $('dealTake').onclick=()=>{
   dealWrap.close();
-  if(balance<100){ openSheet(); return; }
+  if(balance<100){ twinPack.showModal(); return; }
   startDeal();
 };
 function startDeal(){
