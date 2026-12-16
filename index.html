@@ -639,7 +639,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   border-radius:50%;border:1px solid #ffffff21;background:#ffffff08;color:#e7dbff;
 }
 #invite:hover{background:#c9a6ff22}
-#invite svg{width:19px;height:19px}
+#invite:active{transform:scale(.96)}
 [role="button"]:focus-visible{outline:3px solid #d9bcff;outline-offset:6px}
 .coin-wrap{border-radius:50%}
 /* Hints travel with their hit targets and disappear during the animation. */
@@ -720,15 +720,16 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   <header>
     <div class="wordmark">DEGEN</div>
     <div class="tools">
-    <button type="button" id="invite" aria-label="Share with friends" title="Share with friends" aria-haspopup="dialog">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M8 10.5 16 6M8 13.5l8 4.5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>
-      </svg>
-    </button>
       <button class="mute" id="mute" aria-label="Toggle music" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4"/></svg></button>
       <button class="bank" id="bank" aria-label="Buy Degen coins">
         <span class="token" aria-hidden="true">ψ</span>
         <span class="amt" id="balance">0</span><span class="plus">+</span>
+      </button>
+      <button type="button" id="invite" aria-label="Share with friends" title="Share with friends" aria-haspopup="dialog" aria-controls="sharePanel">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 14V2.5m-4 4 4-4 4 4"/>
+          <path d="M7.5 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1.5"/>
+        </svg>
       </button>
     </div>
   </header>
