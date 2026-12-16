@@ -8,7 +8,7 @@
   const save=state=>localStorage.setItem(key,JSON.stringify(state));
   const api=async body=>{
     const response=await fetch('/.netlify/functions/referrals',{
-      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
+      method:'POST',keepalive:true,signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
     });
     if(!response.ok) throw new Error('Rewards unavailable');
     return response.json();
@@ -56,8 +56,12 @@
     save(state);
     refresh();
     addEventListener('online',refresh);
+    addEventListener('focus',refresh);
+    addEventListener('storage',event=>{
+      if(event.key==='degen_bal' && !flipping && balance!==loadBal()) setBalance(loadBal());
+    });
     document.addEventListener('visibilitychange',()=>{if(!document.hidden) refresh();});
-    setInterval(()=>{if(!document.hidden) refresh();},20000);
+    setInterval(()=>{if(!document.hidden) refresh();},5000);
     addEventListener('degen:flip',()=>{
       locked(()=>{
         const current=read();
@@ -66,7 +70,7 @@
         save(current);
       }).then(refresh).catch(()=>{});
     });
-  }catch{ /* Sharing a plain game link still works without persistent storage. */ }
+  }catch{ /* The invite panel will offer a retry. */ }
 
   $('closeShare').onclick=()=>dialog.close();
   button.onclick=openInvite;
@@ -77,29 +81,33 @@
   async function openInvite(){
     note.hidden=false;
     $('shareReward').hidden=true;
-    dialog.showModal();
+    if(!dialog.open) dialog.showModal();
     note.textContent='Preparing your link…';
     field.value='';
     clearTimeout(resetCopy);
     copy.textContent='Copy';
     send.disabled=copy.disabled=true;
+    send.parentElement.style.display='none';
     try{
       await sync(true);
       note.textContent='Share your personal link with friends.';
     }catch{
       if(!field.value){
-        field.value='https://degen.voyage/';
-        note.textContent='';
-        note.hidden=true;
+        note.textContent='Couldn’t create your invite link. Try again.';
+        copy.textContent='Retry';
+        copy.disabled=false;
+        return;
       }else note.textContent='Your personal link is ready.';
     }
     $('shareReward').hidden=!field.value.includes('?ref=');
+    send.parentElement.style.display=navigator.share?'':'none';
     send.disabled=copy.disabled=false;
   };
   field.onclick=()=>field.select();
   const send=$('sendInvite'), copy=$('copyInvite');
   let resetCopy;
   copy.onclick=async()=>{
+    if(!field.value) return openInvite();
     try{
       await navigator.clipboard.writeText(field.value);
       clearTimeout(resetCopy);
@@ -112,7 +120,6 @@
       note.textContent='Copy the selected link manually.';
     }
   };
-  if(!navigator.share) send.parentElement.style.display='none';
   send.onclick=async()=>{
     try{await navigator.share({title,text,url:field.value});}
     catch(error){if(error.name!=='AbortError') copy.click();}
