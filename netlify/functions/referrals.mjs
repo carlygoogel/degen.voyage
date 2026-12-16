@@ -1,12 +1,12 @@
 import { createHash, randomInt } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 
-export const weights = Array.from({length:100}, (_, i) => Math.round(1_000_000 * .94 ** i));
-const sum = weights.reduce((a,b)=>a+b,0);
-export function draw(ticket=randomInt(sum)){
-  for (const [index, weight] of weights.entries()){
-    if(ticket < weight) return index+1;
-    ticket -= weight;
+export function draw(rand=randomInt){
+  if(rand(100)<95) return 1;
+  // Uniform proposals accepted with probability 2/i give exact relative weights 1/i.
+  for(;;){
+    const prize=rand(2,101);
+    if(rand(prize)<2) return prize;
   }
 }
 

@@ -5,16 +5,32 @@ import {mkdtemp} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {getStore} from '@netlify/blobs';
 import {BlobsServer} from '@netlify/blobs/server';
-import {handle,draw,weights} from '../netlify/functions/referrals.mjs';
+import {handle,draw} from '../netlify/functions/referrals.mjs';
 
-test('all 100 prizes are reachable with strictly decreasing odds',()=>{
-  let start=0;
-  weights.forEach((w,i)=>{
-    if(i) assert.ok(w<weights[i-1]);
-    assert.equal(draw(start),i+1);
-    start+=w;
-    assert.equal(draw(start-1),i+1);
-  });
+test('95 of 100 rolls pay one coin and the other five enter the bonus draw',()=>{
+  for(let roll=0;roll<100;roll++){
+    const values=[roll,2,0];
+    assert.equal(draw((min,max)=>{
+      if(values.length===3) assert.deepEqual([min,max],[100,undefined]);
+      return values.shift();
+    }),roll<95?1:2);
+  }
+});
+
+test('each uniform bonus candidate i is accepted on exactly two of i rolls',()=>{
+  for(let i=2;i<=100;i++){
+    for(let roll=0;roll<i;roll++){
+      // After a rejection the next candidate is a guaranteed two.
+      const steps=[[[100],95],[[2,101],i],[[i],roll],[[2,101],2],[[2],0]];
+      const result=draw((...args)=>{
+        const [expected,value]=steps.shift();
+        assert.deepEqual(args,expected);
+        return value;
+      });
+      assert.equal(result,roll<2?i:2);
+      assert.equal(steps.length,roll<2?2:0);
+    }
+  }
 });
 test('referral attribution and retry safety',async t=>{
   const server=new BlobsServer({directory:await mkdtemp(tmpdir()+'/degen-')});
