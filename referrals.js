@@ -80,7 +80,9 @@
     dialog.showModal();
     note.textContent='Preparing your link…';
     field.value='';
-    $('sendInvite').disabled=true;
+    clearTimeout(resetCopy);
+    copy.textContent='Copy';
+    send.disabled=copy.disabled=true;
     try{
       await sync(true);
       note.textContent='Share your personal link with friends.';
@@ -92,20 +94,27 @@
       }else note.textContent='Your personal link is ready.';
     }
     $('shareReward').hidden=!field.value.includes('?ref=');
-    $('sendInvite').disabled=false;
+    send.disabled=copy.disabled=false;
   };
   field.onclick=()=>field.select();
-  const send=$('sendInvite');
-  send.textContent=navigator.share?'Share link':'Copy link';
-  send.onclick=async()=>{
-    if(navigator.share){
-      try{await navigator.share({title,text,url:field.value});return;}
-      catch(error){if(error.name==='AbortError') return;}
-    }
+  const send=$('sendInvite'), copy=$('copyInvite');
+  let resetCopy;
+  copy.onclick=async()=>{
     try{
       await navigator.clipboard.writeText(field.value);
-      send.textContent='Copied!';
-      setTimeout(()=>send.textContent=navigator.share?'Share link':'Copy link',1800);
-    }catch{field.select();send.textContent='Select and copy above';}
+      clearTimeout(resetCopy);
+      copy.textContent='Copied!';
+      resetCopy=setTimeout(()=>copy.textContent='Copy',1800);
+    }catch{
+      field.focus();
+      field.select();
+      note.hidden=false;
+      note.textContent='Copy the selected link manually.';
+    }
+  };
+  if(!navigator.share) send.parentElement.style.display='none';
+  send.onclick=async()=>{
+    try{await navigator.share({title,text,url:field.value});}
+    catch(error){if(error.name!=='AbortError') copy.click();}
   };
 })();

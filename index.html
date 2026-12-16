@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="DEGEN">
 <link rel="manifest" href='data:application/manifest+json,{"name":"DEGEN","short_name":"DEGEN","display":"fullscreen","orientation":"portrait","background_color":"%2307060a","theme_color":"%2307060a","start_url":"/"}'>
-<title>DEGEN · Heads or tails?</title>
+<title>DEGEN</title>
 <meta name="description" content="Predict a coin flip and open the quantum box.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DEGEN">
@@ -689,7 +689,10 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   .box{width:25dvh}
   .orb{top:24dvh;width:48px}
 }
-#inviteURL{width:100%;font:14px system-ui;color:#ede2ff;border:1px solid #ffffff2b;background:#0e0a19;padding:13px;border-radius:12px;margin-bottom:14px}
+.inviteRow{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px;margin-top:14px}
+#copyInvite{background:#a886ff26;border:1px solid #c0a2ff66;color:#eadfff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+#copyInvite:hover{background:#a886ff40}
+#inviteURL{min-width:0;text-overflow:ellipsis;width:100%;font:14px system-ui;color:#ede2ff;border:1px solid #ffffff2b;background:#0e0a19;padding:13px;border-radius:12px}
 #sharePanel h2{padding:0 19px;font-size:22px}
 #sharePanel .fine{margin-bottom:0}
 #earn,.panel .method{
@@ -825,8 +828,11 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   <button class="close" id="closeShare" aria-label="Close">×</button>
   <h2 id="shareTitle">Invite friends</h2>
   <p id="shareNote" aria-live="polite"></p>
-  <input readonly id="inviteURL" aria-label="Invitation link">
-  <div class="dbtns"><button id="sendInvite" class="dtake">Share link</button></div>
+  <div class="inviteRow">
+    <input readonly id="inviteURL" aria-label="Invitation link">
+    <button id="copyInvite" aria-live="polite">Copy</button>
+  </div>
+  <div class="dbtns" style="margin-top:14px"><button id="sendInvite" class="dtake">Share link</button></div>
   <p class="fine" id="shareReward" hidden>Earn up to 100 Degen coins for every friend who flips.</p>
 </dialog>
 <dialog class="panel" id="stakePanel" aria-labelledby="stakeTitle">
@@ -852,7 +858,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
     <svg viewBox="0 0 100 100"><use href="#headsDie"/></svg>∞<svg viewBox="0 0 100 100"><use href="#tailsDie"/></svg>
   </div>
   <h2 id="dealTitle">Entangled coins</h2>
-  <p>See your flip, then predict its twin.<br>They match 75% of the time.</p>
+  <p>Pay to see your flip, then predict its twin.<br>They match 75% of the time.</p>
   <dl class="outcomes">
     <div><dt>Correct</dt><dd>+20 coins</dd></div>
     <div><dt>Wrong</dt><dd>−100 coins</dd></div>
