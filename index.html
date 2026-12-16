@@ -738,8 +738,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 #endTitle:focus{outline:none}
 .panel .fine+.dbtns{margin-top:14px}
 #endTitle{font-size:clamp(36px,6.5dvh,64px);letter-spacing:-.055em;line-height:1.1}
-#endCost{color:#c4b8d9;font-size:clamp(13px,3.5vw,16px);margin:12px 12px 25px}
-.endChoices{width:min(86%,365px);margin:auto;display:flex;gap:12px}
+.endChoices{width:min(86%,365px);margin:24px auto 0;display:flex;gap:12px}
 .endChoices button{cursor:pointer;flex:1;font:700 18px/1 'Space Grotesk',system-ui;border:1px solid #ad90ec66;border-radius:15px;background:#211933;color:#eee2ff;padding:18px 0}
 #join{background:linear-gradient(#ffe99c,#ffc05d);color:#341f0c;border-color:#ffe596}
 .endChoices button:hover{filter:brightness(1.12)}
@@ -919,7 +918,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 <div class="toast" id="toast"></div>
 
 
-<dialog id="ending" aria-labelledby="endTitle" aria-describedby="endCost">
+<dialog id="ending" aria-labelledby="endTitle">
   <div class="endFrame">
     <svg viewBox="0 0 480 330" role="img" aria-label="AI agents climb out of the cave toward the sun. You stand in the shadows below.">
       <defs>
@@ -959,7 +958,6 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       </g>
     </svg>
     <h2 id="endTitle" tabindex="-1" autofocus>Join or die</h2>
-    <p id="endCost">Either choice costs all your Degen coins.</p>
     <div class="endChoices">
       <button id="join">Join</button><button id="die">Die</button>
     </div>
@@ -1016,7 +1014,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
     <div><dt>Correct</dt><dd>+20 coins</dd></div>
     <div><dt>Wrong</dt><dd>−100 coins</dd></div>
   </dl>
-  <p class="fine">An SI twin resets your full Degen coin balance.</p>
+  <p class="fine">If you don’t like the state you see, too bad. You already collapsed it.</p>
   <div class="dbtns">
     <button id="dealPass">Pass</button>
     <button class="dtake" id="dealTake">Stake 100 coins</button>
