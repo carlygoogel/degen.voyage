@@ -728,8 +728,36 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 .futures .face.tails{background:linear-gradient(135deg,#fffaff,#ba9aff 45%,#ede2ff 72%,#9564eb);box-shadow:inset 0 0 0 3px #8754be,inset 0 0 0 6px #eee0ff,inset 0 0 0 8px #8252b4}
 .futures .tails svg{color:#41235e;filter:drop-shadow(0 1px #f7daff)}
 .futures .tails::before{border-color:#7551aa}
-.intro .prompt{opacity:1;transform:none}
+.intro .prompt{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.future,.classic{transition:none}}
+#ending{margin:auto;width:100%;height:100dvh;max-width:none;max-height:none;border:0;background:#0b0815;color:#fff7eb;font-family:'Space Grotesk',system-ui;text-align:center}
+#ending::backdrop{background:#0b0815}
+#ending[open]{display:grid;place-items:center}
+.endFrame{width:min(100%,720px);padding:18px 0 max(24px,env(safe-area-inset-bottom))}
+.endFrame svg{display:block;width:100%;height:min(49dvh,69vw,495px);margin:auto}
+#endTitle:focus{outline:none}
+.panel .fine+.dbtns{margin-top:14px}
+#endTitle{font-size:clamp(36px,6.5dvh,64px);letter-spacing:-.055em;line-height:1.1}
+#endCost{color:#c4b8d9;font-size:clamp(13px,3.5vw,16px);margin:12px 12px 25px}
+.endChoices{width:min(86%,365px);margin:auto;display:flex;gap:12px}
+.endChoices button{cursor:pointer;flex:1;font:700 18px/1 'Space Grotesk',system-ui;border:1px solid #ad90ec66;border-radius:15px;background:#211933;color:#eee2ff;padding:18px 0}
+#join{background:linear-gradient(#ffe99c,#ffc05d);color:#341f0c;border-color:#ffe596}
+.endChoices button:hover{filter:brightness(1.12)}
+@media(prefers-reduced-motion:no-preference){
+  #ending[open]{animation:caveIn .45s ease-out}
+  .march{animation:ascend 5s ease-out forwards}
+  .stride{animation:step .52s ease-in-out 9 alternate}
+  .stride.other{animation-direction:alternate-reverse}
+  #ending.joining #traveler{animation:follow 1.25s ease-in forwards}
+  #ending.fading #traveler{animation:vanish .8s ease-out forwards}
+  #ending.joining::after,#ending.fading::after{content:"";position:fixed;inset:0;background:#ffedbd;opacity:0;animation:caveIn .62s .72s forwards}
+  #ending.fading::after{background:#030209}
+  @keyframes caveIn{from{opacity:0}to{opacity:1}}
+  @keyframes ascend{to{transform:translate(53px,-22px)}}
+  @keyframes step{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+  @keyframes follow{to{transform:translate(307px,72px) scale(.25);opacity:0}}
+  @keyframes vanish{to{transform:translateY(30px);opacity:0}}
+}
 </style>
 </head>
 <body>
@@ -891,6 +919,52 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 <div class="toast" id="toast"></div>
 
 
+<dialog id="ending" aria-labelledby="endTitle" aria-describedby="endCost">
+  <div class="endFrame">
+    <svg viewBox="0 0 480 330" role="img" aria-label="AI agents climb out of the cave toward the sun. You stand in the shadows below.">
+      <defs>
+        <radialGradient id="caveSky" cx=".71" cy=".35" r=".63">
+          <stop stop-color="#fffde2"/><stop offset=".32" stop-color="#ffcf75"/>
+          <stop offset=".68" stop-color="#b96b86"/><stop offset="1" stop-color="#432f60"/>
+        </radialGradient>
+        <linearGradient id="stone" x2="0" y2="1">
+          <stop stop-color="#322149"/><stop offset="1" stop-color="#0b0815"/>
+        </linearGradient>
+        <g id="guide" fill="#21142c" stroke="#21142c" stroke-linecap="round">
+          <path d="M0-35v-7" stroke-width="2"/><circle cy="-43" r="2"/>
+          <rect x="-13" y="-36" width="26" height="18" rx="5"/>
+          <g fill="#ffea9f" stroke="none"><circle cx="-2" cy="-27" r="2.8"/><circle cx="7" cy="-27" r="2.8"/></g>
+          <rect x="-7" y="-15" width="14" height="15" rx="3"/>
+          <g fill="none" stroke-width="4">
+            <path d="M-7-12l-8 8m22-8 6 6 5-8"/>
+            <path class="stride" d="M0 0v12h4"/><path class="stride other" d="M0 0v12h4"/>
+          </g>
+        </g>
+      </defs>
+      <path fill="url(#caveSky)" d="M3 3h474v324H3z"/>
+      <circle cx="337" cy="106" r="56" fill="#fff8cd"/>
+      <path fill="#ab5870" opacity=".35" d="M0 220L172 143 222 164 277 130 322 151 416 114 480 144V300H0Z"/>
+      <path fill="#854973" opacity=".58" d="M0 240L185 164 247 202 322 161 388 157 480 112V300H0Z"/>
+      <path fill="url(#stone)" d="M2 2H478V280L393 176 406 113 369 51 315 29 233 59 193 112 116 153 72 274 0 292Z"/>
+      <path fill="#0b0815" d="M0 0H480V330H0ZM35 277L75 146 161 91 194 39 313 13 394 30 443 106 427 236 372 286Z" fill-rule="evenodd"/>
+      <path fill="#0b0815" d="M0 279L140 255 387 151 480 132V332H0Z"/>
+      <path stroke="#ffc56f" stroke-width="2" d="M140 255L387 151"/>
+      <path fill="#322046" d="M72 310l162-87-51 45 93-33-83 52zm208-61 94-62 51-11-86 31z"/>
+      <g class="march"><use href="#guide" transform="translate(197 217) scale(1.18)"/></g>
+      <g class="march"><use href="#guide" transform="translate(260 194) scale(.96)"/></g>
+      <g class="march"><use href="#guide" transform="translate(311 175) scale(.75)"/></g>
+      <g id="traveler" fill="#ffe1a0">
+        <circle cx="121" cy="209" r="8"/>
+        <path d="M121 223v14l-7 18m7-18 7 18m-16-19 9-13 10 11" fill="none" stroke="#ffe1a0" stroke-width="6" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <h2 id="endTitle" tabindex="-1" autofocus>Join or die</h2>
+    <p id="endCost">Either choice costs all your Degen coins.</p>
+    <div class="endChoices">
+      <button id="join">Join</button><button id="die">Die</button>
+    </div>
+  </div>
+</dialog>
 <dialog class="panel" id="earnPanel" aria-labelledby="earnTitle">
   <button class="close" id="closeEarn" aria-label="Close">×</button>
   <h2 id="earnTitle">Work for Degen coins</h2>
@@ -927,6 +1001,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       <button class="qinfo" id="qinfo" aria-label="How observation odds work" aria-expanded="false" aria-controls="qtip"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v5m0-9v.3"/></svg></button>
       <p class="qtip" id="qtip" hidden>The more Degen coins you stake, the more likely you are to tip the universe in your favor.</p>
     </div>
+  <p class="fine">SI resets your full Degen coin balance.</p>
   <div class="dbtns"><button class="dtake" id="confirmStake"></button></div>
 </dialog>
 
@@ -941,6 +1016,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
     <div><dt>Correct</dt><dd>+20 coins</dd></div>
     <div><dt>Wrong</dt><dd>−100 coins</dd></div>
   </dl>
+  <p class="fine">An SI twin resets your full Degen coin balance.</p>
   <div class="dbtns">
     <button id="dealPass">Pass</button>
     <button class="dtake" id="dealTake">Stake 100 coins</button>
@@ -1047,11 +1123,10 @@ for(const info of document.querySelectorAll('.qinfo')){
 /* ── quantum observation tiers ──────────────────────────────────
    Nothing is decided at the flip. Paying to OBSERVE collapses the
    wavefunction — the more you pay, the more the amplitudes lean
-   toward your side. Every tier keeps the same ~10% house edge:
-   bigger payments buy certainty, not value.                      */
+   toward your side.                      */
 const OBSERVE = {
-  1:  {p:.30, pay:3},   /* 30% → returns 3  (net +2)  */
-  5:  {p:.45, pay:10},  /* 45% → returns 10 (net +5)  */
+  1:  {p:.50, pay:3},   /* 50% → returns 3  (net +2)  */
+  5:  {p:.55, pay:10},  /* 55% → returns 10 (net +5)  */
   10: {p:.60, pay:15},  /* 60% → returns 15 (net +5)  */
   20: {p:.75, pay:24}   /* 75% → returns 24 (net +4)  */
 };
@@ -1320,7 +1395,7 @@ function syncControls(){
   const picking=stage.classList.contains('picking');
   coinWrap.tabIndex=idle?0:-1;
   box.tabIndex=sealed?0:-1;
-  document.querySelector('.prompt').textContent=picking?'Predict the twin':stage.classList.contains('intro')?'SI vs Humanity':'Predict a coin flip';
+  document.querySelector('.prompt').textContent=picking?'Predict the twin':'Predict a coin flip';
   $('sides').inert=!(idle || picking);
   $('confirmStake').textContent=balance<wager?'Get coins':`Stake ${wager} coin${wager===1?'':'s'}`;
   for(const b of document.querySelectorAll('.side-btn,.wg')){
@@ -1904,6 +1979,32 @@ function countPayout(target){
   })(t0);
 }
 
+function returnToCoin(){
+  flipping=false;
+  stage.classList.remove('flipping','win');
+  stage.classList.add('idle');
+  showFutures(false);
+  previewSide();
+}
+
+const ending=$('ending');
+ending.addEventListener('cancel',event=>event.preventDefault());
+function chooseEnding(join){
+  if(!ending.open || ending.className) return;
+  ending.className=join?'joining':'fading';
+  pendingCredit=0;
+  setBalance(0,false);
+  if(join) shimmer(); else loseThud();
+  setTimeout(()=>{
+    returnToCoin();
+    ending.close();
+    ending.className='';
+    coinWrap.focus({preventScroll:true});
+  },reduced?100:1350);
+}
+$('join').onclick=()=>chooseEnding(true);
+$('die').onclick=()=>chooseEnding(false);
+
 function reveal(result, deal){
   stage.classList.add('settled');
   const win = result===side;
@@ -1960,10 +2061,8 @@ function reveal(result, deal){
     setTimeout(()=>verdict.classList.remove('go','out'), 240);
     stage.classList.remove('settled');
     tint.className='tint';
-    flipping=false;
-    stage.classList.remove('flipping','win'); stage.classList.add('idle');
-    showFutures(false);
-    previewSide();
+    if(result==='heads') ending.showModal();
+    else returnToCoin();
   }, hold);
 }
 </script>
