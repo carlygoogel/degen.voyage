@@ -909,7 +909,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let balance=0, wager=1, side='heads', rot=0, flipping=false;
 let pendingCredit=0; /* win amount owed while the coin-flight animation plays */
 let boxed=false; /* a flipped coin sits in the box in genuine superposition */
-let dealPicking=false, dealYourFace=null, orbTimer=null;
+let dealPicking=false, dealYourFace=null, twinsOffered=false;
 const box=$('box'), boxLabel=$('boxLabel'), qmath=$('qmath'), qtip=$('qtip');
 /* the little i: tap to read how observation odds work, tap anywhere to dismiss */
 $('qinfo').onclick=(e)=>{ e.stopPropagation(); qtip.classList.toggle('show'); };
@@ -1086,6 +1086,10 @@ coinWrap.onclick=()=>doFlip();
 const stakePanel=$('stakePanel');
 function chooseStake(){
   if(!boxed || flipping) return;
+  if(!twinsOffered){
+    twinsOffered=true;
+    showOrbs();
+  }
   if(!balance){ openSheet(); return; }
   qtip.classList.remove('show');
   syncControls();
@@ -1156,7 +1160,7 @@ document.querySelectorAll('.wg').forEach(b=>{
       }
       boxed=true;
       stage.classList.remove('idle'); stage.classList.add('boxed');
-      updateQmath(); scheduleOrbs();
+      updateQmath();
     }
   }catch(e){}
 })();
@@ -1208,14 +1212,13 @@ function showOrbs(){
   document.querySelectorAll('.orb').forEach(o=>{o.tabIndex=0; o.classList.add('show');});
   entChime();
 }
-function hideOrbs(){ clearTimeout(orbTimer); orbTimer=null; document.querySelectorAll('.orb').forEach(o=>{o.tabIndex=-1; o.classList.remove('show');}); }
-function scheduleOrbs(){ clearTimeout(orbTimer); orbTimer=setTimeout(showOrbs, 5000); }
+function hideOrbs(){ document.querySelectorAll('.orb').forEach(o=>{o.tabIndex=-1; o.classList.remove('show');}); }
 function entChime(){ if(!musicOn)return; audio(); const t=AC.currentTime;
   tone(660,t,.5,'sine',.09); tone(664,t,.5,'sine',.09); /* two detuned notes beating: entanglement */
   tone(1320,t+.12,.3,'sine',.05); }
 document.querySelectorAll('.orb').forEach(o=>{
   o.onclick=()=>{
-    if(flipping || dealPicking || !boxed) return;
+    if(flipping || dealPicking || !boxed || !o.classList.contains("show")) return;
     dealWrap.showModal();
     track('entangled_deal_offered', {balance});
   };
@@ -1649,10 +1652,11 @@ function doFlip(){
   }
   setTimeout(()=>{
     flipping=false; boxed=true;
+    twinsOffered=false;
     stage.classList.remove('flipping','boxing'); stage.classList.add('boxed');
     box.classList.remove('enter','slam','spinshine');
     if(reduced) updateQmath();
-    saveBox(); scheduleOrbs();
+    saveBox();
     dispatchEvent(new Event('degen:flip'));
     track('coin_boxed', {side, wager});
   }, reduced ? D : D+320);
