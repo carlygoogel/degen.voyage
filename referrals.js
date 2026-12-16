@@ -2,7 +2,7 @@
 (()=>{
   const button=$('invite'), dialog=$('sharePanel'), field=$('inviteURL'), note=$('shareNote');
   const title='Heads or tails?';
-  const text='The cat knows. Probably. Predict a coin flip on DEGEN.';
+  const text='Predict a coin flip on DEGEN.';
   const key='degen_invites_v1';
   const read=()=>JSON.parse(localStorage.getItem(key)||'null');
   const save=state=>localStorage.setItem(key,JSON.stringify(state));
