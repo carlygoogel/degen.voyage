@@ -694,7 +694,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 #copyInvite{background:#a886ff26;border:1px solid #c0a2ff66;color:#eadfff;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
 #copyInvite:hover{background:#a886ff40}
 #inviteURL{min-width:0;text-overflow:ellipsis;width:100%;font:14px system-ui;color:#ede2ff;border:1px solid #ffffff2b;background:#0e0a19;padding:13px;border-radius:12px}
-#sharePanel h2{padding:0 19px;font-size:22px}
+#sharePanel h2,#minePanel h2{padding:0 19px;font-size:22px}
 #sharePanel .fine{margin-bottom:0}
 #earn,.panel .method{
   display:block;width:100%;border-radius:15px;text-align:left;
@@ -708,8 +708,10 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 .method::after{content:'→';position:absolute;right:13px;top:calc(50% - 11px)}
 .method small{display:block;margin-top:4px;color:#d0c5e0}
 #earnPanel .method{min-height:78px}
-#mineCopy[hidden]{display:none}
-#earnMine[aria-expanded="true"]::after{transform:translateY(-50%) rotate(90deg)}
+#minePanel h2{font-size:clamp(17px,5.5vw,22px);padding:0 30px}
+#mineCopy{margin:16px auto;max-width:28ch;text-wrap:balance}
+#mineWarning{border-top:1px solid #ffffff20;padding-top:16px;text-wrap:balance}
+#mineWarning strong{color:#ffdb86}
 .method::after{top:50%;transform:translateY(-50%)}
 /* Minted faces dissolve into the two possible futures. */
 .classic{font-family:Georgia,serif}
@@ -893,8 +895,13 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   <button class="close" id="closeEarn" aria-label="Close">×</button>
   <h2 id="earnTitle">Work for Degen coins</h2>
   <button class="method" id="earnShare"><strong>Share with friends!</strong><small>Earn up to 100 Degen coins per friend’s flip.</small></button>
-  <button class="method" id="earnMine" aria-expanded="false" aria-controls="mineCopy mineWarning"><strong>Mine Degen coins</strong><small id="mineCopy" hidden>Mine Degen coins by doomscrolling social media.</small></button>
-  <p class="fine" id="mineWarning" hidden>Warning — By doommining Degen coins, you lower your odds of leaving the cave in the superintelligence state.</p>
+  <button class="method" id="earnMine" aria-haspopup="dialog" aria-controls="minePanel"><strong>Mine Degen coins</strong></button>
+</dialog>
+<dialog class="panel" id="minePanel" aria-labelledby="mineTitle" aria-describedby="mineCopy mineWarning">
+  <button class="close" id="closeMine" aria-label="Close">×</button>
+  <h2 id="mineTitle">Mine Degen coins</h2>
+  <p id="mineCopy">Mine Degen coins by doomscrolling social media.</p>
+  <p class="fine" id="mineWarning"><strong>Warning</strong> — By doommining Degen coins, you lower your odds of leaving the cave in the superintelligence state.</p>
 </dialog>
 <dialog class="panel" id="sharePanel" aria-labelledby="shareTitle">
   <button class="close" id="closeShare" aria-label="Close">×</button>
@@ -1964,14 +1971,24 @@ function reveal(result, deal){
 <script>
 (()=>{
   const earn=$('earnPanel');
-  const mine=$('earnMine'), copy=$('mineCopy');
-  function expandMine(open){
-    mine.setAttribute('aria-expanded',String(open));
-    copy.hidden=!open;
-    $("mineWarning").hidden=!open;
+  const mine=$('minePanel');
+  $('earn').onclick=()=>{ sheet.close(); earn.showModal(); };
+  $('earnMine').onclick=()=>mine.showModal();
+  $('closeMine').onclick=()=>mine.close();
+
+  // Keep Work underneath either popup and let browser Back dismiss just that popup.
+  for(const panel of [mine,$('sharePanel')]){
+    const trigger=panel===mine?$('earnMine'):$('earnShare');
+    trigger.addEventListener('click',()=>{
+      if(panel.open) history.pushState({...history.state,workPopup:panel.id},'');
+    });
+    addEventListener('popstate',()=>{
+      if(earn.open && panel.open) panel.close();
+    });
+    panel.addEventListener('close',()=>{
+      if(earn.open && history.state?.workPopup===panel.id) history.back();
+    });
   }
-  mine.onclick=()=>expandMine(copy.hidden);
-  $('earn').onclick=()=>{ sheet.close(); expandMine(false); earn.showModal(); };
   $('closeEarn').onclick=()=>earn.close();
 })();
 </script>
