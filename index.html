@@ -411,17 +411,8 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
   transition:color .2s, border-color .2s, box-shadow .2s;
 }
 .qinfo:hover{color:var(--gold-1);border-color:var(--gold-2);box-shadow:0 0 10px rgba(245,208,97,.35)}
-.qtip{
-  position:absolute;left:50%;bottom:calc(100% + 10px);
-  transform:translateX(-50%) translateY(5px);
-  width:min(78vw,300px);padding:10px 14px;border-radius:12px;
-  background:rgba(21,16,32,.96);border:1px solid rgba(167,139,255,.45);
-  font-size:12px;line-height:1.55;letter-spacing:.04em;color:var(--text);text-align:center;
-  box-shadow:0 8px 26px rgba(0,0,0,.5), 0 0 20px rgba(167,139,255,.18);
-  opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:8;
-}
-@media(hover:hover){.qinfo:hover ~ .qtip{opacity:1;transform:translateX(-50%)}}
-.qtip.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.panel .qtip{margin:12px 0;padding:10px 14px;border-radius:12px;background:#a78bfa16;color:#e3d6ff;font-size:14px;line-height:1.45;text-align:left}
+.balance .qinfo{vertical-align:middle;margin-left:6px}
 .wagers{display:flex;gap:8px;width:100%}
 .wagers .wg{flex:1}
 .wg{
@@ -561,7 +552,7 @@ header{align-items:center}
 .wager-row{gap:10px}
 .wager-row .wagers{flex:1;min-width:0}
 .wager-row .wg.sel{background:#dfccff;color:#281841}
-#stakePanel .qtip{top:calc(100% + 4px);bottom:auto;width:100%}
+
 .side-btn,.wg{cursor:pointer;position:relative;border-radius:12px;color:#cfc6df;font:650 16px/1 system-ui;letter-spacing:0;padding:0;background:none;border:1px solid transparent;transition:color .2s,background .2s}
 .side-btn.sel{transform:none;color:#24193b;background:none;box-shadow:none;border-color:transparent}
 .wg.sel{background:#c9b2ff24;color:#eadfff;border-color:#c9acff70;box-shadow:none}
@@ -838,9 +829,9 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
         <button class="wg" data-w="10">10</button>
         <button class="wg" data-w="20">20</button>
       </div>
-      <button class="qinfo" id="qinfo" aria-label="How observation odds work">i</button>
-      <div class="qtip" id="qtip">The more you place, the more you tip the collapsed universal state in your favor.</div>
+      <button class="qinfo" id="qinfo" aria-label="How observation odds work" aria-expanded="false" aria-controls="qtip">i</button>
     </div>
+  <p class="qtip" id="qtip" hidden>The more Degen coins you stake, the more likely you are to tip the universe in your favor.</p>
   <p id="stakeOdds" aria-live="polite"></p>
   <div class="dbtns"><button class="dtake" id="confirmStake"></button></div>
 </dialog>
@@ -877,7 +868,8 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 <dialog class="panel sheet" id="sheet" aria-labelledby="shopTitle">
   <button class="close" aria-label="Close" id="closeShop">×</button>
   <h2 id="shopTitle">Buy Degen coins</h2>
-  <p class="balance">Balance · <b id="shopBalance"></b></p>
+  <p class="balance">Balance · <b id="shopBalance"></b> <button class="qinfo" aria-label="How observation odds work" aria-expanded="false" aria-controls="shopTip">i</button></p>
+  <p class="qtip" id="shopTip" hidden>The more Degen coins you stake, the more likely you are to tip the universe in your favor.</p>
   <button id="earn" aria-haspopup="dialog">Work for Degen coins <span aria-hidden="true">→</span></button>
   <div class="chips">
     <button class="chip" data-amt="1">
@@ -910,10 +902,17 @@ let balance=0, wager=1, side='heads', rot=0, flipping=false;
 let pendingCredit=0; /* win amount owed while the coin-flight animation plays */
 let boxed=false; /* a flipped coin sits in the box in genuine superposition */
 let dealPicking=false, dealYourFace=null, twinsOffered=false;
-const box=$('box'), boxLabel=$('boxLabel'), qmath=$('qmath'), qtip=$('qtip');
+const box=$('box'), boxLabel=$('boxLabel'), qmath=$('qmath');
 /* the little i: tap to read how observation odds work, tap anywhere to dismiss */
-$('qinfo').onclick=(e)=>{ e.stopPropagation(); qtip.classList.toggle('show'); };
-addEventListener('pointerdown', e=>{ if(!e.target.closest('.qinfo')) qtip.classList.remove('show'); });
+for(const info of document.querySelectorAll('.qinfo')){
+  const tip=$(info.getAttribute('aria-controls'));
+  function expand(open){
+    tip.hidden=!open;
+    info.setAttribute('aria-expanded',String(open));
+  }
+  info.onclick=()=>expand(tip.hidden);
+  info.closest('dialog').addEventListener('close',()=>expand(false));
+}
 
 /* ── quantum observation tiers ──────────────────────────────────
    Nothing is decided at the flip. Paying to OBSERVE collapses the
@@ -1091,7 +1090,6 @@ function chooseStake(){
     showOrbs();
   }
   if(!balance){ openSheet(); return; }
-  qtip.classList.remove('show');
   syncControls();
   stakePanel.showModal();
 }
@@ -1237,7 +1235,7 @@ $('dealTake').onclick=()=>{
 };
 function startDeal(){
   if(flipping || !boxed) return;
-  boxed=false; flipping=true; clearBox(); qtip.classList.remove('show'); hideOrbs();
+  boxed=false; flipping=true; clearBox(); hideOrbs();
   stage.classList.remove('boxed'); stage.classList.add('flipping','revealing');
   track('entangled_deal_taken', {balance});
   dealYourFace = Math.random()<.5 ? 'heads' : 'tails';
@@ -1678,7 +1676,7 @@ function doReveal(){
   const win = Math.random() < tier.p;
   const result = win ? side : (side==='heads' ? 'tails' : 'heads');
 
-  boxed=false; flipping=true; clearBox(); qtip.classList.remove('show'); hideOrbs();
+  boxed=false; flipping=true; clearBox(); hideOrbs();
   stage.classList.remove('boxed'); stage.classList.add('flipping','revealing');
 
   /* Resolve the selected superposition. */
