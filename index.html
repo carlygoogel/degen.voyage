@@ -539,7 +539,7 @@ header{align-items:center}
 .token{background:#ffda79;color:#633604;box-shadow:inset 0 0 0 2px #dfa445}
 .plus{background:#cdb7ff;color:#221332}
 .beams,.flipping .beams,.stage.win .beams{opacity:.13;transition:opacity .4s}
-.orbit{width:min(84vw,41dvh,348px);aspect-ratio:1;position:absolute;border:1px solid #cebfff2e;border-radius:50%;pointer-events:none;transition:opacity .32s,scale .45s}
+.orbit{mask-image:radial-gradient(ellipse 26% 22% at 50% 97%,transparent 58%,black 100%);width:min(84vw,41dvh,348px);aspect-ratio:1;position:absolute;border:1px solid #cebfff2e;border-radius:50%;pointer-events:none;transition:opacity .32s,scale .45s}
 .orbit::before,.orbit::after{content:"";position:absolute;inset:6%;border:1px dashed #d1bdff32;border-radius:50%}
 .orbit::after{inset:-10%;border:1px solid #c6baff0f}
 .orbit i{position:absolute;color:#dcc5ff;font:22px/1 system-ui;left:12%;top:17%;transform:translate(-50%,-50%);text-shadow:0 0 14px #ac78ff}
@@ -633,22 +633,62 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
  .box{width:min(55vw,23dvh)}
 }
 @media(max-width:360px){.wordmark{font-size:21px}.stage{padding-inline:13px}}
+.tools{display:flex;align-items:center;gap:10px}
 #invite{
-  position:absolute;right:0;bottom:0;display:grid;place-items:center;
-  width:44px;height:44px;border-radius:50%;border:1px solid #c09afa42;
-  background:#c9a6ff0d;color:#d2baff;cursor:pointer;opacity:0;visibility:hidden;
-  transition:opacity .22s,background .18s;
+  display:grid;place-items:center;width:42px;height:42px;cursor:pointer;
+  border-radius:50%;border:1px solid #ffffff21;background:#ffffff08;color:#e7dbff;
 }
-.boxed #invite{opacity:1;visibility:visible;transition-delay:.15s}
 #invite:hover{background:#c9a6ff22}
 #invite svg{width:19px;height:19px}
 [role="button"]:focus-visible{outline:3px solid #d9bcff;outline-offset:6px}
 .coin-wrap{border-radius:50%}
-.boxed .blabel::before{
-  content:"Click to";display:block;font:500 clamp(10px,1.4dvh,12px)/1.3 system-ui;
-  letter-spacing:.03em;color:#ebd29d;margin-bottom:2px
+/* Hints travel with their hit targets and disappear during the animation. */
+.idle .coin-wrap::after,.boxed .box::after{
+  position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font:550 clamp(13px,1.75dvh,17px)/1.4 'Space Grotesk',system-ui;
+  color:#e0d7f6;letter-spacing:.015em;
 }
-.boxed .blabel{top:61%}
+.idle .coin-wrap::after{content:"Click to flip";top:calc(100% + clamp(20px,4dvh,44px))}
+.boxed .box::after{content:"Click to observe outcome";top:calc(100% + 22px)}
+@media(pointer:coarse){
+  .idle .coin-wrap::after{content:"Tap to flip"}
+  .boxed .box::after{content:"Tap to observe outcome"}
+}
+.box:not(.twin) .blabel{display:none}
+.box:not(.twin) .bbody::before{top:50%;transform:translate(-50%,-50%);font-size:min(6dvh,56px)}
+@media(min-width:760px){
+  .stage{max-width:1440px;padding:clamp(22px,4dvh,54px) 5vw clamp(32px,6dvh,78px)}
+  .wordmark{font-size:32px}
+  .controls{width:min(46vw,520px);grid-template-rows:60px}
+  .coin{--d:min(34dvh,360px)}
+  .box{width:min(31dvh,320px)}
+  .orbit{width:min(49dvh,510px)}
+  .o1{left:calc(50% - min(32vw,400px))}
+  .o2{right:calc(50% - min(32vw,400px))}
+  .orb{width:clamp(66px,9dvh,94px);top:22dvh}
+  .settled .hop{translate:0 -11dvh}
+  .panel{width:444px;padding:30px}
+}
+@media(max-width:400px){
+  .tools{gap:5px}
+  .bank{padding-inline:8px;gap:5px}
+  .wordmark{font-size:21px}
+}
+@media(max-width:350px){
+  .wordmark{font-size:18px}
+  .mute,#invite{width:36px;height:36px}
+  .bank .amt{font-size:14px}
+}
+@media(max-height:550px){
+  .stage{padding-block:8px 12px}
+  .controls{grid-template-rows:42px}
+  .prompt{bottom:calc(100% + 5px);font-size:17px}
+  .coin{--d:26dvh}
+  .orbit{width:37dvh}
+  .idle .coin-wrap::after{top:calc(100% + 13px)}
+  .box{width:25dvh}
+  .orb{top:24dvh;width:48px}
+}
 #inviteURL{width:100%;font:14px system-ui;color:#ede2ff;border:1px solid #ffffff2b;background:#0e0a19;padding:13px;border-radius:12px;margin-bottom:14px}
 #sharePanel h2{padding:0 19px;font-size:22px}
 #sharePanel .fine{margin-bottom:0}
@@ -663,7 +703,10 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 .panel .method{position:relative;margin-top:16px;padding-right:34px}
 .method::after{content:'→';position:absolute;right:13px;top:calc(50% - 11px)}
 .method small{display:block;margin-top:4px;color:#d0c5e0}
-#earnPanel .doom{margin:18px auto;color:#e6d6ff;font-weight:600}
+#earnPanel .method{min-height:78px}
+#mineCopy[hidden]{display:none}
+#earnMine[aria-expanded="true"]::after{transform:translateY(-50%) rotate(90deg)}
+.method::after{top:50%;transform:translateY(-50%)}
 #earnPanel .fine{margin-bottom:0}
 </style>
 </head>
@@ -677,7 +720,12 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 <div class="stage idle" id="stage">
   <header>
     <div class="wordmark">DEGEN</div>
-    <div style="display:flex;align-items:center;gap:10px">
+    <div class="tools">
+    <button type="button" id="invite" aria-label="Share with friends" title="Share with friends" aria-haspopup="dialog">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M8 10.5 16 6M8 13.5l8 4.5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>
+      </svg>
+    </button>
       <button class="mute" id="mute" aria-label="Toggle music" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4"/></svg></button>
       <button class="bank" id="bank" aria-label="Buy Degen coins">
         <span class="token" aria-hidden="true">ψ</span>
@@ -760,11 +808,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
       <button class="side-btn sel" id="btnHeads" data-side="heads">Heads</button>
       <button class="side-btn" id="btnTails" data-side="tails">Tails</button>
     </div>
-    <button type="button" id="invite" aria-label="Share with friends" title="Share with friends" aria-haspopup="dialog">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M8 10.5 16 6M8 13.5l8 4.5"/><circle cx="5" cy="12" r="3"/><circle cx="19" cy="5" r="3"/><circle cx="19" cy="19" r="3"/>
-      </svg>
-    </button>
+
   </div>
 </div>
 
@@ -775,7 +819,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   <button class="close" id="closeEarn" aria-label="Close">×</button>
   <h2 id="earnTitle">Make Degen coins</h2>
   <button class="method" id="earnShare"><strong>Share with friends!</strong><small>Earn 1–100 coins per friend’s flip.</small></button>
-  <p class="doom">Doomscroll social media</p>
+  <button class="method" id="earnMine" aria-expanded="false" aria-controls="mineCopy"><strong>Mine Degen coins</strong><small id="mineCopy" hidden>Mine Degen coins by doomscrolling social media.</small></button>
   <p class="fine">Not real money. No cash value.</p>
 </dialog>
 <dialog class="panel" id="sharePanel" aria-labelledby="shareTitle">
@@ -1557,8 +1601,7 @@ function doFlip(){
   const D = reduced ? 120 : 1620;
   box.classList.remove('open','gone','deny','twin');
   if(!reduced){
-    const compact=innerHeight<=690;
-    const height=Math.min(innerWidth*(compact ? .55 : .56),innerHeight*(compact ? .23 : .25),220)/1.18;
+    const height=parseFloat(getComputedStyle(box).width)/1.18;
     const pawX=height*1.18*.315, pawY=-height*1.26;
     riser(D*.72/1000);
     hop.animate([
@@ -1763,9 +1806,14 @@ function reveal(result, deal){
 <script>
 (()=>{
   const earn=$('earnPanel');
-  $('earn').onclick=()=>{ sheet.close(); earn.showModal(); };
+  const mine=$('earnMine'), copy=$('mineCopy');
+  function expandMine(open){
+    mine.setAttribute('aria-expanded',String(open));
+    copy.hidden=!open;
+  }
+  mine.onclick=()=>expandMine(copy.hidden);
+  $('earn').onclick=()=>{ sheet.close(); expandMine(false); earn.showModal(); };
   $('closeEarn').onclick=()=>earn.close();
-  $('earnShare').onclick=()=>{ earn.close(); $('invite').click(); };
 })();
 </script>
 </body>
