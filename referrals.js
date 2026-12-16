@@ -76,13 +76,14 @@
   };
   async function openInvite(){
     note.hidden=false;
+    $('shareReward').hidden=true;
     dialog.showModal();
     note.textContent='Preparing your link…';
     field.value='';
     $('sendInvite').disabled=true;
     try{
       await sync(true);
-      note.textContent='Earn 1–100 Degen coins for every flip your friends make with your link. Smaller rewards are more common.';
+      note.textContent='Share your personal link with friends.';
     }catch{
       if(!field.value){
         field.value='https://degen.voyage/';
@@ -90,6 +91,7 @@
         note.hidden=true;
       }else note.textContent='Your personal link is ready.';
     }
+    $('shareReward').hidden=!field.value.includes('?ref=');
     $('sendInvite').disabled=false;
   };
   field.onclick=()=>field.select();
