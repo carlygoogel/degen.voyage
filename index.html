@@ -352,12 +352,11 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
 }
 .orb.show{
   opacity:1;pointer-events:auto;
-  animation:orbIn .65s cubic-bezier(.2,.75,.25,1), orbFloat 5.5s ease-in-out .65s infinite;
+  animation:orbIn .65s cubic-bezier(.2,.75,.25,1);
 }
 @keyframes orbIn{from{opacity:0;transform:scale(.88) translateY(8px)}}
 .orb.o1{left:calc(50% - min(44vw, 230px))}
 .orb.o2{left:calc(50% + min(44vw, 230px) - 54px)}
-.orb.o2.show{animation-delay:0s, .65s}
 .mcoin{ /* a miniature Degen Coin */
   display:flex;align-items:center;justify-content:center;
   width:100%;height:100%;border-radius:50%;
@@ -385,57 +384,7 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
   animation-duration:11s;animation-direction:reverse;
 }
 @keyframes orbRing{to{transform:rotateX(66deg) rotate(372deg)}}
-@keyframes orbFloat{50%{transform:translateY(-5px)}}
 
-/* ── the entangled deal ── */
-.dealwrap{
-  position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;
-  background:rgba(4,3,7,.72);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-}
-.dealwrap[hidden]{display:none}
-.deal{
-  width:min(86vw,340px);text-align:center;padding:26px 22px;border-radius:22px;
-  background:linear-gradient(180deg,#171126,#0c0913);
-  border:1px solid rgba(167,139,255,.5);
-  box-shadow:0 0 50px rgba(167,139,255,.25), 0 24px 60px rgba(0,0,0,.6);
-}
-.deal h3{
-  font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.2em;text-indent:.2em;
-  background:linear-gradient(178deg,var(--gold-1),var(--gold-2) 45%,var(--q));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 18px rgba(167,139,255,.5));
-}
-.deal p{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--text);margin-top:8px;line-height:1.5}
-/* the pair, visibly entangled: anti-phase spin joined by a live thread */
-.dealviz{display:flex;align-items:center;justify-content:center;margin:16px 0 6px}
-.dealviz .mcoin{width:46px;height:46px;font-size:21px;flex:0 0 auto}
-.dealviz .mcoin:last-child{animation-delay:-.8s}
-.dealviz .dthread{
-  position:relative;flex:0 0 auto;width:72px;height:2px;border-radius:2px;
-  background:linear-gradient(90deg,#f5d061,var(--q),#f5d061);
-  background-size:200% 100%;animation:seamFlow 2.2s linear infinite;
-  box-shadow:0 0 8px rgba(167,139,255,.55);
-}
-.dealviz .dthread::after{ /* the spark passing between them */
-  content:"";position:absolute;top:50%;left:0;width:6px;height:6px;border-radius:50%;
-  transform:translate(-50%,-50%);background:#fff3c4;box-shadow:0 0 9px #fff3c4;
-  animation:sparkRide 1.5s ease-in-out infinite alternate;
-}
-@keyframes sparkRide{to{left:100%}}
-.dbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-.dtake{
-  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.12em;text-indent:.12em;
-  padding:13px 0 10px;border:none;border-radius:14px;cursor:pointer;color:#231604;
-  background:linear-gradient(180deg,#fff3c4,#f5d061 45%,#c9931a);
-  box-shadow:0 8px 24px rgba(212,160,32,.4), inset 0 1px 0 #fffbe8;
-}
-.dtake:active{transform:translateY(2px)}
-.dpass{
-  font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.12em;text-indent:.12em;
-  padding:13px 0 10px;border-radius:14px;cursor:pointer;
-  color:var(--dim);background:rgba(255,255,255,.04);border:1px solid rgba(245,208,97,.2);
-}
 /* the twin box wears violet */
 .box.twin .seam{background:var(--q);animation:twinSeam 1.4s ease-in-out infinite}
 @keyframes twinSeam{50%{opacity:.3}}
@@ -489,67 +438,6 @@ header{width:100%;display:flex;align-items:flex-end;justify-content:space-betwee
   transition:all .15s;
 }
 .wg.sel{color:var(--gold-1);border-color:var(--gold-2);background:rgba(245,208,97,.1);box-shadow:0 0 16px rgba(245,208,97,.18) inset}
-
-/* ── deposit sheet ── */
-.scrim{
-  position:fixed;inset:0;background:rgba(4,3,7,.72);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  opacity:0;pointer-events:none;transition:opacity .3s;z-index:40;
-}
-.scrim.open{opacity:1;pointer-events:auto}
-.sheet{
-  position:fixed;left:0;right:0;bottom:0;z-index:50;
-  max-width:460px;margin:0 auto;
-  background:linear-gradient(180deg,#151020,#0c0913);
-  border:1px solid rgba(245,208,97,.25);border-bottom:none;
-  border-radius:26px 26px 0 0;
-  padding:26px 24px calc(30px + env(safe-area-inset-bottom));
-  transform:translateY(110%);transition:transform .42s cubic-bezier(.22,1.2,.3,1);
-}
-.sheet.open{transform:translateY(0)}
-.sheet{max-height:90dvh;overflow-y:auto}
-.sheet .fine{
-  margin:14px 0 0;text-align:center;white-space:nowrap;
-  font-size:9px;letter-spacing:.02em;color:var(--dim);opacity:.8;
-}
-.sheet h2{font:700 21px/1.25 system-ui;margin:0 28px 18px 0;color:var(--gold-1)}
-.sheet p{font-size:12px;color:var(--dim);margin:6px 0 20px;letter-spacing:.06em}
-.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.chip{
-  aspect-ratio:1;border-radius:50%;cursor:pointer;position:relative;
-  font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:20px;color:#2a1c04;
-  background:
-    radial-gradient(closest-side, #f7dd7e 68%, #caa32c 69% 100%),
-    conic-gradient(#f5d061 0 12%, #241a06 12% 13%, #f5d061 13% 25%, #241a06 25% 26%, #f5d061 26% 37%, #241a06 37% 38%, #f5d061 38% 50%, #241a06 50% 51%, #f5d061 51% 62%, #241a06 62% 63%, #f5d061 63% 75%, #241a06 75% 76%, #f5d061 76% 87%, #241a06 87% 88%, #f5d061 88% 100%);
-  border:none;
-  box-shadow:0 8px 20px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,252,232,.7), inset 0 -4px 8px rgba(90,60,8,.45);
-  transition:transform .14s;
-  display:flex;align-items:center;justify-content:center;
-}
-.chip::before{
-  content:"";position:absolute;inset:14%;border-radius:50%;
-  border:2px dashed rgba(90,60,8,.55);
-}
-.chip:active{transform:scale(.9) rotate(-8deg)}
-.chip span{position:relative;text-shadow:0 1px 0 #ffefad}
-/* the $100 Ultimate Degen Coin — unseen until the entangled offer has appeared */
-.ultrow{display:none;justify-content:center;margin:2px 0 14px}
-.sheet.ult .ultrow{display:flex}
-.chip.ultimate{
-  width:min(36vw,128px);flex-direction:column;display:flex;font-size:26px;
-  background:
-    radial-gradient(closest-side, #ffe89a 64%, #caa32c 65% 100%),
-    conic-gradient(#f5d061 0 6%, #241a06 6% 7%, #f5d061 7% 13%, #241a06 13% 14%, #f5d061 14% 20%, #241a06 20% 21%, #f5d061 21% 27%, #241a06 27% 28%, #f5d061 28% 34%, #241a06 34% 35%, #f5d061 35% 41%, #241a06 41% 42%, #f5d061 42% 48%, #241a06 48% 49%, #f5d061 49% 55%, #241a06 55% 56%, #f5d061 56% 62%, #241a06 62% 63%, #f5d061 63% 69%, #241a06 69% 70%, #f5d061 70% 76%, #241a06 76% 77%, #f5d061 77% 83%, #241a06 83% 84%, #f5d061 84% 90%, #241a06 90% 91%, #f5d061 91% 97%, #241a06 97% 98%, #f5d061 98% 100%);
-  box-shadow:0 10px 28px rgba(0,0,0,.55), inset 0 3px 0 rgba(255,252,232,.8),
-             inset 0 -6px 10px rgba(90,60,8,.5), 0 0 34px rgba(245,208,97,.35);
-  animation:ultGlow 2.6s ease-in-out infinite;
-}
-@keyframes ultGlow{50%{box-shadow:0 10px 28px rgba(0,0,0,.55), inset 0 3px 0 rgba(255,252,232,.8), inset 0 -6px 10px rgba(90,60,8,.5), 0 0 52px rgba(245,208,97,.65)}}
-.chip.ultimate::before{inset:11%;border-width:3px}
-.chip.ultimate i{
-  position:relative;font-style:normal;font-size:9px;letter-spacing:.26em;text-indent:.26em;
-  color:#5a3c08;margin-top:3px;text-shadow:0 1px 0 rgba(255,239,173,.8);
-}
 
 /* ── result layer ── */
 .ring{
@@ -688,9 +576,65 @@ header{align-items:center}
 #action:active:not(:disabled),.mute:active{transform:scale(.97)}
 #action:disabled{opacity:.5;cursor:default}
 button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
-.sheet{background:#171328;border-color:#b894ff44;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.sheet .fine{white-space:normal;font-size:11px;color:#d0c6e8}
-.close{position:absolute;right:14px;top:14px;width:36px;height:36px;background:#ffffff10;color:white;border:none;border-radius:50%;cursor:pointer;font-size:23px}
+/* Keep the prompt out of the arena during the toss. */
+.controls{position:relative}
+.prompt{
+  position:absolute;bottom:calc(100% + clamp(12px,3dvh,28px));width:100%;
+  text-align:center;font:700 clamp(20px,3.2dvh,27px)/1.15 'Space Grotesk',system-ui;
+  color:#fff9ef;letter-spacing:-.035em;pointer-events:none;
+  opacity:0;transform:translateY(5px);transition:opacity .18s,transform .24s;
+}
+.idle .prompt{opacity:1;transform:none}
+.panel{
+  margin:auto;width:min(400px,calc(100vw - 28px));max-height:calc(100dvh - 32px);
+  padding:24px;border:1px solid #dbc6ff36;border-radius:26px;color:#fffaf3;
+  background:radial-gradient(ellipse at 50% 0%,#342655,transparent 58%),#151225;
+  box-shadow:0 24px 80px #03010999;overflow:auto;overscroll-behavior:contain;
+  text-align:center;font:500 15px/1.45 'Space Grotesk',system-ui;
+}
+.panel::backdrop{background:#060411bf;backdrop-filter:blur(9px)}
+.panel[open]{animation:panelIn .26s cubic-bezier(.18,.8,.28,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.panel h2{font:700 25px/1.2 'Space Grotesk',system-ui;letter-spacing:-.035em}
+.panel p{color:#cfc6e1;text-wrap:pretty;margin:9px auto 20px}
+.panel button{cursor:pointer;font:inherit;color:inherit;border:1px solid #ffffff1f;background:#ffffff08}
+.panel button:hover{background-color:#ffffff12;border-color:#cab1fc88}
+.panel button:active{transform:scale(.98)}
+.panel .close{position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;font:22px/1 system-ui}
+.sheet h2{text-align:left;padding-right:34px}
+.sheet p.balance{text-align:left;margin:6px 0 19px;font-size:14px}
+.balance b{color:#ffdb86}
+.chips{display:grid;gap:8px}
+.chip{display:flex;align-items:center;gap:14px;padding:10px 14px;min-height:56px;border-radius:14px;transition:background-color .16s,border-color .16s}
+.chip strong{margin-left:auto;color:#ffdb86;font:700 17px system-ui}
+.chip::after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid #b3a7ce;border-width:1.5px 1.5px 0 0}
+#twinPack .medallion{
+  display:block;margin:6px auto 22px;width:94px;border-radius:50%;
+  color:#743f0b;background:linear-gradient(135deg,#fff4b1,#ffbf44 55%,#ffe6a6);
+  border:5px double #b47719;box-shadow:0 4px #9d5917,0 0 40px #ffc75033;
+}
+#twinPack .dtake{white-space:nowrap;padding:0 10px}
+.stack{width:33px;display:grid;justify-items:center;align-content:center}
+.stack i{grid-area:1/1;width:25px;height:25px;background:linear-gradient(135deg,#fff0ac,#ffba40);border:1px solid #ffd46c;border-radius:50%;box-shadow:0 2px #aa6115,inset 0 0 0 2px #d89835;display:grid;place-items:center;color:#703902;font:700 16px/1 system-ui}
+.stack i:first-child:not(:last-child){transform:translate(-4px,3px)}
+.stack i+i{transform:translate(4px,-3px)}
+.panel .fine{font-size:12px;margin:16px 0 0;color:#bfb3d2}
+.twins{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px auto 20px;color:#cab0ff;font-size:32px}
+.twins svg{width:72px;border-radius:50%;background:linear-gradient(130deg,#fff1a7,#ec9b32);border:3px double #a66719;color:#743f0b;box-shadow:0 3px #8e541e,0 0 28px #ffcc5622;transform:rotate(-12deg)}
+.twins svg:last-child{transform:rotate(12deg);background:linear-gradient(130deg,#f5eaff,#ad8aff);border-color:#745399;color:#42206f;box-shadow:0 3px #67448f,0 0 28px #bb90ff33}
+.outcomes{display:flex;padding:14px 0;background:#09071970;border-radius:16px;margin-bottom:20px}
+.outcomes div{flex:1}
+.outcomes div+div{border-left:1px solid #ffffff20}
+.outcomes dt{color:#cfc6e1;font-size:13px}
+.outcomes dd{font:700 18px/1.6 system-ui;color:#85ecbb}
+.outcomes div+div dd{color:#ff9ca9}
+.dbtns{display:flex;gap:10px}
+.dbtns button{min-height:50px;border-radius:14px;flex:1;font-weight:700}
+.dbtns .dtake{flex:2;color:#2b1909;background:linear-gradient(#ffe399,#ffc55c)}
+@media(max-width:365px),(max-height:600px){
+ .panel{padding:18px}.chip{min-height:48px}.panel h2{font-size:22px}
+ .twins svg{width:58px}.twins{margin-bottom:15px}
+}
 @media(max-height:690px){
  .stage{padding:10px 16px 16px}
  .controls{grid-template-rows:46px 48px;gap:7px}
@@ -735,6 +679,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
         <div class="coin" id="coin">
           <div class="face heads">
             <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g id="headsDie">
               <g fill="currentColor" text-anchor="middle" font-family="monospace" font-weight="bold">
                 <text x="51" y="19" font-size="7" letter-spacing="2">DEGEN</text>
                 <text x="51" y="88" font-size="9" letter-spacing="2">HEADS</text>
@@ -743,16 +688,19 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
               <path fill="#ffdc79" d="M28 29 38 36 29 41ZM72 29 62 36 71 41ZM32 46Q44 45 45 55Q34 56 32 46M68 46Q56 45 55 55Q66 56 68 46M46 57H54L50 61Z"/>
               <path d="M50 60q-3 6-7 2m7-2q3 6 7 2" fill="none" stroke="#ffdc79" stroke-width="1.6"/>
               <path stroke="currentColor" stroke-width="1.8" d="M30 55 15 52M30 59 15 61M70 55 85 52M70 59 85 61"/>
+              </g>
             </svg>
           </div>
           <div class="face tails">
             <svg viewBox="0 0 100 100" aria-hidden="true">
+              <g id="tailsDie">
               <g fill="currentColor" text-anchor="middle" font-family="monospace" font-weight="bold">
                 <text x="51" y="19" font-size="7" letter-spacing="2">DEGEN</text>
                 <text x="51" y="88" font-size="9" letter-spacing="2">TAILS</text>
               </g>
               <path fill="none" stroke="currentColor" stroke-width="13" stroke-linecap="round" d="M32 66C86 73 81 21 51 30C37 34 43 48 52 44"/>
               <path stroke="#ffdc79" stroke-width="3" d="M38 59 39 73M46 58 49 72M55 56 61 69"/>
+              </g>
             </svg>
           </div>
         </div>
@@ -783,6 +731,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
   </div>
 
   <div class="controls">
+    <h1 class="prompt">Predict a coin flip</h1>
     <div class="sides" id="sides">
       <button class="side-btn sel" id="btnHeads" data-side="heads">Heads</button>
       <button class="side-btn" id="btnTails" data-side="tails">Tails</button>
@@ -804,43 +753,62 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 <div class="toast" id="toast"></div>
 
 
-<div class="dealwrap" id="dealWrap" hidden>
-  <div class="deal">
-    <h3>NEW DEAL</h3>
-    <div class="dealviz" aria-hidden="true">
-      <i class="mcoin">H</i><span class="dthread"></span><i class="mcoin">T</i>
-    </div>
-    <p class="d1">100 TO SEE YOUR COIN</p>
-    <p class="d2">THEN PREDICT ITS ENTANGLED TWIN</p>
-    <div class="dbtns">
-      <button class="dtake" id="dealTake">DEAL 100</button>
-      <button class="dpass" id="dealPass">PASS</button>
-    </div>
+<dialog class="panel deal" id="dealWrap" aria-labelledby="dealTitle">
+  <button class="close" id="closeDeal" aria-label="Close">×</button>
+  <div class="twins" aria-hidden="true">
+    <svg viewBox="0 0 100 100"><use href="#headsDie"/></svg>∞<svg viewBox="0 0 100 100"><use href="#tailsDie"/></svg>
   </div>
-</div>
+  <h2 id="dealTitle">Entangled coins</h2>
+  <p>See your flip, then predict its twin.<br>They match 75% of the time.</p>
+  <dl class="outcomes">
+    <div><dt>Correct</dt><dd>+20 coins</dd></div>
+    <div><dt>Wrong</dt><dd>−100 coins</dd></div>
+  </dl>
+  <div class="dbtns">
+    <button id="dealPass">Pass</button>
+    <button class="dtake" id="dealTake">Stake 100 coins</button>
+  </div>
+</dialog>
 
-<div class="scrim" id="scrim"></div>
-<div class="sheet" id="sheet" role="dialog" aria-label="Buy Degen coins" inert>
+<dialog class="panel" id="twinPack" aria-labelledby="packTitle">
+  <button class="close" id="closePack" aria-label="Close">×</button>
+  <svg class="medallion" viewBox="0 0 100 100" aria-hidden="true"><use href="#headsDie"/></svg>
+  <h2 id="packTitle">100 Degen coins</h2>
+  <p>Entangled coins require a 100-coin stake.<br>Balance · <b id="packBalance"></b></p>
+  <div class="dbtns">
+    <button id="packBack">Back</button>
+    <button class="dtake" id="buyPack">Buy for $100</button>
+  </div>
+  <p class="fine">Checkout via Stripe · No cash value</p>
+</dialog>
+
+<dialog class="panel sheet" id="sheet" aria-labelledby="shopTitle">
   <button class="close" aria-label="Close" id="closeShop">×</button>
-  <h2>Buy Degen coins</h2>
-  <div class="ultrow">
-    <button class="chip ultimate" data-amt="100"><span>$100</span><i>ULTIMATE</i></button>
-  </div>
+  <h2 id="shopTitle">Buy Degen coins</h2>
+  <p class="balance">Balance · <b id="shopBalance"></b></p>
   <div class="chips">
-    <button class="chip" data-amt="1"><span>$1</span></button>
-    <button class="chip" data-amt="5"><span>$5</span></button>
-    <button class="chip" data-amt="10"><span>$10</span></button>
-    <button class="chip" data-amt="20"><span>$20</span></button>
+    <button class="chip" data-amt="1">
+      <span class="stack" aria-hidden="true"><i>ψ</i></span>1 coin<strong>$1</strong>
+    </button>
+    <button class="chip" data-amt="5">
+      <span class="stack" aria-hidden="true"><i></i><i>ψ</i></span>5 coins<strong>$5</strong>
+    </button>
+    <button class="chip" data-amt="10">
+      <span class="stack" aria-hidden="true"><i></i><i>ψ</i></span>10 coins<strong>$10</strong>
+    </button>
+    <button class="chip" data-amt="20">
+      <span class="stack" aria-hidden="true"><i></i><i>ψ</i></span>20 coins<strong>$20</strong>
+    </button>
   </div>
-  <p class="fine">$1 = 1 Degen Coin. Play money only, never converts to cash.</p>
-</div>
+  <p class="fine">Checkout via Stripe · No cash value</p>
+</dialog>
 
 <script>
 const $ = id => document.getElementById(id);
 const stage=$('stage'), coin=$('coin'), hop=$('hop'), coinWrap=$('coinWrap');
 const action=$('action');
 const balanceEl=$('balance'), bank=$('bank');
-const sheet=$('sheet'), scrim=$('scrim'), ring=$('ring');
+const sheet=$('sheet'), twinPack=$('twinPack'), ring=$('ring');
 const verdict=$('verdict'), verdictWord=$('verdictWord'), verdictPay=$('verdictPay');
 const shadow=$('coinShadow'), tint=$('tint'), rays=$('rays'), muteBtn=$('mute');
 const toast=$('toast');
@@ -952,9 +920,11 @@ balanceEl.textContent=''+balance;
 
 /* ── deposit sheet ── */
 $('closeShop').onclick=closeSheet;
-function openSheet(){ sheet.inert=false; stage.inert=true; $('closeShop').focus({preventScroll:true}); sheet.classList.add('open'); scrim.classList.add('open'); track('deposit_sheet_opened', {balance}); }
-function closeSheet(){ if(sheet.inert) return; sheet.inert=true; stage.inert=false; action.focus(); sheet.classList.remove('open'); scrim.classList.remove('open'); }
-scrim.onclick=closeSheet;
+function openSheet(){
+  sheet.showModal();
+  track('deposit_sheet_opened', {balance});
+}
+function closeSheet(){ sheet.close(); twinPack.close(); }
 bank.onclick=openSheet;
 
 /* ── buying coins: straight to Stripe, in a popup so the table stays live ── */
@@ -1098,6 +1068,9 @@ function syncControls(){
     b.setAttribute('aria-pressed',b.classList.contains('sel'));
   }
   action.disabled=busy || picking;
+  $('shopBalance').textContent=balance+(balance===1?' coin':' coins');
+  $('packBalance').textContent=$('shopBalance').textContent;
+  $('dealTake').textContent=balance<100?'Accept offer':'Stake 100 coins';
   bank.setAttribute('aria-label',`Balance: ${balance} Degen coins. Buy coins`);
   action.textContent=sealed ? (balance<wager ? 'Get coins' : `Open for ${wager} coin${wager===1?'':'s'}`)
     : picking?'Predict the twin':idle?'Flip coin':stage.classList.contains('settled')?'Result':
@@ -1109,27 +1082,20 @@ for(const el of [stage,...stage.querySelectorAll('.side-btn,.wg')]){
   controlsObserver.observe(el,{attributes:true,attributeFilter:['class']});
 }
 syncControls();
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape') closeSheet();
-});
-
 /* ── the entangled deal: orbs in the felt, a twin box on offer ── */
 const dealWrap=$('dealWrap');
-/* the entangled coins materialize a few seconds after a box seals;
-   passing on the deal makes them vanish until the next flip.
-   Their first appearance also unlocks the $100 Ultimate coin in the shop. */
-let ultUnlocked=false;
-try{ ultUnlocked=!!localStorage.getItem('degen_ult'); }catch(e){}
-if(ultUnlocked) sheet.classList.add('ult');
+$('closeDeal').onclick=()=>dealWrap.close();
+for(const dialog of [sheet,dealWrap,twinPack]){
+  dialog.onclick=e=>{
+    if(e.target!==dialog) return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
+  };
+}
 function showOrbs(){
   if(!boxed) return;
   document.querySelectorAll('.orb').forEach(o=>{o.tabIndex=0; o.classList.add('show');});
   entChime();
-  if(!ultUnlocked){
-    ultUnlocked=true;
-    try{ localStorage.setItem('degen_ult','1'); }catch(e){}
-    sheet.classList.add('ult');
-  }
 }
 function hideOrbs(){ clearTimeout(orbTimer); orbTimer=null; document.querySelectorAll('.orb').forEach(o=>{o.tabIndex=-1; o.classList.remove('show');}); }
 function scheduleOrbs(){ clearTimeout(orbTimer); orbTimer=setTimeout(showOrbs, 5000); }
@@ -1139,15 +1105,18 @@ function entChime(){ if(!musicOn)return; audio(); const t=AC.currentTime;
 document.querySelectorAll('.orb').forEach(o=>{
   o.onclick=()=>{
     if(flipping || dealPicking || !boxed) return;
-    dealWrap.hidden=false;
+    dealWrap.showModal();
     track('entangled_deal_offered', {balance});
   };
 });
-$('dealPass').onclick=()=>{ dealWrap.hidden=true; hideOrbs(); };
-dealWrap.onclick=(e)=>{ if(e.target===dealWrap) dealWrap.hidden=true; };
+$('closePack').onclick=()=>twinPack.close();
+$('packBack').onclick=()=>{ twinPack.close(); dealWrap.showModal(); };
+$('buyPack').onclick=()=>popupFlow(100);
+$('dealPass').onclick=()=>{ dealWrap.close(); hideOrbs(); };
 $('dealTake').onclick=()=>{
-  if(balance<100){ dealWrap.hidden=true; openSheet(); return; }
-  dealWrap.hidden=true; startDeal();
+  dealWrap.close();
+  if(balance<100){ twinPack.showModal(); return; }
+  startDeal();
 };
 function startDeal(){
   if(flipping || !boxed) return;
