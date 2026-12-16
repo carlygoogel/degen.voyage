@@ -641,6 +641,7 @@ button:focus-visible{outline:3px solid #e4d7ff;outline-offset:3px}
 #invite:hover{background:#c9a6ff22}
 #invite:active{transform:scale(.96)}
 [role="button"]:focus-visible{outline:3px solid #d9bcff;outline-offset:6px}
+#box.touch-focus:focus{outline:none}
 .coin-wrap{border-radius:50%}
 /* Hints travel with their hit targets and disappear during the animation. */
 .idle .coin-wrap::after,.boxed .box::after{
@@ -1100,6 +1101,9 @@ $('confirmStake').onclick=()=>{
   doReveal();
 };
 box.onclick=chooseStake;
+// iOS can restore visible focus to the box when a dialog closes after a tap.
+addEventListener("pointerdown",event=>box.classList.toggle("touch-focus",event.pointerType==="touch"),true);
+addEventListener("keydown",()=>box.classList.remove("touch-focus"),true);
 /* the live wavefunction: amplitudes are √p, leaning toward the paid side */
 function updateQmath(){
   const t=OBSERVE[wager]||OBSERVE[1];
